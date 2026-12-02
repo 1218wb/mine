@@ -1,0 +1,1323 @@
+﻿{
+"typeInfo":
+{
+	"id":"H",
+	"idString":"T",
+	"text":"T"
+}
+,
+"records":
+[
+{
+	"id":-1358766058,
+	"idString":"TITLE",
+	"text":"GOLDEN POCKER"
+},
+{
+	"id":996280380,
+	"idString":"TITLE_SUB",
+	"text":"CHAMPIONSHIP"
+},
+{
+	"id":-2002384485,
+	"idString":"COPYRIGHT",
+	"text":"Copyright 2019.  INDIFLAG.  All rights Reserved."
+},
+{
+	"id":328880923,
+	"idString":"CANNOT_GET_FACEBOOK_PROFILE",
+	"text":"Failed to get the facebook profile."
+},
+{
+	"id":1312785325,
+	"idString":"ONLY_FACEBOOK_LOGIN_ALLOWED",
+	"text":"Only facebook login allowed."
+},
+{
+	"id":-235180920,
+	"idString":"LOGGED_ON_ANOTHER",
+	"text":"Logged from another device."
+},
+{
+	"id":1716615825,
+	"idString":"ALREADY_ACCEPTED",
+	"text":"Already Accepted."
+},
+{
+	"id":1679546394,
+	"idString":"TIME_EXPIRED",
+	"text":"Time Expired."
+},
+{
+	"id":-434500810,
+	"idString":"INVALID_ID",
+	"text":"Invalid ID."
+},
+{
+	"id":-123867377,
+	"idString":"YOUR_REQUEST_FAILED",
+	"text":"Your Request Failed."
+},
+{
+	"id":-838334237,
+	"idString":"ROOM_IS_FULL",
+	"text":"There is no vacancy."
+},
+{
+	"id":1838400372,
+	"idString":"LOGIN",
+	"text":"SIGN IN"
+},
+{
+	"id":-1166339435,
+	"idString":"GUEST",
+	"text":"GUEST"
+},
+{
+	"id":-514820691,
+	"idString":"SOUND",
+	"text":"Sound Effects"
+},
+{
+	"id":1786834537,
+	"idString":"VIBRATION",
+	"text":"Vibration"
+},
+{
+	"id":-470878181,
+	"idString":"AUTO_TOP_OFF",
+	"text":"Auto Top-off"
+},
+{
+	"id":1320957657,
+	"idString":"AUTO_REBUY",
+	"text":"Auto Re-buy"
+},
+{
+	"id":-1594282194,
+	"idString":"PUSH",
+	"text":"PUSH NOTIFICATIONS"
+},
+{
+	"id":401343962,
+	"idString":"BONUS_PUSH",
+	"text":" - Bonus Push"
+},
+{
+	"id":-601941240,
+	"idString":"MESSAGE_PUSH",
+	"text":" - Message Push"
+},
+{
+	"id":-469214348,
+	"idString":"SUPPORT",
+	"text":"Support"
+},
+{
+	"id":987771413,
+	"idString":"LOGIN_CAUTION_BUY",
+	"text":"You can not purchase items as guest login.\nWould you like to sign in to facebook now?"
+},
+{
+	"id":-293893908,
+	"idString":"LOGIN_CAUTION_FRIEND",
+	"text":"You can not use the friends feature as a guest login.\nWould you like to sign in to facebook now?"
+},
+{
+	"id":-2144828301,
+	"idString":"LEAGUE_TIER_1",
+	"text":"NEWBIE"
+},
+{
+	"id":421647817,
+	"idString":"LEAGUE_TIER_2",
+	"text":"AMATEUR"
+},
+{
+	"id":1848042847,
+	"idString":"LEAGUE_TIER_3",
+	"text":"MINOR"
+},
+{
+	"id":-264081156,
+	"idString":"LEAGUE_TIER_4",
+	"text":"MAJOR"
+},
+{
+	"id":-2025504662,
+	"idString":"LEAGUE_TIER_5",
+	"text":"ALL STAR"
+},
+{
+	"id":508301776,
+	"idString":"LEAGUE_TIER_6",
+	"text":"SUPER STAR"
+},
+{
+	"id":1766531398,
+	"idString":"LEAGUE_TIER_7",
+	"text":"ELITE"
+},
+{
+	"id":-101434153,
+	"idString":"LEAGUE_TIER_8",
+	"text":"WORLD CLASS"
+},
+{
+	"id":-1896674239,
+	"idString":"LEAGUE_TIER_9",
+	"text":"MASTER"
+},
+{
+	"id":-1983393929,
+	"idString":"LEAGUE_TIER_10",
+	"text":"LEGEND"
+},
+{
+	"id":-20906015,
+	"idString":"LEAGUE_TIER_11",
+	"text":"GOD"
+},
+{
+	"id":65874188,
+	"idString":"PROMOTING_TO_{0}",
+	"text":"PROMOTING TO {0}"
+},
+{
+	"id":1002361117,
+	"idString":"SAFE_ZONE",
+	"text":"SAFE ZONE"
+},
+{
+	"id":310446736,
+	"idString":"RELEGATING_TO_{0}",
+	"text":"RELEGATING TO {0}"
+},
+{
+	"id":1475127519,
+	"idString":"LEAGUE",
+	"text":"League"
+},
+{
+	"id":1140092643,
+	"idString":"STAGE_1",
+	"text":"Town\nHouse"
+},
+{
+	"id":-620937383,
+	"idString":"STAGE_2",
+	"text":"City\nCourt"
+},
+{
+	"id":-1376120881,
+	"idString":"STAGE_3",
+	"text":"County\nSpot"
+},
+{
+	"id":866032236,
+	"idString":"STAGE_4",
+	"text":"Regional\nGarden"
+},
+{
+	"id":1150921466,
+	"idString":"STAGE_5",
+	"text":"State\nPark"
+},
+{
+	"id":-577701056,
+	"idString":"STAGE_6",
+	"text":"National\nHall"
+},
+{
+	"id":-1432892458,
+	"idString":"STAGE_7",
+	"text":"Continental\nStadium"
+},
+{
+	"id":975754823,
+	"idString":"STAGE_8",
+	"text":"World\nDome"
+},
+{
+	"id":1937226304,
+	"idString":"LEVEL",
+	"text":"Level"
+},
+{
+	"id":-61131328,
+	"idString":"STAKES",
+	"text":"Stakes"
+},
+{
+	"id":-1908412013,
+	"idString":"MIN_MAX_STAKES",
+	"text":"Stakes {0}/{1}"
+},
+{
+	"id":1341872838,
+	"idString":"BUY_IN_RANGE",
+	"text":"Buy in Range {0}/{1}"
+},
+{
+	"id":254911682,
+	"idString":"SHOP",
+	"text":"SHOP"
+},
+{
+	"id":-562344870,
+	"idString":"BONUS",
+	"text":"Time Bonus"
+},
+{
+	"id":-1720278463,
+	"idString":"STATS_INFO",
+	"text":"Stats Info"
+},
+{
+	"id":1885660056,
+	"idString":"HANDS_WON",
+	"text":"Hands Won"
+},
+{
+	"id":-1210401111,
+	"idString":"FOLD_RATIO",
+	"text":"Fold Ratio"
+},
+{
+	"id":-1418364843,
+	"idString":"PRE_FLOP",
+	"text":"PRE FLOP"
+},
+{
+	"id":-816336533,
+	"idString":"FLOP",
+	"text":"FLOP"
+},
+{
+	"id":-1139293121,
+	"idString":"TURN",
+	"text":"TURN"
+},
+{
+	"id":718959796,
+	"idString":"RIVER",
+	"text":"RIVER"
+},
+{
+	"id":1461383899,
+	"idString":"PLAYED_INFO",
+	"text":"Played Info"
+},
+{
+	"id":-1252252787,
+	"idString":"BIGGEST_PRIZE_WON",
+	"text":"Biggest Prize Won"
+},
+{
+	"id":-601537463,
+	"idString":"BIGGEST_WON",
+	"text":"Biggest Hand Won"
+},
+{
+	"id":-552342638,
+	"idString":"BEST_HAND",
+	"text":"Best Hand"
+},
+{
+	"id":1268891566,
+	"idString":"HIGHEST_LEAGUE_PLAYED",
+	"text":"Highest League Played"
+},
+{
+	"id":695367696,
+	"idString":"IMAGE_SELECT",
+	"text":"Image Select"
+},
+{
+	"id":-3489560,
+	"idString":"CANCEL",
+	"text":"CANCEL"
+},
+{
+	"id":-1148416519,
+	"idString":"OK",
+	"text":"OK"
+},
+{
+	"id":669625889,
+	"idString":"CHANGE",
+	"text":"Change"
+},
+{
+	"id":1560050036,
+	"idString":"GM",
+	"text":"GM"
+},
+{
+	"id":310351002,
+	"idString":"TIMESPAN_{0}MINUTES_{1}SECONDS",
+	"text":"{0}m {1:00}s"
+},
+{
+	"id":2004579405,
+	"idString":"TIMESPAN_{0}HOURS_{1}MINUTES",
+	"text":"{0}h {1:00}m"
+},
+{
+	"id":1869493183,
+	"idString":"TIMESPAN_{0}DAYS_{1}HOURS",
+	"text":"{0}d {1:00}h"
+},
+{
+	"id":-365854804,
+	"idString":"FRIENDS",
+	"text":"FRIENDS"
+},
+{
+	"id":1850096642,
+	"idString":"ACCEPT",
+	"text":"ACCEPT"
+},
+{
+	"id":1885782476,
+	"idString":"REFUSE",
+	"text":"REFUSE"
+},
+{
+	"id":1050866811,
+	"idString":"UNFRIEND",
+	"text":"UNFRIEND"
+},
+{
+	"id":-188326587,
+	"idString":"PROFILE",
+	"text":"PROFILE"
+},
+{
+	"id":-60634720,
+	"idString":"EXCEEDED_GIFT",
+	"text":"You have exceeded the number of gifts you can receive today"
+},
+{
+	"id":383427279,
+	"idString":"APPLICATIONS_SENT",
+	"text":"List of applications sent"
+},
+{
+	"id":1321374207,
+	"idString":"HOW_DEAL_GUEST_ACCOUNT",
+	"text":"How do you deal your guest account?"
+},
+{
+	"id":-1907415631,
+	"idString":"INHERIT_GUEST",
+	"text":"INHERIT"
+},
+{
+	"id":1824270126,
+	"idString":"REMOVE_GUEST",
+	"text":"REMOVE"
+},
+{
+	"id":-1326740046,
+	"idString":"TODAY",
+	"text":"TODAY"
+},
+{
+	"id":657639694,
+	"idString":"YESTERDAY",
+	"text":"YESTERDAY"
+},
+{
+	"id":289229230,
+	"idString":"N_DAYS_AGO",
+	"text":"{0}D AGO"
+},
+{
+	"id":2145659047,
+	"idString":"FRIENDS_GIFT_BONUS_GUIDE_{0}_{1}_{2}",
+	"text":"{0} LEAGUE BENEFITS    EXTRA {1}% ON ALL GIFTS    UP TO {2} GIFTS PER DAY  "
+},
+{
+	"id":-323363271,
+	"idString":"SEND",
+	"text":"SEND"
+},
+{
+	"id":-1584859176,
+	"idString":"COLLECT",
+	"text":"COLLECT"
+},
+{
+	"id":1911437018,
+	"idString":"SEND_AND_COLLECT",
+	"text":"SEND/COLLECT"
+},
+{
+	"id":1650005756,
+	"idString":"SEND_ALL",
+	"text":"SEND ALL"
+},
+{
+	"id":407046076,
+	"idString":"COLLECT_ALL",
+	"text":"COLLECT ALL"
+},
+{
+	"id":1733560288,
+	"idString":"SEND_AND_COLLECT_ALL",
+	"text":"SEND/COLLECT ALL"
+},
+{
+	"id":1629437155,
+	"idString":"COLLECTED_{0}/{1}",
+	"text":"COLLECTED {0}/{1}"
+},
+{
+	"id":1034142109,
+	"idString":"YOUR_FRIEND",
+	"text":"YOUR FRIEND"
+},
+{
+	"id":-1465385542,
+	"idString":"ADD_FRIENDS",
+	"text":"ADD FRIENDS"
+},
+{
+	"id":-1197431710,
+	"idString":"REQUEST_SENT",
+	"text":"REQUEST SENT"
+},
+{
+	"id":-134128215,
+	"idString":"REQUEST_RECV",
+	"text":"ACCEPT FRIENDS"
+},
+{
+	"id":33333058,
+	"idString":"CAN_BE_FRIEND_IN_{0}",
+	"text":"CAN BE FRIEND IN {0}"
+},
+{
+	"id":-512778672,
+	"idString":"REMOVE_FRIEND_CONFIRM",
+	"text":"Remove [b]{0}[-] as a friend?"
+},
+{
+	"id":1409201469,
+	"idString":"FREE_GIFT_IN",
+	"text":"FREE GIFT IN"
+},
+{
+	"id":-2012471818,
+	"idString":"{0}_OF_{1}",
+	"text":"{0} OF {1}"
+},
+{
+	"id":1222928111,
+	"idString":"CHAT_1",
+	"text":"Haha!"
+},
+{
+	"id":-772982955,
+	"idString":"CHAT_2",
+	"text":"Thanks"
+},
+{
+	"id":-1494612029,
+	"idString":"CHAT_3",
+	"text":"Good luck"
+},
+{
+	"id":948867680,
+	"idString":"CHAT_4",
+	"text":"Nice hand"
+},
+{
+	"id":1334420214,
+	"idString":"CHAT_5",
+	"text":"Lucky"
+},
+{
+	"id":-696192180,
+	"idString":"CHAT_6",
+	"text":"No way"
+},
+{
+	"id":-1584938022,
+	"idString":"CHAT_7",
+	"text":"Bluff"
+},
+{
+	"id":825810507,
+	"idString":"CHAT_8",
+	"text":"No takers?"
+},
+{
+	"id":1178595037,
+	"idString":"CHAT_9",
+	"text":"Up for the challenge?"
+},
+{
+	"id":439828985,
+	"idString":"CHAT_10",
+	"text":"Well Played"
+},
+{
+	"id":1831891311,
+	"idString":"CHAT_11",
+	"text":"So close"
+},
+{
+	"id":-197582635,
+	"idString":"CHAT_12",
+	"text":"Well played"
+},
+{
+	"id":-2093084605,
+	"idString":"CHAT_13",
+	"text":"Hi"
+},
+{
+	"id":492471776,
+	"idString":"CHAT_14",
+	"text":"Yes"
+},
+{
+	"id":1784526198,
+	"idString":"CHAT_15",
+	"text":"Wow!"
+},
+{
+	"id":-212540212,
+	"idString":"CHAT_16",
+	"text":"LoL!"
+},
+{
+	"id":-2074880934,
+	"idString":"CHAT_17",
+	"text":"You too"
+},
+{
+	"id":351062475,
+	"idString":"CHAT_18",
+	"text":"I would have won"
+},
+{
+	"id":1676409181,
+	"idString":"CHAT_19",
+	"text":"ZZZzzzzz"
+},
+{
+	"id":410124192,
+	"idString":"CHAT_20",
+	"text":"I know"
+},
+{
+	"id":1870057270,
+	"idString":"CHAT_21",
+	"text":"I agree"
+},
+{
+	"id":-159408500,
+	"idString":"CHAT_22",
+	"text":"OMG"
+},
+{
+	"id":-2122797542,
+	"idString":"CHAT_23",
+	"text":"Bye"
+},
+{
+	"id":521943993,
+	"idString":"CHAT_24",
+	"text":"Bring it on"
+},
+{
+	"id":1746602799,
+	"idString":"CHAT_25",
+	"text":"Come on man"
+},
+{
+	"id":791814600,
+	"idString":"HANDRANK_1",
+	"text":"HIGH CARD"
+},
+{
+	"id":-1237618574,
+	"idString":"HANDRANK_2",
+	"text":"ONE PAIR"
+},
+{
+	"id":-1053015836,
+	"idString":"HANDRANK_3",
+	"text":"TWO PAIR"
+},
+{
+	"id":1599657287,
+	"idString":"HANDRANK_4",
+	"text":"THREE OF A KIND"
+},
+{
+	"id":677373393,
+	"idString":"HANDRANK_5",
+	"text":"STRAIGHT"
+},
+{
+	"id":-1319717781,
+	"idString":"HANDRANK_6",
+	"text":"FLUSH"
+},
+{
+	"id":-967736067,
+	"idString":"HANDRANK_7",
+	"text":"FULL HOUSE"
+},
+{
+	"id":1458477420,
+	"idString":"HANDRANK_8",
+	"text":"FOUR OF A KIND"
+},
+{
+	"id":568961530,
+	"idString":"HANDRANK_9",
+	"text":"STRAIGHT FLUSH"
+},
+{
+	"id":675954809,
+	"idString":"HANDRANK_10",
+	"text":"ROYAL STRAIGHT FLUSH"
+},
+{
+	"id":830644828,
+	"idString":"LEAGUE_BENEFITS_MSG",
+	"text":"[FEB904]{0}[-] LEAGUE BENEFITS: [FEB904]{1}[-]% BONUS"
+},
+{
+	"id":-993076544,
+	"idString":"RECEIVED_MAILS_{0}",
+	"text":"RECEIVED MAILS [FFFFFF]{0}[-]"
+},
+{
+	"id":-692593514,
+	"idString":"THE_USER_CANNOT_RECV_MORE_FRIEND_REQUEST",
+	"text":"Recipient cannot more friend request."
+},
+{
+	"id":-1337136307,
+	"idString":"YOU_CANNOT_SEND_MORE_FRIEND_REQUEST",
+	"text":"Unable to friend request."
+},
+{
+	"id":-466305057,
+	"idString":"THE_USER_CANNOT_ADD_MORE_FRIENDS",
+	"text":"Recipient cannot add more friends."
+},
+{
+	"id":853074360,
+	"idString":"YOU_CANNOT_ADD_MORE_FRIENDS",
+	"text":"Unable to add more friends."
+},
+{
+	"id":148064586,
+	"idString":"NOTICE",
+	"text":"NOTICE"
+},
+{
+	"id":-206491364,
+	"idString":"NEWTABLE_NOTICE",
+	"text":"Not enough chips to move to the new table.\nAre you sure you want to go to the store?"
+},
+{
+	"id":720709154,
+	"idString":"LOBBY",
+	"text":"LOBBY"
+},
+{
+	"id":1418108055,
+	"idString":"게임을_종료하시겠습니까?",
+	"text":"\n\nAre you sure you want to quit the game?"
+},
+{
+	"id":1253852224,
+	"idString":"EXIT_GAME",
+	"text":"Exit game"
+},
+{
+	"id":-921251515,
+	"idString":"RECONNECT",
+	"text":"Reconnect"
+},
+{
+	"id":-1201279914,
+	"idString":"INVITE",
+	"text":"Invite"
+},
+{
+	"id":-1267678343,
+	"idString":"RATE_US",
+	"text":"Rate us"
+},
+{
+	"id":-2050812685,
+	"idString":"SETTINGS",
+	"text":"Settings"
+},
+{
+	"id":-251396994,
+	"idString":"MAILBOX",
+	"text":"MAILBOX"
+},
+{
+	"id":788585051,
+	"idString":"GET_ALL",
+	"text":"GET ALL"
+},
+{
+	"id":-134606579,
+	"idString":"DELETE",
+	"text":"DELETE"
+},
+{
+	"id":1011825540,
+	"idString":"NET_ERROR",
+	"text":"NETWORK ERROR"
+},
+{
+	"id":913265750,
+	"idString":"NETWORK_UNSTABLE.",
+	"text":"\n\nNetwork is unstable."
+},
+{
+	"id":819831739,
+	"idString":"LEADER_PRIZES",
+	"text":"LEADER & PRIZES"
+},
+{
+	"id":-1211709497,
+	"idString":"PRIZE_POOL",
+	"text":"Prize Pool"
+},
+{
+	"id":-1166580778,
+	"idString":"1ST_PLACE_PRIZE",
+	"text":"1st PLACE PRIZE"
+},
+{
+	"id":-1111454827,
+	"idString":"MOST_POPULAR",
+	"text":"MOST\nPOPULAR"
+},
+{
+	"id":820422751,
+	"idString":"BEST_VALUE",
+	"text":"BEST\nVALUE"
+},
+{
+	"id":1487023211,
+	"idString":"WINNER",
+	"text":"Winner!"
+},
+{
+	"id":-1713269523,
+	"idString":"PLEASE_WAIT_FOR_THE_NEXT_HAND",
+	"text":"PLEASE WAIT FOR THE NEXT HAND"
+},
+{
+	"id":-1142041535,
+	"idString":"NOT_ENOUGH_MONEY",
+	"text":"Not Enough Chips."
+},
+{
+	"id":-736332758,
+	"idString":"RECOMMEND",
+	"text":"Recommend!"
+},
+{
+	"id":-7411837,
+	"idString":"MIN",
+	"text":"Min Buy-in"
+},
+{
+	"id":-2018946152,
+	"idString":"EXIT_TO_LOBBY",
+	"text":"Lobby"
+},
+{
+	"id":1771015638,
+	"idString":"HAND_RANK",
+	"text":"Hand Rank"
+},
+{
+	"id":-1921176777,
+	"idString":"NEW_TABLE",
+	"text":"New Table"
+},
+{
+	"id":-1711245541,
+	"idString":"GET_CHIPS",
+	"text":"Get Chips"
+},
+{
+	"id":282506299,
+	"idString":"RETRY_SECONDS",
+	"text":"Retry {0} second(s)"
+},
+{
+	"id":-220825992,
+	"idString":"IMPORT_PHOTO",
+	"text":"Import Photo"
+},
+{
+	"id":1390799486,
+	"idString":"AVARTARS",
+	"text":"Avartars"
+},
+{
+	"id":-388466605,
+	"idString":"ADD_NOW",
+	"text":"ADD NOW"
+},
+{
+	"id":-1739411910,
+	"idString":"REMOVE_NOW",
+	"text":"REMOVE NOW"
+},
+{
+	"id":147939891,
+	"idString":"SHOP_BONUS",
+	"text":"BONUS"
+},
+{
+	"id":-654956800,
+	"idString":"PURCHASE_COMPLETE",
+	"text":"PURCHASE COMPLETE"
+},
+{
+	"id":-1895860100,
+	"idString":"HAND_RANK_CHART",
+	"text":"HAND RANK CHART"
+},
+{
+	"id":1598910703,
+	"idString":"HANDRANK_11",
+	"text":"ROYAL FLUSH"
+},
+{
+	"id":-2089652836,
+	"idString":"ALL_IN",
+	"text":"ALL IN"
+},
+{
+	"id":2124428413,
+	"idString":"X{0}_BLIND",
+	"text":"X{0} BLIND"
+},
+{
+	"id":593413852,
+	"idString":"X{0}_POT",
+	"text":"X{0} POT"
+},
+{
+	"id":1599003899,
+	"idString":"{0}_POT",
+	"text":"{0} POT"
+},
+{
+	"id":-1643040392,
+	"idString":"POT",
+	"text":"POT"
+},
+{
+	"id":1627218053,
+	"idString":"RAISE",
+	"text":"RAISE"
+},
+{
+	"id":-1871994465,
+	"idString":"FOLD",
+	"text":"FOLD"
+},
+{
+	"id":1941485675,
+	"idString":"CALL",
+	"text":"CALL"
+},
+{
+	"id":-800188551,
+	"idString":"X{0}_RAISE",
+	"text":"X{0} RAISE"
+},
+{
+	"id":1890586642,
+	"idString":"CHECK",
+	"text":"CHECK"
+},
+{
+	"id":-24228134,
+	"idString":"CHECK/FOLD",
+	"text":"CHECK/\nFOLD"
+},
+{
+	"id":-1985580980,
+	"idString":"BET",
+	"text":"BET"
+},
+{
+	"id":-1104861405,
+	"idString":"BEGIN_PRACTICE_MODE",
+	"text":"Practice Mode"
+},
+{
+	"id":1621168972,
+	"idString":"END_PRACTICE_MODE",
+	"text":"Exit Practice"
+},
+{
+	"id":831892404,
+	"idString":"PRACTICE_MODE_HAS_ENDED",
+	"text":"Practice mode has ended."
+},
+{
+	"id":206727827,
+	"idString":"GUIDE",
+	"text":"GUIDE"
+},
+{
+	"id":463182534,
+	"idString":"SERVICE_MAINTENANCE",
+	"text":"Service is under maintenance."
+},
+{
+	"id":73009969,
+	"idString":"SERVER_IS_UNDER_MAINTENANCE",
+	"text":"Service is under maintenance."
+},
+{
+	"id":2091962577,
+	"idString":"PERIOD",
+	"text":"Period"
+},
+{
+	"id":1101794315,
+	"idString":"LEAVE_GAME",
+	"text":"LEAVE GAME"
+},
+{
+	"id":2142613550,
+	"idString":"ERROR",
+	"text":"ERROR"
+},
+{
+	"id":775455885,
+	"idString":"COPY_CLIPBOARD",
+	"text":"COPY TO CLIPBOARD"
+},
+{
+	"id":1031109733,
+	"idString":"TRY_TO_CONNECT",
+	"text":"Try to connecting.."
+},
+{
+	"id":-1121770537,
+	"idString":"NO",
+	"text":"NO"
+},
+{
+	"id":-1754198890,
+	"idString":"CONFIRM",
+	"text":"CONFIRM"
+},
+{
+	"id":-717556119,
+	"idString":"RECEIVE",
+	"text":"RECEIVE"
+},
+{
+	"id":-26577602,
+	"idString":"TIME_REMAINING",
+	"text":"TIME REMAINING"
+},
+{
+	"id":-276253976,
+	"idString":"SELECT_AVARTAR",
+	"text":"SELECT AVARTAR"
+},
+{
+	"id":-1206153935,
+	"idString":"PLAY",
+	"text":"PLAY"
+},
+{
+	"id":789925086,
+	"idString":"BUY_IN",
+	"text":"Buy-In"
+},
+{
+	"id":-216401039,
+	"idString":"LEAGUE_BONUS",
+	"text":"LEAGUE BONUS"
+},
+{
+	"id":-2069736605,
+	"idString":"LEAGUE_RESULTS",
+	"text":"LEAGUE RESULTS"
+},
+{
+	"id":1150727133,
+	"idString":"ZONE",
+	"text":"ZONE"
+},
+{
+	"id":401405407,
+	"idString":"PRIZE",
+	"text":"PRIZE"
+},
+{
+	"id":1697296722,
+	"idString":"TAP_TO_CONTINUE",
+	"text":"TAP TO CONTINUE"
+},
+{
+	"id":-1086352056,
+	"idString":"CALCULATING",
+	"text":"Calculating.."
+},
+{
+	"id":149465205,
+	"idString":"SELECT_LANGUAGE",
+	"text":"SELECT LANGUAGE"
+},
+{
+	"id":-70091704,
+	"idString":"LOGOUT",
+	"text":"SIGN OUT"
+},
+{
+	"id":-1268139787,
+	"idString":"COPY",
+	"text":"COPY"
+},
+{
+	"id":1127121247,
+	"idString":"CS_CODE",
+	"text":"CS CODE"
+},
+{
+	"id":-297202462,
+	"idString":"BGM",
+	"text":"BGM"
+},
+{
+	"id":1518212214,
+	"idString":"LANGUAGE",
+	"text":"LANGUAGE"
+},
+{
+	"id":-1576564992,
+	"idString":"PRE_FLOP_1",
+	"text":"PRE FLOP:"
+},
+{
+	"id":-1042266564,
+	"idString":"FLOP_1",
+	"text":"FLOP:"
+},
+{
+	"id":-289399823,
+	"idString":"TURN_1",
+	"text":"TURN:"
+},
+{
+	"id":1996377001,
+	"idString":"RIVER_1",
+	"text":"RIVER:"
+},
+{
+	"id":-1900908263,
+	"idString":"LEAGUE_POINTS",
+	"text":"League Points"
+},
+{
+	"id":1266456633,
+	"idString":"LAST_LOGIN",
+	"text":"LAST SIGNIN"
+},
+{
+	"id":-963764775,
+	"idString":"GIFTS",
+	"text":"GIFTS"
+},
+{
+	"id":-1722216632,
+	"idString":"REQUEST",
+	"text":"REQUEST"
+},
+{
+	"id":352314414,
+	"idString":"SHARE_LINK",
+	"text":"SHARE LINK"
+},
+{
+	"id":15876988,
+	"idString":"YES",
+	"text":"YES"
+},
+{
+	"id":-2007987567,
+	"idString":"SERVER_ERROR",
+	"text":"SEVER ERROR"
+},
+{
+	"id":-1626865021,
+	"idString":"FINAL_RANK",
+	"text":"FINAL RANK"
+},
+{
+	"id":419504605,
+	"idString":"RETRY",
+	"text":"\nRetry?"
+},
+{
+	"id":2051191958,
+	"idString":"CONNECTION_CLOSED.",
+	"text":"CONNECTION CLOSED."
+},
+{
+	"id":-1077580023,
+	"idString":"ERROR_OCCURRED.",
+	"text":"ERROR OCCURRED."
+},
+{
+	"id":1348813118,
+	"idString":"접속_시도_중",
+	"text":"CONNECTING"
+},
+{
+	"id":-995774032,
+	"idString":"네트웍_연결_재시도",
+	"text":"CONNECTION RETRY"
+},
+{
+	"id":-664690181,
+	"idString":"LEAGUE_PROMOTION",
+	"text":"PROMOTION"
+},
+{
+	"id":-2012925112,
+	"idString":"LEAGUE_SAFE",
+	"text":"SAFE"
+},
+{
+	"id":1513280304,
+	"idString":"LEAGUE_RELEGATION",
+	"text":"RELEGATION"
+},
+{
+	"id":-2057689729,
+	"idString":"LEAVE_STAGE_IN_BET",
+	"text":"If you leave now, you'll lose your current bet."
+},
+{
+	"id":-1913928558,
+	"idString":"FourOfAKind",
+	"text":"FOUR OF A KIND"
+},
+{
+	"id":886022591,
+	"idString":"WRITE_SOMETHING",
+	"text":"write something"
+},
+{
+	"id":-24091192,
+	"idString":"NOT_ENOUGH_CHIPS",
+	"text":"Not Enough Chips."
+},
+{
+	"id":-266269596,
+	"idString":"APP_REVIEW_ASK_WHETHER_ENJOYING",
+	"text":"Enjoying Golden Poker?"
+},
+{
+	"id":375699866,
+	"idString":"REVIEW_ASKING_BTCAP_POSITIVE",
+	"text":"Yes!"
+},
+{
+	"id":551374295,
+	"idString":"REVIEW_ASKING_BTCAP_NEGATIVE",
+	"text":"Not really"
+},
+{
+	"id":102776554,
+	"idString":"APP_REVIEW_ASK_RATING",
+	"text":"How about a rating on the app store?"
+},
+{
+	"id":-2127138818,
+	"idString":"APP_REVIEW_ASK_FEEDBACK",
+	"text":"Would you mind giving us some feedback?"
+},
+{
+	"id":-905871240,
+	"idString":"REVIEW_ASKING_BTCAP_YES",
+	"text":"Ok, sure"
+},
+{
+	"id":-706044111,
+	"idString":"REVIEW_ASKING_BTCAP_NO",
+	"text":"No, thanks"
+},
+{
+	"id":1713739127,
+	"idString":"INGAME_INQUERY_MAIL_TITLE",
+	"text":"GOLDEN POKER INQUERY [{0}-{1}]"
+},
+{
+	"id":-393455273,
+	"idString":"INGAME_INQUERY_MAIL_BODY",
+	"text":"Complete here, please.\n\n\n\n________________\nCS Code : {0}\nDevice Model : {1}\nDevice OS : {2}\n________________"
+},
+{
+	"id":-1432585401,
+	"idString":"SHARE_LINK_TITLE",
+	"text":"Let's play Golden Poker - Come play... I'm getting Chips in the game if you join with this link. Help a friend out :) "
+},
+{
+	"id":-967574115,
+	"idString":"SHARE_INTENT_CHOOSER_TITLE",
+	"text":"Share Via"
+},
+{
+	"id":1447248543,
+	"idString":"FREE_GIFT_NOTIFICATION_TITLE",
+	"text":"FREE_GIFT_NOTIFICATION_MSG"
+},
+{
+	"id":870199629,
+	"idString":"FREE_GIFT_NOTIFICATION_MSG",
+	"text":"FREE_GIFT_NOTIFICATION_MSG"
+},
+{
+	"id":1010358240,
+	"idString":"EVENT_{0}X",
+	"text":"Event\n{0}X"
+},
+{
+	"id":-13507325,
+	"idString":"LANGUAGE_SELECTION_POPUP_TITLE",
+	"text":"SELECT LANGUAGE"
+},
+{
+	"id":-1728359922,
+	"idString":"COUNTRY_SELECTION_POPUP_TITLE",
+	"text":"SELECT COUNTRY"
+},
+{
+	"id":-1191356293,
+	"idString":"AD_HAS_PROBLEM_LOADING_VIDEO",
+	"text":"ERROR OCCURRED."
+}
+
+]
+}

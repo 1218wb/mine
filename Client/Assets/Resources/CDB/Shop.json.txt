@@ -1,0 +1,78 @@
+﻿{
+"typeInfo":
+{
+	"id":"I",
+	"sortNo":"I",
+	"productId":"T",
+	"rewards":"L",
+	"bonusRewards":"j",
+	"price":"I",
+	"recommend":"I",
+	"icon":"T"
+}
+,
+"records":
+[
+{
+	"id":1,
+	"sortNo":1,
+	"productId":"goldenpoker_1100",
+	"rewards":16000000,
+	"bonusRewards":[0, 20, 40, 70, 100, 130, 160, 200, 250, 300, 350],
+	"price":100000,
+	"recommend":2,
+	"icon":"ShopItem_6"
+},
+{
+	"id":2,
+	"sortNo":2,
+	"productId":"goldenpoker_1100",
+	"rewards":6000000,
+	"bonusRewards":[0, 20, 40, 70, 100, 130, 160, 200, 250, 300, 350],
+	"price":50000,
+	"recommend":0,
+	"icon":"ShopItem_5"
+},
+{
+	"id":3,
+	"sortNo":3,
+	"productId":"goldenpoker_1100",
+	"rewards":2000000,
+	"bonusRewards":[0, 20, 40, 70, 100, 130, 160, 200, 250, 300, 350],
+	"price":30000,
+	"recommend":1,
+	"icon":"ShopItem_4"
+},
+{
+	"id":4,
+	"sortNo":4,
+	"productId":"goldenpoker_1100",
+	"rewards":800000,
+	"bonusRewards":[0, 20, 40, 70, 100, 130, 160, 200, 250, 300, 350],
+	"price":10000,
+	"recommend":0,
+	"icon":"ShopItem_3"
+},
+{
+	"id":5,
+	"sortNo":5,
+	"productId":"goldenpoker_1100",
+	"rewards":300000,
+	"bonusRewards":[0, 20, 40, 70, 100, 130, 160, 200, 250, 300, 350],
+	"price":5000,
+	"recommend":0,
+	"icon":"ShopItem_2"
+},
+{
+	"id":6,
+	"sortNo":6,
+	"productId":"goldenpoker_1100",
+	"rewards":120000,
+	"bonusRewards":[0, 20, 40, 70, 100, 130, 160, 200, 250, 300, 350],
+	"price":3000,
+	"recommend":0,
+	"icon":"ShopItem_1"
+}
+
+]
+}

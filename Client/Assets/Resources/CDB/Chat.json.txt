@@ -1,0 +1,138 @@
+﻿{
+"typeInfo":
+{
+	"id":"I",
+	"sortNo":"I",
+	"localKey":"T"
+}
+,
+"records":
+[
+{
+	"id":1,
+	"sortNo":1,
+	"localKey":"CHAT_1"
+},
+{
+	"id":2,
+	"sortNo":2,
+	"localKey":"CHAT_2"
+},
+{
+	"id":3,
+	"sortNo":3,
+	"localKey":"CHAT_3"
+},
+{
+	"id":4,
+	"sortNo":4,
+	"localKey":"CHAT_4"
+},
+{
+	"id":5,
+	"sortNo":5,
+	"localKey":"CHAT_5"
+},
+{
+	"id":6,
+	"sortNo":6,
+	"localKey":"CHAT_6"
+},
+{
+	"id":7,
+	"sortNo":7,
+	"localKey":"CHAT_7"
+},
+{
+	"id":8,
+	"sortNo":8,
+	"localKey":"CHAT_8"
+},
+{
+	"id":9,
+	"sortNo":9,
+	"localKey":"CHAT_9"
+},
+{
+	"id":10,
+	"sortNo":10,
+	"localKey":"CHAT_10"
+},
+{
+	"id":11,
+	"sortNo":11,
+	"localKey":"CHAT_11"
+},
+{
+	"id":12,
+	"sortNo":12,
+	"localKey":"CHAT_12"
+},
+{
+	"id":13,
+	"sortNo":13,
+	"localKey":"CHAT_13"
+},
+{
+	"id":14,
+	"sortNo":14,
+	"localKey":"CHAT_14"
+},
+{
+	"id":15,
+	"sortNo":15,
+	"localKey":"CHAT_15"
+},
+{
+	"id":16,
+	"sortNo":16,
+	"localKey":"CHAT_16"
+},
+{
+	"id":17,
+	"sortNo":17,
+	"localKey":"CHAT_17"
+},
+{
+	"id":18,
+	"sortNo":18,
+	"localKey":"CHAT_18"
+},
+{
+	"id":19,
+	"sortNo":19,
+	"localKey":"CHAT_19"
+},
+{
+	"id":20,
+	"sortNo":20,
+	"localKey":"CHAT_20"
+},
+{
+	"id":21,
+	"sortNo":21,
+	"localKey":"CHAT_21"
+},
+{
+	"id":22,
+	"sortNo":22,
+	"localKey":"CHAT_22"
+},
+{
+	"id":23,
+	"sortNo":23,
+	"localKey":"CHAT_23"
+},
+{
+	"id":24,
+	"sortNo":24,
+	"localKey":"CHAT_24"
+},
+{
+	"id":25,
+	"sortNo":25,
+	"localKey":"CHAT_25"
+}
+
+]
+}

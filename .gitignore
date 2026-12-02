@@ -1,0 +1,7 @@
+# 공통 (클라이언트·서버 규칙은 각 폴더의 .gitignore)
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store

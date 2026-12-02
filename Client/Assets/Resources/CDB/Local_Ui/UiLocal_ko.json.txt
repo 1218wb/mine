@@ -1,0 +1,1323 @@
+﻿{
+"typeInfo":
+{
+	"id":"H",
+	"idString":"T",
+	"text":"T"
+}
+,
+"records":
+[
+{
+	"id":-1358766058,
+	"idString":"TITLE",
+	"text":"골든 포커"
+},
+{
+	"id":996280380,
+	"idString":"TITLE_SUB",
+	"text":"챔피언 쉽"
+},
+{
+	"id":-2002384485,
+	"idString":"COPYRIGHT",
+	"text":"Copyright 2019.  INDIFLAG.  All rights Reserved."
+},
+{
+	"id":328880923,
+	"idString":"CANNOT_GET_FACEBOOK_PROFILE",
+	"text":"페이스북 프로파일을 받는데 실패하였습니다."
+},
+{
+	"id":1312785325,
+	"idString":"ONLY_FACEBOOK_LOGIN_ALLOWED",
+	"text":"페이스북 로그인만 가능한 디바이스입니다."
+},
+{
+	"id":-235180920,
+	"idString":"LOGGED_ON_ANOTHER",
+	"text":"다른 기기에서 접속하였습니다."
+},
+{
+	"id":1716615825,
+	"idString":"ALREADY_ACCEPTED",
+	"text":"이미 처리되었습니다."
+},
+{
+	"id":1679546394,
+	"idString":"TIME_EXPIRED",
+	"text":"시간이 만료되었습니다."
+},
+{
+	"id":-434500810,
+	"idString":"INVALID_ID",
+	"text":"잘못된 ID입니다."
+},
+{
+	"id":-123867377,
+	"idString":"YOUR_REQUEST_FAILED",
+	"text":"요청이 실패하였습니다."
+},
+{
+	"id":-838334237,
+	"idString":"ROOM_IS_FULL",
+	"text":"빈자리가 없습니다."
+},
+{
+	"id":1838400372,
+	"idString":"LOGIN",
+	"text":"LOGIN"
+},
+{
+	"id":-1166339435,
+	"idString":"GUEST",
+	"text":"GUEST"
+},
+{
+	"id":-514820691,
+	"idString":"SOUND",
+	"text":"효과음"
+},
+{
+	"id":1786834537,
+	"idString":"VIBRATION",
+	"text":"진동"
+},
+{
+	"id":-470878181,
+	"idString":"AUTO_TOP_OFF",
+	"text":"Auto top-off"
+},
+{
+	"id":1320957657,
+	"idString":"AUTO_REBUY",
+	"text":"Auto re-buy"
+},
+{
+	"id":-1594282194,
+	"idString":"PUSH",
+	"text":"푸시 알림"
+},
+{
+	"id":401343962,
+	"idString":"BONUS_PUSH",
+	"text":" - 보너스 푸시"
+},
+{
+	"id":-601941240,
+	"idString":"MESSAGE_PUSH",
+	"text":" - 메시지 푸시"
+},
+{
+	"id":-469214348,
+	"idString":"SUPPORT",
+	"text":"서포트"
+},
+{
+	"id":987771413,
+	"idString":"LOGIN_CAUTION_BUY",
+	"text":"게스트 로그인으로는 상품을 구매할 수 없습니다.\n지금 페이스 북 로그인을 하시겠습니까?"
+},
+{
+	"id":-293893908,
+	"idString":"LOGIN_CAUTION_FRIEND",
+	"text":"게스트 로그인으로는 친구 기능을 이용할 수 없습니다.\n지금 페이스 북 로그인을 하시겠습니까?"
+},
+{
+	"id":-2144828301,
+	"idString":"LEAGUE_TIER_1",
+	"text":"NEWBIE"
+},
+{
+	"id":421647817,
+	"idString":"LEAGUE_TIER_2",
+	"text":"AMATEUR"
+},
+{
+	"id":1848042847,
+	"idString":"LEAGUE_TIER_3",
+	"text":"MINOR"
+},
+{
+	"id":-264081156,
+	"idString":"LEAGUE_TIER_4",
+	"text":"MAJOR"
+},
+{
+	"id":-2025504662,
+	"idString":"LEAGUE_TIER_5",
+	"text":"ALL STAR"
+},
+{
+	"id":508301776,
+	"idString":"LEAGUE_TIER_6",
+	"text":"SUPER STAR"
+},
+{
+	"id":1766531398,
+	"idString":"LEAGUE_TIER_7",
+	"text":"ELITE"
+},
+{
+	"id":-101434153,
+	"idString":"LEAGUE_TIER_8",
+	"text":"WORLD CLASS"
+},
+{
+	"id":-1896674239,
+	"idString":"LEAGUE_TIER_9",
+	"text":"MASTER"
+},
+{
+	"id":-1983393929,
+	"idString":"LEAGUE_TIER_10",
+	"text":"LEGEND"
+},
+{
+	"id":-20906015,
+	"idString":"LEAGUE_TIER_11",
+	"text":"GOD"
+},
+{
+	"id":65874188,
+	"idString":"PROMOTING_TO_{0}",
+	"text":"승급 {0}"
+},
+{
+	"id":1002361117,
+	"idString":"SAFE_ZONE",
+	"text":"유지"
+},
+{
+	"id":310446736,
+	"idString":"RELEGATING_TO_{0}",
+	"text":"강등 {0}"
+},
+{
+	"id":1475127519,
+	"idString":"LEAGUE",
+	"text":"리그"
+},
+{
+	"id":1140092643,
+	"idString":"STAGE_1",
+	"text":"Town\nHouse"
+},
+{
+	"id":-620937383,
+	"idString":"STAGE_2",
+	"text":"City\nCourt"
+},
+{
+	"id":-1376120881,
+	"idString":"STAGE_3",
+	"text":"County\nSpot"
+},
+{
+	"id":866032236,
+	"idString":"STAGE_4",
+	"text":"Regional\nGarden"
+},
+{
+	"id":1150921466,
+	"idString":"STAGE_5",
+	"text":"State\nPark"
+},
+{
+	"id":-577701056,
+	"idString":"STAGE_6",
+	"text":"National\nHall"
+},
+{
+	"id":-1432892458,
+	"idString":"STAGE_7",
+	"text":"Continental\nStadium"
+},
+{
+	"id":975754823,
+	"idString":"STAGE_8",
+	"text":"World\nDome"
+},
+{
+	"id":1937226304,
+	"idString":"LEVEL",
+	"text":"레벨"
+},
+{
+	"id":-61131328,
+	"idString":"STAKES",
+	"text":"Stakes"
+},
+{
+	"id":-1908412013,
+	"idString":"MIN_MAX_STAKES",
+	"text":"Stakes {0}/{1}"
+},
+{
+	"id":1341872838,
+	"idString":"BUY_IN_RANGE",
+	"text":"구매 가능 금액 {0}/{1}"
+},
+{
+	"id":254911682,
+	"idString":"SHOP",
+	"text":"상점"
+},
+{
+	"id":-562344870,
+	"idString":"BONUS",
+	"text":"보너스"
+},
+{
+	"id":-1720278463,
+	"idString":"STATS_INFO",
+	"text":"스탯 정보"
+},
+{
+	"id":1885660056,
+	"idString":"HANDS_WON",
+	"text":"승률"
+},
+{
+	"id":-1210401111,
+	"idString":"FOLD_RATIO",
+	"text":"폴드 확률"
+},
+{
+	"id":-1418364843,
+	"idString":"PRE_FLOP",
+	"text":"PRE FLOP"
+},
+{
+	"id":-816336533,
+	"idString":"FLOP",
+	"text":"FLOP"
+},
+{
+	"id":-1139293121,
+	"idString":"TURN",
+	"text":"TURN"
+},
+{
+	"id":718959796,
+	"idString":"RIVER",
+	"text":"RIVER"
+},
+{
+	"id":1461383899,
+	"idString":"PLAYED_INFO",
+	"text":"플레이 정보"
+},
+{
+	"id":-1252252787,
+	"idString":"BIGGEST_PRIZE_WON",
+	"text":"최대 상금"
+},
+{
+	"id":-601537463,
+	"idString":"BIGGEST_WON",
+	"text":"최대 승리 금액"
+},
+{
+	"id":-552342638,
+	"idString":"BEST_HAND",
+	"text":"최고의 핸드"
+},
+{
+	"id":1268891566,
+	"idString":"HIGHEST_LEAGUE_PLAYED",
+	"text":"최고 상위 리그"
+},
+{
+	"id":695367696,
+	"idString":"IMAGE_SELECT",
+	"text":"이미지 선택"
+},
+{
+	"id":-3489560,
+	"idString":"CANCEL",
+	"text":"취소"
+},
+{
+	"id":-1148416519,
+	"idString":"OK",
+	"text":"확인"
+},
+{
+	"id":669625889,
+	"idString":"CHANGE",
+	"text":"변경"
+},
+{
+	"id":1560050036,
+	"idString":"GM",
+	"text":"GM"
+},
+{
+	"id":310351002,
+	"idString":"TIMESPAN_{0}MINUTES_{1}SECONDS",
+	"text":"{0}분 {1:00}초"
+},
+{
+	"id":2004579405,
+	"idString":"TIMESPAN_{0}HOURS_{1}MINUTES",
+	"text":"{0}시간 {1:00}분"
+},
+{
+	"id":1869493183,
+	"idString":"TIMESPAN_{0}DAYS_{1}HOURS",
+	"text":"{0}일 {1:00}시간"
+},
+{
+	"id":-365854804,
+	"idString":"FRIENDS",
+	"text":"친구"
+},
+{
+	"id":1850096642,
+	"idString":"ACCEPT",
+	"text":"수락"
+},
+{
+	"id":1885782476,
+	"idString":"REFUSE",
+	"text":"거절"
+},
+{
+	"id":1050866811,
+	"idString":"UNFRIEND",
+	"text":"친구 해제"
+},
+{
+	"id":-188326587,
+	"idString":"PROFILE",
+	"text":"정보"
+},
+{
+	"id":-60634720,
+	"idString":"EXCEEDED_GIFT",
+	"text":"금일 받을 수 있는 선물의 개수를 초과하였습니다"
+},
+{
+	"id":383427279,
+	"idString":"APPLICATIONS_SENT",
+	"text":"보낸 신청 리스트"
+},
+{
+	"id":1321374207,
+	"idString":"HOW_DEAL_GUEST_ACCOUNT",
+	"text":"사용하던 게스트 계정 플레이어가 존재합니다. 이어받겠습니까?"
+},
+{
+	"id":-1907415631,
+	"idString":"INHERIT_GUEST",
+	"text":"이어받기"
+},
+{
+	"id":1824270126,
+	"idString":"REMOVE_GUEST",
+	"text":"삭제"
+},
+{
+	"id":-1326740046,
+	"idString":"TODAY",
+	"text":"오늘"
+},
+{
+	"id":657639694,
+	"idString":"YESTERDAY",
+	"text":"어제"
+},
+{
+	"id":289229230,
+	"idString":"N_DAYS_AGO",
+	"text":"{0}일 전"
+},
+{
+	"id":2145659047,
+	"idString":"FRIENDS_GIFT_BONUS_GUIDE_{0}_{1}_{2}",
+	"text":"{0} 리그 혜택    모든 선물 {1}% 추가    일일 선물 받기 {2}개  "
+},
+{
+	"id":-323363271,
+	"idString":"SEND",
+	"text":"보내기"
+},
+{
+	"id":-1584859176,
+	"idString":"COLLECT",
+	"text":"받기"
+},
+{
+	"id":1911437018,
+	"idString":"SEND_AND_COLLECT",
+	"text":"보내기/받기"
+},
+{
+	"id":1650005756,
+	"idString":"SEND_ALL",
+	"text":"모두 보내기"
+},
+{
+	"id":407046076,
+	"idString":"COLLECT_ALL",
+	"text":"모두 받기"
+},
+{
+	"id":1733560288,
+	"idString":"SEND_AND_COLLECT_ALL",
+	"text":"모두 받기 보내기"
+},
+{
+	"id":1629437155,
+	"idString":"COLLECTED_{0}/{1}",
+	"text":"오늘 받은 선물 {0}/{1}"
+},
+{
+	"id":1034142109,
+	"idString":"YOUR_FRIEND",
+	"text":"친구"
+},
+{
+	"id":-1465385542,
+	"idString":"ADD_FRIENDS",
+	"text":"친구요청하기"
+},
+{
+	"id":-1197431710,
+	"idString":"REQUEST_SENT",
+	"text":"친구요청중"
+},
+{
+	"id":-134128215,
+	"idString":"REQUEST_RECV",
+	"text":"친구수락하기"
+},
+{
+	"id":33333058,
+	"idString":"CAN_BE_FRIEND_IN_{0}",
+	"text":"친구가능 {0}"
+},
+{
+	"id":-512778672,
+	"idString":"REMOVE_FRIEND_CONFIRM",
+	"text":"{0}님을 친구목록에서 삭제하시겠습니까?"
+},
+{
+	"id":1409201469,
+	"idString":"FREE_GIFT_IN",
+	"text":"무료 선물"
+},
+{
+	"id":-2012471818,
+	"idString":"{0}_OF_{1}",
+	"text":"{0} / {1}"
+},
+{
+	"id":1222928111,
+	"idString":"CHAT_1",
+	"text":"Haha!"
+},
+{
+	"id":-772982955,
+	"idString":"CHAT_2",
+	"text":"Thanks"
+},
+{
+	"id":-1494612029,
+	"idString":"CHAT_3",
+	"text":"Good luck"
+},
+{
+	"id":948867680,
+	"idString":"CHAT_4",
+	"text":"Nice hand"
+},
+{
+	"id":1334420214,
+	"idString":"CHAT_5",
+	"text":"Lucky"
+},
+{
+	"id":-696192180,
+	"idString":"CHAT_6",
+	"text":"No way"
+},
+{
+	"id":-1584938022,
+	"idString":"CHAT_7",
+	"text":"Bluff"
+},
+{
+	"id":825810507,
+	"idString":"CHAT_8",
+	"text":"No takers?"
+},
+{
+	"id":1178595037,
+	"idString":"CHAT_9",
+	"text":"Up for the challenge?"
+},
+{
+	"id":439828985,
+	"idString":"CHAT_10",
+	"text":"Well Played"
+},
+{
+	"id":1831891311,
+	"idString":"CHAT_11",
+	"text":"So close"
+},
+{
+	"id":-197582635,
+	"idString":"CHAT_12",
+	"text":"Well played"
+},
+{
+	"id":-2093084605,
+	"idString":"CHAT_13",
+	"text":"Hi"
+},
+{
+	"id":492471776,
+	"idString":"CHAT_14",
+	"text":"Yes"
+},
+{
+	"id":1784526198,
+	"idString":"CHAT_15",
+	"text":"Wow!"
+},
+{
+	"id":-212540212,
+	"idString":"CHAT_16",
+	"text":"LoL!"
+},
+{
+	"id":-2074880934,
+	"idString":"CHAT_17",
+	"text":"You too"
+},
+{
+	"id":351062475,
+	"idString":"CHAT_18",
+	"text":"I would have won"
+},
+{
+	"id":1676409181,
+	"idString":"CHAT_19",
+	"text":"ZZZzzzzz"
+},
+{
+	"id":410124192,
+	"idString":"CHAT_20",
+	"text":"I know"
+},
+{
+	"id":1870057270,
+	"idString":"CHAT_21",
+	"text":"I agree"
+},
+{
+	"id":-159408500,
+	"idString":"CHAT_22",
+	"text":"OMG"
+},
+{
+	"id":-2122797542,
+	"idString":"CHAT_23",
+	"text":"Bye"
+},
+{
+	"id":521943993,
+	"idString":"CHAT_24",
+	"text":"Bring it on"
+},
+{
+	"id":1746602799,
+	"idString":"CHAT_25",
+	"text":"Come on man"
+},
+{
+	"id":791814600,
+	"idString":"HANDRANK_1",
+	"text":"하이 카드"
+},
+{
+	"id":-1237618574,
+	"idString":"HANDRANK_2",
+	"text":"원페어"
+},
+{
+	"id":-1053015836,
+	"idString":"HANDRANK_3",
+	"text":"투페어"
+},
+{
+	"id":1599657287,
+	"idString":"HANDRANK_4",
+	"text":"트리플"
+},
+{
+	"id":677373393,
+	"idString":"HANDRANK_5",
+	"text":"스트레이트"
+},
+{
+	"id":-1319717781,
+	"idString":"HANDRANK_6",
+	"text":"플러시"
+},
+{
+	"id":-967736067,
+	"idString":"HANDRANK_7",
+	"text":"풀 하우스"
+},
+{
+	"id":1458477420,
+	"idString":"HANDRANK_8",
+	"text":"포 카드"
+},
+{
+	"id":568961530,
+	"idString":"HANDRANK_9",
+	"text":"스트레이트 플러시"
+},
+{
+	"id":675954809,
+	"idString":"HANDRANK_10",
+	"text":"로얄 스트레이트 플러시"
+},
+{
+	"id":830644828,
+	"idString":"LEAGUE_BENEFITS_MSG",
+	"text":"[FEB904]{0}[-] 리그 혜택: [FEB904]{1}%[-] 보너스"
+},
+{
+	"id":-993076544,
+	"idString":"RECEIVED_MAILS_{0}",
+	"text":"받은우편 수 [FFFFFF]{0}[-]"
+},
+{
+	"id":-692593514,
+	"idString":"THE_USER_CANNOT_RECV_MORE_FRIEND_REQUEST",
+	"text":"상대방이 더 이상 친구 요청을 받을 수 없습니다."
+},
+{
+	"id":-1337136307,
+	"idString":"YOU_CANNOT_SEND_MORE_FRIEND_REQUEST",
+	"text":"더 이상 친구 요청을 할 수 없습니다."
+},
+{
+	"id":-466305057,
+	"idString":"THE_USER_CANNOT_ADD_MORE_FRIENDS",
+	"text":"상대방이 더 이상 친구를 추가할 수 없습니다"
+},
+{
+	"id":853074360,
+	"idString":"YOU_CANNOT_ADD_MORE_FRIENDS",
+	"text":"더 이상 친구를 추가할 수 없습니다"
+},
+{
+	"id":148064586,
+	"idString":"NOTICE",
+	"text":"주의"
+},
+{
+	"id":-206491364,
+	"idString":"NEWTABLE_NOTICE",
+	"text":"칩이 부족하여 새로운 테이블로 이동할 수 없습니다.\n상점으로 이동하시겠습니까?"
+},
+{
+	"id":720709154,
+	"idString":"LOBBY",
+	"text":"로비"
+},
+{
+	"id":1418108055,
+	"idString":"게임을_종료하시겠습니까?",
+	"text":"\n\n게임을 종료하시겠습니까?"
+},
+{
+	"id":1253852224,
+	"idString":"EXIT_GAME",
+	"text":"게임 종료"
+},
+{
+	"id":-921251515,
+	"idString":"RECONNECT",
+	"text":"재연결"
+},
+{
+	"id":-1201279914,
+	"idString":"INVITE",
+	"text":"초대"
+},
+{
+	"id":-1267678343,
+	"idString":"RATE_US",
+	"text":"평점주기"
+},
+{
+	"id":-2050812685,
+	"idString":"SETTINGS",
+	"text":"세팅"
+},
+{
+	"id":-251396994,
+	"idString":"MAILBOX",
+	"text":"우편함"
+},
+{
+	"id":788585051,
+	"idString":"GET_ALL",
+	"text":"모두 받기"
+},
+{
+	"id":-134606579,
+	"idString":"DELETE",
+	"text":"삭제"
+},
+{
+	"id":1011825540,
+	"idString":"NET_ERROR",
+	"text":"네트워크 에러"
+},
+{
+	"id":913265750,
+	"idString":"NETWORK_UNSTABLE.",
+	"text":"\n네트워크가 불안정 합니다."
+},
+{
+	"id":819831739,
+	"idString":"LEADER_PRIZES",
+	"text":"순위 및 상금"
+},
+{
+	"id":-1211709497,
+	"idString":"PRIZE_POOL",
+	"text":"총 상금"
+},
+{
+	"id":-1166580778,
+	"idString":"1ST_PLACE_PRIZE",
+	"text":"1위 상금"
+},
+{
+	"id":-1111454827,
+	"idString":"MOST_POPULAR",
+	"text":"MOST\nPOPULAR"
+},
+{
+	"id":820422751,
+	"idString":"BEST_VALUE",
+	"text":"BEST\nVALUE"
+},
+{
+	"id":1487023211,
+	"idString":"WINNER",
+	"text":"Winner!"
+},
+{
+	"id":-1713269523,
+	"idString":"PLEASE_WAIT_FOR_THE_NEXT_HAND",
+	"text":"다음 게임을 기다려 주세요."
+},
+{
+	"id":-1142041535,
+	"idString":"NOT_ENOUGH_MONEY",
+	"text":"칩이 부족합니다."
+},
+{
+	"id":-736332758,
+	"idString":"RECOMMEND",
+	"text":"추천 리그"
+},
+{
+	"id":-7411837,
+	"idString":"MIN",
+	"text":"최소"
+},
+{
+	"id":-2018946152,
+	"idString":"EXIT_TO_LOBBY",
+	"text":"로비로 이동"
+},
+{
+	"id":1771015638,
+	"idString":"HAND_RANK",
+	"text":"핸드 랭크"
+},
+{
+	"id":-1921176777,
+	"idString":"NEW_TABLE",
+	"text":"다른 경기장으로"
+},
+{
+	"id":-1711245541,
+	"idString":"GET_CHIPS",
+	"text":"칩 구매"
+},
+{
+	"id":282506299,
+	"idString":"RETRY_SECONDS",
+	"text":"{0}초후 재시도"
+},
+{
+	"id":-220825992,
+	"idString":"IMPORT_PHOTO",
+	"text":"사진 불러오기"
+},
+{
+	"id":1390799486,
+	"idString":"AVARTARS",
+	"text":"아바타"
+},
+{
+	"id":-388466605,
+	"idString":"ADD_NOW",
+	"text":"추가하기"
+},
+{
+	"id":-1739411910,
+	"idString":"REMOVE_NOW",
+	"text":"삭제하기"
+},
+{
+	"id":147939891,
+	"idString":"SHOP_BONUS",
+	"text":"BONUS"
+},
+{
+	"id":-654956800,
+	"idString":"PURCHASE_COMPLETE",
+	"text":"구매 완료"
+},
+{
+	"id":-1895860100,
+	"idString":"HAND_RANK_CHART",
+	"text":"핸드 랭크 차트"
+},
+{
+	"id":1598910703,
+	"idString":"HANDRANK_11",
+	"text":"로얄 플러시"
+},
+{
+	"id":-2089652836,
+	"idString":"ALL_IN",
+	"text":"올인"
+},
+{
+	"id":2124428413,
+	"idString":"X{0}_BLIND",
+	"text":"X{0} 블라인드"
+},
+{
+	"id":593413852,
+	"idString":"X{0}_POT",
+	"text":"X{0} 팟"
+},
+{
+	"id":1599003899,
+	"idString":"{0}_POT",
+	"text":"{0} 팟"
+},
+{
+	"id":-1643040392,
+	"idString":"POT",
+	"text":"팟"
+},
+{
+	"id":1627218053,
+	"idString":"RAISE",
+	"text":"레이즈"
+},
+{
+	"id":-1871994465,
+	"idString":"FOLD",
+	"text":"폴드"
+},
+{
+	"id":1941485675,
+	"idString":"CALL",
+	"text":"콜"
+},
+{
+	"id":-800188551,
+	"idString":"X{0}_RAISE",
+	"text":"X{0} 레이즈"
+},
+{
+	"id":1890586642,
+	"idString":"CHECK",
+	"text":"체크"
+},
+{
+	"id":-24228134,
+	"idString":"CHECK/FOLD",
+	"text":"체크/\n폴드"
+},
+{
+	"id":-1985580980,
+	"idString":"BET",
+	"text":"베팅"
+},
+{
+	"id":-1104861405,
+	"idString":"BEGIN_PRACTICE_MODE",
+	"text":"연습모드"
+},
+{
+	"id":1621168972,
+	"idString":"END_PRACTICE_MODE",
+	"text":"연습모드 종료"
+},
+{
+	"id":831892404,
+	"idString":"PRACTICE_MODE_HAS_ENDED",
+	"text":"연습모드가 종료되었습니다."
+},
+{
+	"id":206727827,
+	"idString":"GUIDE",
+	"text":"알   림"
+},
+{
+	"id":463182534,
+	"idString":"SERVICE_MAINTENANCE",
+	"text":"서버 점검 중"
+},
+{
+	"id":73009969,
+	"idString":"SERVER_IS_UNDER_MAINTENANCE",
+	"text":"서버 점검 중입니다."
+},
+{
+	"id":2091962577,
+	"idString":"PERIOD",
+	"text":"시간"
+},
+{
+	"id":1101794315,
+	"idString":"LEAVE_GAME",
+	"text":"나가기"
+},
+{
+	"id":2142613550,
+	"idString":"ERROR",
+	"text":"에러"
+},
+{
+	"id":775455885,
+	"idString":"COPY_CLIPBOARD",
+	"text":"클립보드로 복사"
+},
+{
+	"id":1031109733,
+	"idString":"TRY_TO_CONNECT",
+	"text":"접속 중"
+},
+{
+	"id":-1121770537,
+	"idString":"NO",
+	"text":"아니오"
+},
+{
+	"id":-1754198890,
+	"idString":"CONFIRM",
+	"text":"확정"
+},
+{
+	"id":-717556119,
+	"idString":"RECEIVE",
+	"text":"받기"
+},
+{
+	"id":-26577602,
+	"idString":"TIME_REMAINING",
+	"text":"남은 시간"
+},
+{
+	"id":-276253976,
+	"idString":"SELECT_AVARTAR",
+	"text":"아바타"
+},
+{
+	"id":-1206153935,
+	"idString":"PLAY",
+	"text":"플레이"
+},
+{
+	"id":789925086,
+	"idString":"BUY_IN",
+	"text":"Buy-In"
+},
+{
+	"id":-216401039,
+	"idString":"LEAGUE_BONUS",
+	"text":"리그 보너스"
+},
+{
+	"id":-2069736605,
+	"idString":"LEAGUE_RESULTS",
+	"text":"리그 결과"
+},
+{
+	"id":1150727133,
+	"idString":"ZONE",
+	"text":"승급 여부"
+},
+{
+	"id":401405407,
+	"idString":"PRIZE",
+	"text":"상금"
+},
+{
+	"id":1697296722,
+	"idString":"TAP_TO_CONTINUE",
+	"text":"아무 곳이나 터치하세요"
+},
+{
+	"id":-1086352056,
+	"idString":"CALCULATING",
+	"text":"계산중"
+},
+{
+	"id":149465205,
+	"idString":"SELECT_LANGUAGE",
+	"text":"언어 선택"
+},
+{
+	"id":-70091704,
+	"idString":"LOGOUT",
+	"text":"SIGN OUT"
+},
+{
+	"id":-1268139787,
+	"idString":"COPY",
+	"text":"복사"
+},
+{
+	"id":1127121247,
+	"idString":"CS_CODE",
+	"text":"CS CODE"
+},
+{
+	"id":-297202462,
+	"idString":"BGM",
+	"text":"BGM"
+},
+{
+	"id":1518212214,
+	"idString":"LANGUAGE",
+	"text":"언어"
+},
+{
+	"id":-1576564992,
+	"idString":"PRE_FLOP_1",
+	"text":"PRE FLOP:"
+},
+{
+	"id":-1042266564,
+	"idString":"FLOP_1",
+	"text":"FLOP:"
+},
+{
+	"id":-289399823,
+	"idString":"TURN_1",
+	"text":"TURN:"
+},
+{
+	"id":1996377001,
+	"idString":"RIVER_1",
+	"text":"RIVER:"
+},
+{
+	"id":-1900908263,
+	"idString":"LEAGUE_POINTS",
+	"text":"리그 포인트"
+},
+{
+	"id":1266456633,
+	"idString":"LAST_LOGIN",
+	"text":"LAST SIGNIN"
+},
+{
+	"id":-963764775,
+	"idString":"GIFTS",
+	"text":"선물"
+},
+{
+	"id":-1722216632,
+	"idString":"REQUEST",
+	"text":"친구 요청"
+},
+{
+	"id":352314414,
+	"idString":"SHARE_LINK",
+	"text":"링크 공유"
+},
+{
+	"id":15876988,
+	"idString":"YES",
+	"text":"예"
+},
+{
+	"id":-2007987567,
+	"idString":"SERVER_ERROR",
+	"text":"SEVER ERROR"
+},
+{
+	"id":-1626865021,
+	"idString":"FINAL_RANK",
+	"text":"최종 순위"
+},
+{
+	"id":419504605,
+	"idString":"RETRY",
+	"text":"\n다시 시도하시겠습니까?"
+},
+{
+	"id":2051191958,
+	"idString":"CONNECTION_CLOSED.",
+	"text":"접속이 끊겼습니다."
+},
+{
+	"id":-1077580023,
+	"idString":"ERROR_OCCURRED.",
+	"text":"오류가 발생했습니다."
+},
+{
+	"id":1348813118,
+	"idString":"접속_시도_중",
+	"text":"접속 중"
+},
+{
+	"id":-995774032,
+	"idString":"네트웍_연결_재시도",
+	"text":"연결 재시도"
+},
+{
+	"id":-664690181,
+	"idString":"LEAGUE_PROMOTION",
+	"text":"승급"
+},
+{
+	"id":-2012925112,
+	"idString":"LEAGUE_SAFE",
+	"text":"유지"
+},
+{
+	"id":1513280304,
+	"idString":"LEAGUE_RELEGATION",
+	"text":"강등"
+},
+{
+	"id":-2057689729,
+	"idString":"LEAVE_STAGE_IN_BET",
+	"text":"지금 나가면, 현재까지 \n베팅한 금액을 모두 잃게 됩니다."
+},
+{
+	"id":-1913928558,
+	"idString":"FourOfAKind",
+	"text":"포카드"
+},
+{
+	"id":886022591,
+	"idString":"WRITE_SOMETHING",
+	"text":"write something"
+},
+{
+	"id":-24091192,
+	"idString":"NOT_ENOUGH_CHIPS",
+	"text":"칩이 부족합니다."
+},
+{
+	"id":-266269596,
+	"idString":"APP_REVIEW_ASK_WHETHER_ENJOYING",
+	"text":"골든 포커를 재밌게 즐기고 계십니까?"
+},
+{
+	"id":375699866,
+	"idString":"REVIEW_ASKING_BTCAP_POSITIVE",
+	"text":"네, 맘에 들어요"
+},
+{
+	"id":551374295,
+	"idString":"REVIEW_ASKING_BTCAP_NEGATIVE",
+	"text":"별로입니다"
+},
+{
+	"id":102776554,
+	"idString":"APP_REVIEW_ASK_RATING",
+	"text":"앱스토어에 평가를 부탁드려도 될까요?"
+},
+{
+	"id":-2127138818,
+	"idString":"APP_REVIEW_ASK_FEEDBACK",
+	"text":"어떤점이 아쉬운지 의견을 부탁드려요."
+},
+{
+	"id":-905871240,
+	"idString":"REVIEW_ASKING_BTCAP_YES",
+	"text":"네, 좋아요"
+},
+{
+	"id":-706044111,
+	"idString":"REVIEW_ASKING_BTCAP_NO",
+	"text":"싫어요"
+},
+{
+	"id":1713739127,
+	"idString":"INGAME_INQUERY_MAIL_TITLE",
+	"text":"골든 포커 유저문의 [{0}-{1}]"
+},
+{
+	"id":-393455273,
+	"idString":"INGAME_INQUERY_MAIL_BODY",
+	"text":"이 곳에 내용을 작성해주세요.\n\n\n\n________________\nCS Code : {0}\nDevice Model : {1}\nDevice OS : {2}\n________________"
+},
+{
+	"id":-1432585401,
+	"idString":"SHARE_LINK_TITLE",
+	"text":"골든 포커 같이 해요!"
+},
+{
+	"id":-967574115,
+	"idString":"SHARE_INTENT_CHOOSER_TITLE",
+	"text":"공유하기"
+},
+{
+	"id":1447248543,
+	"idString":"FREE_GIFT_NOTIFICATION_TITLE",
+	"text":"FREE_GIFT_NOTIFICATION_MSG"
+},
+{
+	"id":870199629,
+	"idString":"FREE_GIFT_NOTIFICATION_MSG",
+	"text":"FREE_GIFT_NOTIFICATION_MSG"
+},
+{
+	"id":1010358240,
+	"idString":"EVENT_{0}X",
+	"text":"Event\n{0}X"
+},
+{
+	"id":-13507325,
+	"idString":"LANGUAGE_SELECTION_POPUP_TITLE",
+	"text":"언어 선택"
+},
+{
+	"id":-1728359922,
+	"idString":"COUNTRY_SELECTION_POPUP_TITLE",
+	"text":"국가 선택"
+},
+{
+	"id":-1191356293,
+	"idString":"AD_HAS_PROBLEM_LOADING_VIDEO",
+	"text":"오류가 발생했습니다."
+}
+
+]
+}

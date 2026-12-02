@@ -1,0 +1,101 @@
+{
+  "CurrentTest": {
+    "ServerAddress": "192.168.0.10:5883",
+    "Type": 2,
+    "Name": "PlayTest 0",
+    "Desc": null,
+    "ClientCount": 30,
+    "LoginsPerSec": 0,
+    "LoginIdForm": "bot_{0:D4}",
+    "LoginIdSeqBegin": 0,
+    "RepeatCount": 100,
+    "RepeatGap": 1,
+    "Args": [
+      {
+        "Name": "StageIdFrom",
+        "Desc": null,
+        "Value": "1",
+        "Type": 0
+      },
+      {
+        "Name": "StageIdTo",
+        "Desc": null,
+        "Value": "1",
+        "Type": 0
+      },
+      {
+        "Name": "TurnCount",
+        "Desc": null,
+        "Value": "100",
+        "Type": 0
+      }
+    ]
+  },
+  "TestPresets": [
+    {
+      "ServerAddress": null,
+      "Type": 0,
+      "Name": "aa",
+      "Desc": null,
+      "ClientCount": 0,
+      "LoginsPerSec": 0,
+      "LoginIdForm": "aa",
+      "LoginIdSeqBegin": 0,
+      "RepeatCount": 0,
+      "RepeatGap": 0,
+      "Args": [
+        {
+          "Name": "MyVal1",
+          "Desc": null,
+          "Value": "1",
+          "Type": 0
+        },
+        {
+          "Name": "MyVal2",
+          "Desc": null,
+          "Value": "2",
+          "Type": 0
+        }
+      ]
+    },
+    {
+      "ServerAddress": "192.168.0.10:5883",
+      "Type": 1,
+      "Name": "LoginTest",
+      "Desc": null,
+      "ClientCount": 1,
+      "LoginsPerSec": 0,
+      "LoginIdForm": "bot_{0:D4}",
+      "LoginIdSeqBegin": 0,
+      "RepeatCount": 1,
+      "RepeatGap": 1,
+      "Args": []
+    },
+    {
+      "ServerAddress": "192.168.0.10:5883",
+      "Type": 2,
+      "Name": "PlayTest 0",
+      "Desc": null,
+      "ClientCount": 1,
+      "LoginsPerSec": 0,
+      "LoginIdForm": "bot_{0:D4}",
+      "LoginIdSeqBegin": 0,
+      "RepeatCount": 1,
+      "RepeatGap": 1,
+      "Args": [
+        {
+          "Name": "StageIdFrom",
+          "Desc": null,
+          "Value": "1",
+          "Type": 0
+        },
+        {
+          "Name": "StageIdTo",
+          "Desc": null,
+          "Value": "1",
+          "Type": 0
+        }
+      ]
+    }
+  ]
+}

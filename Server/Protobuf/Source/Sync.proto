@@ -1,0 +1,125 @@
+﻿syntax = "proto3";
+package Protocol.Sync;
+
+import "ErrorCode.proto";
+import "Enums.proto";
+import "Entities.proto";
+
+message Error
+{
+    ErrorCode ErrorCode = 1;
+	string ErrorDesc = 2;
+	string StackInfo = 3;
+}
+
+message RoomUpdateState
+{
+	Entities.RoomStatus RoomStatus = 1;
+}
+
+message RoomPredeal
+{
+	Entities.RoomStatus RoomStatus = 1;
+	string HistoryInfo = 2;
+}
+
+message RoomPreflop
+{
+	int32 HeroSeat = 1;
+	Entities.RoomStatus RoomStatusIfHasWinner = 2;
+	string HistoryInfo = 3;
+}
+
+message RoomUserEnter
+{
+	int32 SeatIdx = 1;
+	int32 PlayerUid = 2;
+	int32 PlayerToken = 3;
+	string Nickname = 4;
+	int64 PortraitEx = 5;
+	int64 Money = 6;
+}
+
+message RoomUserExit
+{
+	int32 SeatIdx = 1;
+	int32 PlayerUid = 2;
+	int32 PlayerToken = 3;
+	Entities.RoomStatus RoomStatus = 4;
+	bool RoomStateChanged = 5;
+	bool IsHero = 6;
+}
+
+message RoomHandAction
+{
+	int32 SeatIdx = 1;
+	int32 PlayerToken = 2;
+	int32 ActionType = 3;
+	int64 BetMoney = 4;
+	Entities.RoomStatus RoomStatus = 5;
+	string HistoryInfo = 6;
+}
+
+message PlayerInfo
+{
+	Entities.PlayerStatus PlayerStatus = 1;
+}
+
+message WealthInfo
+{
+	Entities.WealthStatus WealthStatus = 1;
+}
+
+message LeagueInfo
+{
+	Entities.LeagueZoneStatus ZoneStatus = 1;
+	//int32 ResolvedPlayerUid = 2;
+	//int32 ResolvedTierDelta = 3;
+}
+
+// LeagueInfo와는 달리 ZoneStatus의 ZonePlayers엔 모든 Player대신 변경된 Player만 들어있다.
+message LeaguePartialInfo
+{
+	Entities.LeagueZoneStatus ZoneStatus = 1;
+}
+
+message LeagueSettleBegin
+{
+}
+
+message LeagueSettleEnd
+{
+	int64 LeagueBeginTime = 1;
+	int64 LeagueEndTime = 2;
+	Entities.LeagueZoneStatus ZoneStatus = 3;
+	Entities.LeagueResult LeagueResult = 4;
+}
+
+message Speech
+{
+	int32 PlayerUid = 1;
+	int32 MacroId = 2;
+	string Message = 3;
+}
+
+message ShowHoleCards
+{
+	int32 PlayerUid = 1;
+	int32 HoleCard0 = 2;
+	int32 HoleCard1 = 3;
+}
+
+message TickerInfo
+{
+	Entities.TickerStatus TickerStatus = 1;
+}
+
+message EventsInfo
+{
+	repeated Entities.Eventplan Events = 1;
+}
+
+message KickOut
+{
+	Enums.KickOutReasons Reason = 1;
+}

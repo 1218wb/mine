@@ -1,0 +1,48 @@
+* 에러로그 시급
+* UserTask의 추가삭제
+* 트랜잭션 실패 테스트
+* UserTask의 WeakReference로 접속여부를 체크하자
+* UserTask의 모든 비동기 완료 상태를 알 수 있는가
+* 클라에 정산완료신호보다 ZoneStatus신호가 먼저온다면?
+* OnRequest_PayReward에서 에러로그 필요.
+* 우편 로컬라이즈
+* 게임서버 접속 안될때는 Front접속유도. Front접속 안되는 경우는?
+* Font접속 안될때 타임아웃 계속 뜨는 문제.
+* 자동 폴드시 로비로 추방기능 되었나?
+* 절전모드 해제 해야할 것.
+* 패킷에서 Retry 등 제거?
+
+룸
+* handtype대신 Score(eval)을 보낼 것.
+* response및 Sync에 시퀀스 번호 도입 고민.
+* 유저 입장시 너무 빨리 시작.
+* 늘어난 룸을 줄일 수 있는가(빈방이 여러개 있는 경우, '룸이동'기능이 퇴색).
+
+리그
+* 사건번호 추가. 클라 자체에서 동기화 필요.
+* 티어가 다르면 결제를 해야 하는가?
+* 룸에 머물러 있는 유저의 Score2는 언제 초기화 되는가?
+* 재요청 제거
+* 연결이 끊어져도 보상을 주는가. Stats는 갱신되는가
+* 룸 액션에 대한 응답도 역전이 있을 것 같음
+* 쓰레드 체크하는 함수 필요
+* 트렌젝션안에 Player.lv = newLv을 넣어야 할까?
+* JsonFX테스트
+* 예외처리 - try { handler.OnMessage(notifier, msg); }
+
+최적화
+Task에 부여되는 Strand는 랜덤 대신 Layer에서의 처리량에 따라 제어.
+* Room.Update되는 간격을 줄일 것.
+* HandEngine.RoomEvent제거.
+Misc에 넣을것
+* 초기money지급량
+
+클라
+* SmallCard 숨기기 필요
+* 레벨업 연출시 방을 나오는 경우
+* NativePlugin.Instance.GetCountryCode()
+* Facebook 초기화 실패인 경우
+
+출시전
+* PlayerID 1000부터
+

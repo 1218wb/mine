@@ -1,0 +1,118 @@
+﻿{
+"typeInfo":
+{
+	"id":"h",
+	"idString":"T",
+	"value":"j"
+}
+,
+"records":
+[
+{
+	"id":-1420795148,
+	"idString":"Dummy2",
+	"value":["dummy"]
+},
+{
+	"id":228891695,
+	"idString":"GoogleProducts",
+	"value":["goldenpoker_1100"]
+},
+{
+	"id":2087725013,
+	"idString":"PrizePoolTimeRewardsUpdateSec",
+	"value":1
+},
+{
+	"id":1819464742,
+	"idString":"RoomStandingTimeoutSec",
+	"value":600
+},
+{
+	"id":-1358775250,
+	"idString":"AutoFoldMaxCount",
+	"value":2
+},
+{
+	"id":-661287976,
+	"idString":"MaxStage",
+	"value":8
+},
+{
+	"id":-1237451798,
+	"idString":"TimeRewardsPeriod",
+	"value":4
+},
+{
+	"id":1149566899,
+	"idString":"TimeRewardsValue",
+	"value":5000
+},
+{
+	"id":-401896584,
+	"idString":"TimeRewardsBonusPercent",
+	"value":[0, 30, 50, 70, 100, 130, 160, 200, 250, 300, 350]
+},
+{
+	"id":103852808,
+	"idString":"MaxFriendRequests",
+	"value":20
+},
+{
+	"id":-816026321,
+	"idString":"MaxFriends",
+	"value":60
+},
+{
+	"id":479831809,
+	"idString":"FriendsGift",
+	"value":1000
+},
+{
+	"id":883572461,
+	"idString":"FriendsGiftBonusPercent",
+	"value":[0,10,20,30,40,50,60,70,80,100]
+},
+{
+	"id":-1741780308,
+	"idString":"FriendsGiftsLimit",
+	"value":[5,10,15,20,25,30,35,40,45,50]
+},
+{
+	"id":-2030382465,
+	"idString":"NumOfPortraits",
+	"value":16
+},
+{
+	"id":148171429,
+	"idString":"LvForAppReview",
+	"value":3
+},
+{
+	"id":798901847,
+	"idString":"AppReviewUrl_Google",
+	"value":["https://play.google.com/store/apps/details?id=com.indiflag.goldenpoker"]
+},
+{
+	"id":1523436758,
+	"idString":"ShareLinkUrl_Google",
+	"value":["https://play.google.com/store/apps/details?id=com.indiflag.goldenpoker&referrer={0}"]
+},
+{
+	"id":-1813017495,
+	"idString":"InqueryEmailAddress",
+	"value":["tora2030@gmail.com"]
+},
+{
+	"id":-1062054530,
+	"idString":"AdRewards",
+	"value":3000
+},
+{
+	"id":1324504583,
+	"idString":"AdRewardingCountProtection",
+	"value":20
+}
+
+]
+}

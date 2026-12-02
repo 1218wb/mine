@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 11400000}
+  m_Layer: 5
+  m_Name: ViewSettings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 36000, z: 0}
+  m_LocalScale: {x: 360, y: 360, z: 360}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bc3121a2c2dad469ee6a1c1b5e914c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Common:
+    PortraitMaskTex: {fileID: 2800000, guid: ce99e9bea2d5d0049b09c14cc47c8ff8, type: 3}
+    LeagueTierPromoteColor: {r: 0, g: 1, b: 0.16666651, a: 1}
+    LeagueTierKeepColor: {r: 1, g: 0.5, b: 0, a: 1}
+    LeagueTierRelegateColor: {r: 1, g: 0, b: 0, a: 1}
+    ReserveBtDefaultColor: {r: 1, g: 1, b: 1, a: 0.49019608}
+    ReserveBtFoldColor: {r: 1, g: 0, b: 0, a: 1}
+    ReserveBtCallColor: {r: 0.2784314, g: 1, b: 0, a: 1}
+    ReserveBtBetColor: {r: 1, g: 0.6333333, b: 0, a: 1}
+    ChipSpritesForStages:
+    - Chip_1,Chip_1,Chip_2
+    - Chip_2,Chip_2,Chip_3
+    - Chip_2,Chip_2,Chip_3
+    - Chip_2,Chip_2,Chip_3
+    - Chip_3,Chip_3,Chip_4
+    - Chip_3,Chip_3,Chip_4
+    - Chip_5,Chip_5,Chip_6
+    - Chip_6,Chip_6,Chip_6
+    BgmVolumeOnPopup: 0.2
+  commonScrollViewFactors:
+  - scrollWheelFactor: 1
+    momentumAmount: 100
+    momentumDampingFactor: 0.67
+  buttonAccelInfos:
+  - phaseTime: 0
+    loopTime: 0.5
+    inc: 1
+  - phaseTime: 1
+    loopTime: 0.3
+    inc: 1
+  - phaseTime: 1
+    loopTime: 0.2
+    inc: 1
+  - phaseTime: 0.5
+    loopTime: 0.1
+    inc: 2
+  - phaseTime: 0.5
+    loopTime: 0.1
+    inc: 5

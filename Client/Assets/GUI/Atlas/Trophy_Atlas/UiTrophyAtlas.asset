@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb0d5003db448774f81347c60f4cef01, type: 3}
+  m_Name: UiTrophyAtlas
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: 179c63a0b8aff1b439e3d634e44f7d26, type: 2}
+  mSprites:
+  - name: Trophy_1
+    x: 200
+    y: 489
+    width: 200
+    height: 240
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 73
+    paddingBottom: 7
+  - name: Trophy_10
+    x: 0
+    y: 707
+    width: 198
+    height: 317
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 1
+    paddingRight: 1
+    paddingTop: 1
+    paddingBottom: 2
+  - name: Trophy_2
+    x: 200
+    y: 247
+    width: 200
+    height: 240
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 73
+    paddingBottom: 7
+  - name: Trophy_3
+    x: 200
+    y: 5
+    width: 200
+    height: 240
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 73
+    paddingBottom: 7
+  - name: Trophy_4
+    x: 0
+    y: 122
+    width: 198
+    height: 288
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 1
+    paddingRight: 1
+    paddingTop: 30
+    paddingBottom: 2
+  - name: Trophy_5
+    x: 604
+    y: 736
+    width: 198
+    height: 288
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 1
+    paddingRight: 1
+    paddingTop: 30
+    paddingBottom: 2
+  - name: Trophy_6
+    x: 804
+    y: 736
+    width: 198
+    height: 288
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 1
+    paddingRight: 1
+    paddingTop: 30
+    paddingBottom: 2
+  - name: Trophy_7
+    x: 200
+    y: 731
+    width: 200
+    height: 293
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 21
+    paddingBottom: 6
+  - name: Trophy_8
+    x: 402
+    y: 731
+    width: 200
+    height: 293
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 21
+    paddingBottom: 6
+  - name: Trophy_9
+    x: 0
+    y: 412
+    width: 196
+    height: 293
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 2
+    paddingRight: 2
+    paddingTop: 21
+    paddingBottom: 6
+  mPixelSize: 1
+  mReplacement: {fileID: 0}

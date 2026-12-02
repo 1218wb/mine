@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userprefs
+
+# 빌드 산출물
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.pdb
+
+# NuGet (packages.config 복원 폴더)
+packages/
+
+# 인증서·키 — 저장소 밖에서 따로 보관
+*.p12
+*.pfx
+Extra/ApisKeyBackup/

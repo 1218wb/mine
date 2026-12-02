@@ -1,0 +1,304 @@
+﻿syntax = "proto3";
+package Protocol.Actions;
+
+import "ErrorCode.proto";
+import "Enums.proto";
+import "Entities.proto";
+
+message Encript
+{
+	string Key = 1;
+	string IV = 2;
+}
+
+message Login
+{
+	int32 ClientVer= 1; //[in] 클라 버전
+	int32 ProtoVer = 2; //[in] 프로토콜 버전
+	int32 Type = 3; //[in] 계정 타입
+	string Id = 4; //[in] 로그인 ID
+	string AccessToken = 5; //[in] 인증토큰
+	string DeviceId = 6; //[in] 
+	int32 CreateAccountOp = 7; //[in] 계정생성 동작. 1: 게스트->FB로의 계정변환, 2: 새로운 FB계정 생성.
+	int32 OsType = 8; //[in]
+	int32 MarketType = 9; //[in]
+	string Nickname = 10; //[in] 계정생성시 필요. 일반적인 로그인시엔 입력은 무시됨.
+	bool IsFromTitle = 11; //[in] 타이틀로부터의 로그인인가
+	int32 Country = 12;//[in] 
+	int32 Lang = 13;//[in] 
+
+	ErrorCode ErrorCode = 14;
+	string ErrorDesc = 15;
+	int64 UtcTime = 16;
+	Entities.PlayerStatus PlayerStatus = 17;
+	Entities.LeagueZoneStatus ZoneStatus = 18;
+	Entities.FriendsStatus FriendsStatus = 19;
+	Entities.LeagueResult LeagueResult = 20;
+	int64 LeagueBeginTime = 21;
+	int64 LeagueEndTime = 22;
+	int32 GlobalMailCnt = 23;
+	int32 PersonalMailCnt = 24;
+	Entities.MaintenanceStatus MaintenanceStatus = 25;
+	int32 PurchasingId = 26; // 절차가 진행중인 구매 purchaseId. BeginPurchase프로토콜 참고.
+	Entities.TickerStatus TickerStatus = 27;
+	Entities.RemoteConfig RemoteConfig = 28;
+
+	bool DebugClient = 29; // 디버깅 중이니 Heartbeat를 보내지 않아도 끊지 말아달라는 플래그.
+	EnterRoom EnterRoom = 30; // 룸 안에서 재연결하려는 경우 사용.
+	int32 AccountModified = 31; // 1:새 계정 생성, 2:게스트->소셜 전환
+	repeated Entities.Eventplan Events = 32;
+	int64 AdRewards = 33; // 광고버튼에 표시할 보상수량 
+}
+
+message GetPlayerStatus
+{
+	Entities.PlayerStatus PlayerStatus = 1;
+
+}
+
+message EnterRoom
+{
+	int32 StageId = 1; // [in] 
+	int64 BuyIn = 2; //[in] BuyIn 금액
+	bool ByChange = 3; //[in] 룸 변경
+	bool AutoReBuy = 4; // [in]
+	bool AutoTopOff = 5; //[in]
+	int32 RoomUid = 6; // [in] 룸 내에서 재연결시에만 필요.
+
+	int32 PlayerToken = 7;
+	Entities.RoomConfig RoomConfig = 8;
+	Entities.RoomStatus RoomStatus = 9;
+	ErrorCode ErrorCode = 10;
+	
+	Entities.RoomDevOptions DevOptions = 11;
+	bool IsPracticeMode = 12; // 룸 내에서 재연결시, 연습모드중이였으면 true값이 옴.
+}
+
+message ExitRoom
+{
+	int64 Money = 1;
+	Entities.LeagueZoneStatus ZoneStatus = 2; // 리그 정산 내역이 있는 경우만 존재.
+	Entities.LeagueResult LeagueResult = 3;
+	int32 FriendsNotiCnt = 4;
+	int32 PersonalMailCnt = 5;
+	int32 GlobalMailCnt = 6;
+}
+
+message DeveloperCmd
+{
+	string Cmd = 1;
+	repeated string Args = 2;
+}
+
+message HandAction
+{
+	int32 ActionType = 1; // [in]
+	int64 BetMoney = 2; // [in]
+	int32 PlayerToken = 3; // [in]
+	bool IsAuto = 4; // [in]
+	ErrorCode ErrorCode = 5;
+	int32 SeatIdx = 6;
+	Entities.RoomStatus RoomStatus = 7;
+	int64 Money = 8;
+	string HistoryInfo = 9;
+}
+
+message BuyChips
+{
+	int32 productId = 1; //[in]
+	Entities.PlayerStatus PlayerStatus = 2;
+}
+
+message Speech
+{
+	int32 MacroId = 1;
+	string Message = 2;
+}
+
+message GetShopStatus
+{
+	int32 ShopCdbChecksum = 1; //[in]
+	int32 LgTierNo = 2;
+	bytes ShopCdb = 3;
+	Entities.ShopStatus ShopStatus = 4;
+}
+
+message BuyProduct
+{
+	int32 Id = 1; // [in]
+	int32 TierNo = 2; //[in] 구매시 클라에서 인지한 리그 티어번호. 일치하지 않으면 구매 오류
+
+	Entities.WealthStatus wealthStatus = 3;
+	repeated Entities.Reward Rewards = 4;
+	ErrorCode ErrorCode = 5;	
+}
+
+message ChangeProfile
+{
+	int32 PortraitNo = 1; //[in] -1이 아닌 경우 유효함.
+	string Nickname = 2; //[in] null이 아닌 경우 유효함.
+	int32 Country = 3;//[in] -1이 아닌 경우 유효함.
+	bool AppReview = 4; //[in] true인 경우 유효함. 앱 평가를 한 경우(URL을 연 경우) true.
+}
+
+message GetUserInfo
+{
+	int32 PlayerUid = 1; //[in]
+
+	string Nickname = 2;
+	int64 Money = 3;
+	int32 Lv = 4; 
+	string ProfileJ = 5;
+	string HandCntStatsJ = 6;
+	string HandMaxStatsJ = 7;
+	int64 LeagueScore = 8;
+	int32 FriendState = 9;
+	int64 FriendRemoveTime = 10;
+	int32 LeagueTierNo = 11;
+}
+
+message GetTimeRewards
+{
+	int64 BasicRewards = 1;
+	int64 BonusRewards = 2;
+}
+
+message FriendOperation
+{
+	int32 Type = 1; // [in] Request = 0, Accept = 1, Decline = 2, Cancel = 3
+	int32 FriendId = 2; // [in]
+	int32 Result = 3; // FriendOpResult참고. 
+}
+
+message GetFriendsStatus
+{
+	Entities.FriendsStatus Status = 1;
+}
+
+message ExchangeFriendsGifts
+{
+	message Entry
+	{
+		int32 FriendId = 1;
+		bool DoGive = 2;
+		int32 TakeCnt = 3;
+	}
+	repeated Entry Entries = 1; // [in]
+	repeated Entry Results = 2;
+	int64 TotalRewards = 3;
+	int32 NewGiftsRecv = 4;
+	int32 NewGiftsRecvDay = 5;
+}
+
+message GetMailStatus
+{
+	repeated Entities.Mail PersonalMails = 1;
+	repeated Entities.Mail GlobalMails = 2;
+}
+
+message ConsumeMail
+{
+	int32 Id = 1; //[in]
+	bool IsGlobalMail = 2; //[in]
+
+	Entities.Reward Reward = 3;
+	int32 ErrorCode = 4;
+}
+
+// 룸 내에서의 BuyIn
+message RoomBuyIn
+{
+	bool IsSitting = 1;//[in]
+	int64 Chips = 2; // [in]
+	int64 ResultChips = 3; // BuyIn후의 최종 칩.
+	int32 SeatIdx = 4; // IsSitting = true인 경우 앉은 자리.
+}
+
+// 룸에서 서있다가 자리에 앉음.
+message RoomSit
+{
+	int32 SeatIdx = 1; //[in] 
+	int64 BuyIn = 2; //[in] 옵션
+	bool Success = 3;
+}
+
+message CheckVersion
+{
+	int32 ClientVer = 1; //[in] 
+	int32 MarketType = 2; //[in]
+	string DeviceId = 3; //[in]
+	string ClientUrl = 4; //[out] ErrorCode가 InvalidVersion인 경우에만 값이 있음.
+	string ServerAddress = 5; //[out] 게임서버 주소.
+	ErrorCode ErrorCode = 6; //[out] InvalidFrontSettings(프론트서버 설정 오류), Inspecting(점검중), InvalidVersion(버전이 맞지 않음).
+	Entities.MaintenanceStatus MaintenanceStatus = 7; //[out] 서버점검 컨텍스트.
+	int32 ServiceStage = 8; //[out] enum ServiceStages 참고. 1:dev, 2:alpha, 3:qa, 4:submission, 5:live
+	bool IsWhite = 9; //[out] White유저인가
+	
+}
+
+// 구매 시작
+message BeginPurchase
+{
+	int32 MarketType = 1; // [in] 
+	int32 ShopId = 2; // [in]
+	string ProductId = 3; // [in]
+	int32 LgTier = 4; //[in] 리그 보너스를 위해. 구매시 클라에서 인지한 리그 티어번호. 일치하지 않으면 구매 오류
+	bool ForceBegin = 5; //[in] 개발자 편의 기능. 이미 구매 시작된 판정값들이 있어도 무시하고 새 구매 레코드를 생성해 준다.
+
+	ErrorCode ErrorCode = 6;		
+	int32 PurchaseId = 7; // 서버에서 발급된 구매 트랜젝션 ID. developerPayload에도 내장됨.
+	string DeveloperPayloadJ = 8; // 구글인앱에 제공할 값. GoogleDeveloperPayload 클래스 참고.
+}
+
+// 구매 종료 및 상품 요구
+message EndPurchase
+{
+	int32 PurchaseId = 1; // [in] 트랜젝션 ID. BeginPurchase.PurchaseId 참고.
+	string Receipt = 2; // [in] 영수증
+	string Sku = 3; // [in] 상품정보 필수는 아님. 디버깅 용도로 DB에 저장.
+	bool IsSampleData = 4; // [in] 에디터에서 구현 테스트시 사용.
+
+	Entities.WealthStatus wealthStatus = 5;
+	repeated Entities.Reward Rewards = 6;
+	ErrorCode ErrorCode = 7;
+	
+	string ErrorTestCode = 8; // [in] 예외상황 테스트 용. Client PurchaseManager.ErrorTestValueList 참고.
+	string AppId = 9; // [in] app identifier. com.xxx.xxxx
+}
+
+// 플랫폼 구매 취소나 구매 오류시 호출 (Purchase DB레코드를 날리는 용도)
+message CancelPurchase
+{
+	int32 PurchaseId = 1; // [in] 트랜젝션 ID. BeginPurchase.PurchaseId 참고.
+	int32 Reason = 2;
+}
+
+// 폴드 후 내카드 공개
+message ShowHoleCards
+{
+}
+
+// 접속을 지속하기 위해 보내는 메시지.
+message Heartbeat
+{
+}
+
+// 연습모드 시작
+message BeginPractice
+{
+	ErrorCode ErrorCode = 1; // HandActionNoEffect: 유저입장으로 액션이 취소됨.
+	Entities.RoomStatus RoomStatus = 2;
+}
+
+// 연습모드 중지
+message EndPractice
+{
+	ErrorCode ErrorCode = 1; // HandActionNoEffect: 유저입장으로 액션이 취소됨.
+	Entities.RoomStatus RoomStatus = 2;
+}
+
+message ClaimAdRewards
+{
+	ErrorCode ErrorCode = 1;
+	int64 Rewards = 2;
+}

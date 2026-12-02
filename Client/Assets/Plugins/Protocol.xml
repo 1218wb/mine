@@ -1,0 +1,2589 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Protocol</name>
+    </assembly>
+    <members>
+        <member name="T:Protocol.Api">
+            <summary>
+            Protocol dll API
+            </summary>
+        </member>
+        <member name="T:Protocol.Api.RuntimeBindException">
+            <summary>
+            RuntimeBindException callback type
+            </summary>
+            <param name="e"></param>
+            <param name="handler"></param>
+            <param name="mag"></param>
+        </member>
+        <member name="T:Protocol.Api.RuntimeBinderInternalCompilerException">
+            <summary>
+            RuntimeBinderInternalCompilerException callback type
+            </summary>
+            <param name="e"></param>
+            <param name="handler"></param>
+            <param name="mag"></param>
+        </member>
+        <member name="F:Protocol.Api.RuntimeBindExceptionCallback">
+            <summary>
+            RuntimeBindExceptionCallback
+            </summary>
+        </member>
+        <member name="F:Protocol.Api.RuntimeBinderInternalCompilerExceptionCallback">
+            <summary>
+            RuntimeBinderInternalCompilerExceptionCallback
+            </summary>
+        </member>
+        <member name="F:Protocol.Api.ProtocolVersion">
+            <summary>
+            프로토콜이 변경되어 호환성이 없어지면 숫자를 증가시켜 기존 version으로의 로그인을 막는다 (대충 년월일시간 포멧).
+            </summary>
+        </member>
+        <member name="M:Protocol.Api.StartUp(System.Boolean)">
+            <summary>
+            Protocol dll startup
+            </summary>
+        </member>
+        <member name="M:Protocol.Api.Bind(System.Object,Engine.Framework.INotifier,System.Int32,System.IO.Stream)">
+            <summary>Build Message Handling Callback Binds</summary>
+        </member>
+        <member name="M:Protocol.Api.Deserialize(System.Int32,System.IO.MemoryStream)">
+            <summary>Deserialize to the proto class</summary>
+        </member>
+        <member name="M:Protocol.Api.Serialize``1(System.IO.Stream,System.Int32,``0)">
+            <summary>Serialize Proto class</summary>
+        </member>
+        <member name="T:Protocol.Actions.ActionsReflection">
+            <summary>Holder for reflection information generated from Actions.proto</summary>
+        </member>
+        <member name="P:Protocol.Actions.ActionsReflection.Descriptor">
+            <summary>File descriptor for Actions.proto</summary>
+        </member>
+        <member name="F:Protocol.Actions.Encript.KeyFieldNumber">
+            <summary>Field number for the "Key" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Encript.IVFieldNumber">
+            <summary>Field number for the "IV" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.ClientVerFieldNumber">
+            <summary>Field number for the "ClientVer" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.ClientVer">
+             <summary>
+            [in] 클라 버전
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.ProtoVerFieldNumber">
+            <summary>Field number for the "ProtoVer" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.ProtoVer">
+             <summary>
+            [in] 프로토콜 버전
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.TypeFieldNumber">
+            <summary>Field number for the "Type" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.Type">
+             <summary>
+            [in] 계정 타입
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.IdFieldNumber">
+            <summary>Field number for the "Id" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.Id">
+             <summary>
+            [in] 로그인 ID
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.AccessTokenFieldNumber">
+            <summary>Field number for the "AccessToken" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.AccessToken">
+             <summary>
+            [in] 인증토큰
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.DeviceIdFieldNumber">
+            <summary>Field number for the "DeviceId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.DeviceId">
+             <summary>
+            [in] 
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.CreateAccountOpFieldNumber">
+            <summary>Field number for the "CreateAccountOp" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.CreateAccountOp">
+             <summary>
+            [in] 계정생성 동작. 1: 게스트->FB로의 계정변환, 2: 새로운 FB계정 생성.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.OsTypeFieldNumber">
+            <summary>Field number for the "OsType" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.OsType">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.MarketTypeFieldNumber">
+            <summary>Field number for the "MarketType" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.MarketType">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.Nickname">
+             <summary>
+            [in] 계정생성시 필요. 일반적인 로그인시엔 입력은 무시됨.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.IsFromTitleFieldNumber">
+            <summary>Field number for the "IsFromTitle" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.IsFromTitle">
+             <summary>
+            [in] 타이틀로부터의 로그인인가
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.CountryFieldNumber">
+            <summary>Field number for the "Country" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.Country">
+             <summary>
+            [in] 
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.LangFieldNumber">
+            <summary>Field number for the "Lang" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.Lang">
+             <summary>
+            [in] 
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.ErrorDescFieldNumber">
+            <summary>Field number for the "ErrorDesc" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.UtcTimeFieldNumber">
+            <summary>Field number for the "UtcTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.PlayerStatusFieldNumber">
+            <summary>Field number for the "PlayerStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.ZoneStatusFieldNumber">
+            <summary>Field number for the "ZoneStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.FriendsStatusFieldNumber">
+            <summary>Field number for the "FriendsStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.LeagueResultFieldNumber">
+            <summary>Field number for the "LeagueResult" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.LeagueBeginTimeFieldNumber">
+            <summary>Field number for the "LeagueBeginTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.LeagueEndTimeFieldNumber">
+            <summary>Field number for the "LeagueEndTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.GlobalMailCntFieldNumber">
+            <summary>Field number for the "GlobalMailCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.PersonalMailCntFieldNumber">
+            <summary>Field number for the "PersonalMailCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.MaintenanceStatusFieldNumber">
+            <summary>Field number for the "MaintenanceStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.PurchasingIdFieldNumber">
+            <summary>Field number for the "PurchasingId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.PurchasingId">
+            <summary>
+            절차가 진행중인 구매 purchaseId. BeginPurchase프로토콜 참고.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.TickerStatusFieldNumber">
+            <summary>Field number for the "TickerStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.RemoteConfigFieldNumber">
+            <summary>Field number for the "RemoteConfig" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.DebugClientFieldNumber">
+            <summary>Field number for the "DebugClient" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.DebugClient">
+            <summary>
+            디버깅 중이니 Heartbeat를 보내지 않아도 끊지 말아달라는 플래그.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.EnterRoomFieldNumber">
+            <summary>Field number for the "EnterRoom" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.EnterRoom">
+            <summary>
+            룸 안에서 재연결하려는 경우 사용.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.AccountModifiedFieldNumber">
+            <summary>Field number for the "AccountModified" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.AccountModified">
+            <summary>
+            1:새 계정 생성, 2:게스트->소셜 전환
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.EventsFieldNumber">
+            <summary>Field number for the "Events" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Login.AdRewardsFieldNumber">
+            <summary>Field number for the "AdRewards" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.Login.AdRewards">
+            <summary>
+            광고버튼에 표시할 보상수량 
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.GetPlayerStatus.PlayerStatusFieldNumber">
+            <summary>Field number for the "PlayerStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.StageIdFieldNumber">
+            <summary>Field number for the "StageId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.StageId">
+            <summary>
+            [in] 
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.BuyInFieldNumber">
+            <summary>Field number for the "BuyIn" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.BuyIn">
+             <summary>
+            [in] BuyIn 금액
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.ByChangeFieldNumber">
+            <summary>Field number for the "ByChange" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.ByChange">
+             <summary>
+            [in] 룸 변경
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.AutoReBuyFieldNumber">
+            <summary>Field number for the "AutoReBuy" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.AutoReBuy">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.AutoTopOffFieldNumber">
+            <summary>Field number for the "AutoTopOff" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.AutoTopOff">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.RoomUidFieldNumber">
+            <summary>Field number for the "RoomUid" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.RoomUid">
+            <summary>
+            [in] 룸 내에서 재연결시에만 필요.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.RoomConfigFieldNumber">
+            <summary>Field number for the "RoomConfig" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.DevOptionsFieldNumber">
+            <summary>Field number for the "DevOptions" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EnterRoom.IsPracticeModeFieldNumber">
+            <summary>Field number for the "IsPracticeMode" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EnterRoom.IsPracticeMode">
+            <summary>
+            룸 내에서 재연결시, 연습모드중이였으면 true값이 옴.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.ExitRoom.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExitRoom.ZoneStatusFieldNumber">
+            <summary>Field number for the "ZoneStatus" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ExitRoom.ZoneStatus">
+            <summary>
+            리그 정산 내역이 있는 경우만 존재.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.ExitRoom.LeagueResultFieldNumber">
+            <summary>Field number for the "LeagueResult" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExitRoom.FriendsNotiCntFieldNumber">
+            <summary>Field number for the "FriendsNotiCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExitRoom.PersonalMailCntFieldNumber">
+            <summary>Field number for the "PersonalMailCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExitRoom.GlobalMailCntFieldNumber">
+            <summary>Field number for the "GlobalMailCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.DeveloperCmd.CmdFieldNumber">
+            <summary>Field number for the "Cmd" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.DeveloperCmd.ArgsFieldNumber">
+            <summary>Field number for the "Args" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.ActionTypeFieldNumber">
+            <summary>Field number for the "ActionType" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.HandAction.ActionType">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.BetMoneyFieldNumber">
+            <summary>Field number for the "BetMoney" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.HandAction.BetMoney">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.HandAction.PlayerToken">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.IsAutoFieldNumber">
+            <summary>Field number for the "IsAuto" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.HandAction.IsAuto">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.HandAction.HistoryInfoFieldNumber">
+            <summary>Field number for the "HistoryInfo" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyChips.ProductIdFieldNumber">
+            <summary>Field number for the "productId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BuyChips.ProductId">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyChips.PlayerStatusFieldNumber">
+            <summary>Field number for the "PlayerStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Speech.MacroIdFieldNumber">
+            <summary>Field number for the "MacroId" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.Speech.MessageFieldNumber">
+            <summary>Field number for the "Message" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetShopStatus.ShopCdbChecksumFieldNumber">
+            <summary>Field number for the "ShopCdbChecksum" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.GetShopStatus.ShopCdbChecksum">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.GetShopStatus.LgTierNoFieldNumber">
+            <summary>Field number for the "LgTierNo" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetShopStatus.ShopCdbFieldNumber">
+            <summary>Field number for the "ShopCdb" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetShopStatus.ShopStatusFieldNumber">
+            <summary>Field number for the "ShopStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyProduct.IdFieldNumber">
+            <summary>Field number for the "Id" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BuyProduct.Id">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyProduct.TierNoFieldNumber">
+            <summary>Field number for the "TierNo" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BuyProduct.TierNo">
+             <summary>
+            [in] 구매시 클라에서 인지한 리그 티어번호. 일치하지 않으면 구매 오류
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyProduct.WealthStatusFieldNumber">
+            <summary>Field number for the "wealthStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyProduct.RewardsFieldNumber">
+            <summary>Field number for the "Rewards" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.BuyProduct.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ChangeProfile.PortraitNoFieldNumber">
+            <summary>Field number for the "PortraitNo" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ChangeProfile.PortraitNo">
+             <summary>
+            [in] -1이 아닌 경우 유효함.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.ChangeProfile.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ChangeProfile.Nickname">
+             <summary>
+            [in] null이 아닌 경우 유효함.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.ChangeProfile.CountryFieldNumber">
+            <summary>Field number for the "Country" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ChangeProfile.Country">
+             <summary>
+            [in] -1이 아닌 경우 유효함.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.ChangeProfile.AppReviewFieldNumber">
+            <summary>Field number for the "AppReview" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ChangeProfile.AppReview">
+             <summary>
+            [in] true인 경우 유효함. 앱 평가를 한 경우(URL을 연 경우) true.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.GetUserInfo.PlayerUid">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.LvFieldNumber">
+            <summary>Field number for the "Lv" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.ProfileJFieldNumber">
+            <summary>Field number for the "ProfileJ" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.HandCntStatsJFieldNumber">
+            <summary>Field number for the "HandCntStatsJ" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.HandMaxStatsJFieldNumber">
+            <summary>Field number for the "HandMaxStatsJ" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.LeagueScoreFieldNumber">
+            <summary>Field number for the "LeagueScore" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.FriendStateFieldNumber">
+            <summary>Field number for the "FriendState" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.FriendRemoveTimeFieldNumber">
+            <summary>Field number for the "FriendRemoveTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetUserInfo.LeagueTierNoFieldNumber">
+            <summary>Field number for the "LeagueTierNo" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetTimeRewards.BasicRewardsFieldNumber">
+            <summary>Field number for the "BasicRewards" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetTimeRewards.BonusRewardsFieldNumber">
+            <summary>Field number for the "BonusRewards" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.FriendOperation.TypeFieldNumber">
+            <summary>Field number for the "Type" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.FriendOperation.Type">
+            <summary>
+            [in] Request = 0, Accept = 1, Decline = 2, Cancel = 3
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.FriendOperation.FriendIdFieldNumber">
+            <summary>Field number for the "FriendId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.FriendOperation.FriendId">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.FriendOperation.ResultFieldNumber">
+            <summary>Field number for the "Result" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.FriendOperation.Result">
+            <summary>
+            FriendOpResult참고. 
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.GetFriendsStatus.StatusFieldNumber">
+            <summary>Field number for the "Status" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.EntriesFieldNumber">
+            <summary>Field number for the "Entries" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ExchangeFriendsGifts.Entries">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.ResultsFieldNumber">
+            <summary>Field number for the "Results" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.TotalRewardsFieldNumber">
+            <summary>Field number for the "TotalRewards" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.NewGiftsRecvFieldNumber">
+            <summary>Field number for the "NewGiftsRecv" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.NewGiftsRecvDayFieldNumber">
+            <summary>Field number for the "NewGiftsRecvDay" field.</summary>
+        </member>
+        <member name="T:Protocol.Actions.ExchangeFriendsGifts.Types">
+            <summary>Container for nested types declared in the ExchangeFriendsGifts message type.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.Types.Entry.FriendIdFieldNumber">
+            <summary>Field number for the "FriendId" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.Types.Entry.DoGiveFieldNumber">
+            <summary>Field number for the "DoGive" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ExchangeFriendsGifts.Types.Entry.TakeCntFieldNumber">
+            <summary>Field number for the "TakeCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetMailStatus.PersonalMailsFieldNumber">
+            <summary>Field number for the "PersonalMails" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.GetMailStatus.GlobalMailsFieldNumber">
+            <summary>Field number for the "GlobalMails" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ConsumeMail.IdFieldNumber">
+            <summary>Field number for the "Id" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ConsumeMail.Id">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.ConsumeMail.IsGlobalMailFieldNumber">
+            <summary>Field number for the "IsGlobalMail" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.ConsumeMail.IsGlobalMail">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.ConsumeMail.RewardFieldNumber">
+            <summary>Field number for the "Reward" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ConsumeMail.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="T:Protocol.Actions.RoomBuyIn">
+            <summary>
+            룸 내에서의 BuyIn
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomBuyIn.IsSittingFieldNumber">
+            <summary>Field number for the "IsSitting" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.RoomBuyIn.IsSitting">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomBuyIn.ChipsFieldNumber">
+            <summary>Field number for the "Chips" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.RoomBuyIn.Chips">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomBuyIn.ResultChipsFieldNumber">
+            <summary>Field number for the "ResultChips" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.RoomBuyIn.ResultChips">
+            <summary>
+            BuyIn후의 최종 칩.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomBuyIn.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.RoomBuyIn.SeatIdx">
+            <summary>
+            IsSitting = true인 경우 앉은 자리.
+            </summary>
+        </member>
+        <member name="T:Protocol.Actions.RoomSit">
+            <summary>
+            룸에서 서있다가 자리에 앉음.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomSit.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.RoomSit.SeatIdx">
+             <summary>
+            [in] 
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomSit.BuyInFieldNumber">
+            <summary>Field number for the "BuyIn" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.RoomSit.BuyIn">
+             <summary>
+            [in] 옵션
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.RoomSit.SuccessFieldNumber">
+            <summary>Field number for the "Success" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.ClientVerFieldNumber">
+            <summary>Field number for the "ClientVer" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.ClientVer">
+             <summary>
+            [in] 
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.MarketTypeFieldNumber">
+            <summary>Field number for the "MarketType" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.MarketType">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.DeviceIdFieldNumber">
+            <summary>Field number for the "DeviceId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.DeviceId">
+             <summary>
+            [in]
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.ClientUrlFieldNumber">
+            <summary>Field number for the "ClientUrl" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.ClientUrl">
+             <summary>
+            [out] ErrorCode가 InvalidVersion인 경우에만 값이 있음.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.ServerAddressFieldNumber">
+            <summary>Field number for the "ServerAddress" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.ServerAddress">
+             <summary>
+            [out] 게임서버 주소.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.ErrorCode">
+             <summary>
+            [out] InvalidFrontSettings(프론트서버 설정 오류), Inspecting(점검중), InvalidVersion(버전이 맞지 않음).
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.MaintenanceStatusFieldNumber">
+            <summary>Field number for the "MaintenanceStatus" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.MaintenanceStatus">
+             <summary>
+            [out] 서버점검 컨텍스트.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.ServiceStageFieldNumber">
+            <summary>Field number for the "ServiceStage" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.ServiceStage">
+             <summary>
+            [out] enum ServiceStages 참고. 1:dev, 2:alpha, 3:qa, 4:submission, 5:live
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.CheckVersion.IsWhiteFieldNumber">
+            <summary>Field number for the "IsWhite" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CheckVersion.IsWhite">
+             <summary>
+            [out] White유저인가
+             </summary>
+        </member>
+        <member name="T:Protocol.Actions.BeginPurchase">
+            <summary>
+            구매 시작
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.MarketTypeFieldNumber">
+            <summary>Field number for the "MarketType" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.MarketType">
+            <summary>
+            [in] 
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.ShopIdFieldNumber">
+            <summary>Field number for the "ShopId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.ShopId">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.ProductIdFieldNumber">
+            <summary>Field number for the "ProductId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.ProductId">
+            <summary>
+            [in]
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.LgTierFieldNumber">
+            <summary>Field number for the "LgTier" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.LgTier">
+             <summary>
+            [in] 리그 보너스를 위해. 구매시 클라에서 인지한 리그 티어번호. 일치하지 않으면 구매 오류
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.ForceBeginFieldNumber">
+            <summary>Field number for the "ForceBegin" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.ForceBegin">
+             <summary>
+            [in] 개발자 편의 기능. 이미 구매 시작된 판정값들이 있어도 무시하고 새 구매 레코드를 생성해 준다.
+             </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.PurchaseIdFieldNumber">
+            <summary>Field number for the "PurchaseId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.PurchaseId">
+            <summary>
+            서버에서 발급된 구매 트랜젝션 ID. developerPayload에도 내장됨.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPurchase.DeveloperPayloadJFieldNumber">
+            <summary>Field number for the "DeveloperPayloadJ" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPurchase.DeveloperPayloadJ">
+            <summary>
+            구글인앱에 제공할 값. GoogleDeveloperPayload 클래스 참고.
+            </summary>
+        </member>
+        <member name="T:Protocol.Actions.EndPurchase">
+            <summary>
+            구매 종료 및 상품 요구
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.PurchaseIdFieldNumber">
+            <summary>Field number for the "PurchaseId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPurchase.PurchaseId">
+            <summary>
+            [in] 트랜젝션 ID. BeginPurchase.PurchaseId 참고.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.ReceiptFieldNumber">
+            <summary>Field number for the "Receipt" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPurchase.Receipt">
+            <summary>
+            [in] 영수증
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.SkuFieldNumber">
+            <summary>Field number for the "Sku" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPurchase.Sku">
+            <summary>
+            [in] 상품정보 필수는 아님. 디버깅 용도로 DB에 저장.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.IsSampleDataFieldNumber">
+            <summary>Field number for the "IsSampleData" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPurchase.IsSampleData">
+            <summary>
+            [in] 에디터에서 구현 테스트시 사용.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.WealthStatusFieldNumber">
+            <summary>Field number for the "wealthStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.RewardsFieldNumber">
+            <summary>Field number for the "Rewards" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.ErrorTestCodeFieldNumber">
+            <summary>Field number for the "ErrorTestCode" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPurchase.ErrorTestCode">
+            <summary>
+            [in] 예외상황 테스트 용. Client PurchaseManager.ErrorTestValueList 참고.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPurchase.AppIdFieldNumber">
+            <summary>Field number for the "AppId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPurchase.AppId">
+            <summary>
+            [in] app identifier. com.xxx.xxxx
+            </summary>
+        </member>
+        <member name="T:Protocol.Actions.CancelPurchase">
+            <summary>
+            플랫폼 구매 취소나 구매 오류시 호출 (Purchase DB레코드를 날리는 용도)
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.CancelPurchase.PurchaseIdFieldNumber">
+            <summary>Field number for the "PurchaseId" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.CancelPurchase.PurchaseId">
+            <summary>
+            [in] 트랜젝션 ID. BeginPurchase.PurchaseId 참고.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.CancelPurchase.ReasonFieldNumber">
+            <summary>Field number for the "Reason" field.</summary>
+        </member>
+        <member name="T:Protocol.Actions.ShowHoleCards">
+            <summary>
+            폴드 후 내카드 공개
+            </summary>
+        </member>
+        <member name="T:Protocol.Actions.Heartbeat">
+            <summary>
+            접속을 지속하기 위해 보내는 메시지.
+            </summary>
+        </member>
+        <member name="T:Protocol.Actions.BeginPractice">
+            <summary>
+            연습모드 시작
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPractice.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.BeginPractice.ErrorCode">
+            <summary>
+            HandActionNoEffect: 유저입장으로 액션이 취소됨.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.BeginPractice.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="T:Protocol.Actions.EndPractice">
+            <summary>
+            연습모드 중지
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPractice.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="P:Protocol.Actions.EndPractice.ErrorCode">
+            <summary>
+            HandActionNoEffect: 유저입장으로 액션이 취소됨.
+            </summary>
+        </member>
+        <member name="F:Protocol.Actions.EndPractice.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ClaimAdRewards.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Actions.ClaimAdRewards.RewardsFieldNumber">
+            <summary>Field number for the "Rewards" field.</summary>
+        </member>
+        <member name="T:Protocol.Entities.EntitiesReflection">
+            <summary>Holder for reflection information generated from Entities.proto</summary>
+        </member>
+        <member name="P:Protocol.Entities.EntitiesReflection.Descriptor">
+            <summary>File descriptor for Entities.proto</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.UidFieldNumber">
+            <summary>Field number for the "Uid" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.LvFieldNumber">
+            <summary>Field number for the "Lv" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.ExpFieldNumber">
+            <summary>Field number for the "Exp" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.RubyFieldNumber">
+            <summary>Field number for the "Ruby" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.ProfileJsonFieldNumber">
+            <summary>Field number for the "ProfileJson" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.HandStatsFieldNumber">
+            <summary>Field number for the "HandStats" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.PlayerStatus.FreeGiftTimeFieldNumber">
+            <summary>Field number for the "FreeGiftTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RemoteConfig.HeartbitSecsFieldNumber">
+            <summary>Field number for the "HeartbitSecs" field.</summary>
+        </member>
+        <member name="P:Protocol.Entities.RemoteConfig.HeartbitSecs">
+            <summary>
+            heartbit 패킷 간격
+            </summary>
+        </member>
+        <member name="F:Protocol.Entities.RemoteConfig.KeepAliveSecsFieldNumber">
+            <summary>Field number for the "KeepAliveSecs" field.</summary>
+        </member>
+        <member name="P:Protocol.Entities.RemoteConfig.KeepAliveSecs">
+            <summary>
+            룸에서의 Socket KeepAlive 신호간격
+            </summary>
+        </member>
+        <member name="F:Protocol.Entities.WealthStatus.LvFieldNumber">
+            <summary>Field number for the "Lv" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.WealthStatus.ExpFieldNumber">
+            <summary>Field number for the "Exp" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.WealthStatus.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.WealthStatus.RubyFieldNumber">
+            <summary>Field number for the "Ruby" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.RoomUidFieldNumber">
+            <summary>Field number for the "RoomUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.RoomStateFieldNumber">
+            <summary>Field number for the "RoomState" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.RoundFieldNumber">
+            <summary>Field number for the "Round" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.DealerFieldNumber">
+            <summary>Field number for the "Dealer" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.CommCardsFieldNumber">
+            <summary>Field number for the "CommCards" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.SeatsFieldNumber">
+            <summary>Field number for the "Seats" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.BetLevelFieldNumber">
+            <summary>Field number for the "BetLevel" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.MinRaiseFieldNumber">
+            <summary>Field number for the "MinRaise" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.HeroSeatFieldNumber">
+            <summary>Field number for the "HeroSeat" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.StateTimeFieldNumber">
+            <summary>Field number for the "StateTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.TotalPotFieldNumber">
+            <summary>Field number for the "TotalPot" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.PrevTotalPotFieldNumber">
+            <summary>Field number for the "PrevTotalPot" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.PotsFieldNumber">
+            <summary>Field number for the "Pots" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.JudgesFieldNumber">
+            <summary>Field number for the "Judges" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.MatchNoFieldNumber">
+            <summary>Field number for the "MatchNo" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomStatus.TimeFieldNumber">
+            <summary>Field number for the "Time" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.PortraitExFieldNumber">
+            <summary>Field number for the "portraitEx" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.LoginTimeFieldNumber">
+            <summary>Field number for the "LoginTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.StateFieldNumber">
+            <summary>Field number for the "State" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.GiftsFieldNumber">
+            <summary>Field number for the "Gifts" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendInfo.GiftTimeFieldNumber">
+            <summary>Field number for the "GiftTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendsStatus.FriendsFieldNumber">
+            <summary>Field number for the "Friends" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendsStatus.FriendsReqSentFieldNumber">
+            <summary>Field number for the "FriendsReqSent" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendsStatus.FriendsReqRecvFieldNumber">
+            <summary>Field number for the "FriendsReqRecv" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendsStatus.NotiCntFieldNumber">
+            <summary>Field number for the "NotiCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendsStatus.GiftsRecvFieldNumber">
+            <summary>Field number for the "GiftsRecv" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.FriendsStatus.GiftsRecvDayFieldNumber">
+            <summary>Field number for the "GiftsRecvDay" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.CallAmountFieldNumber">
+            <summary>Field number for the "CallAmount" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.CommittedThisRoundFieldNumber">
+            <summary>Field number for the "CommittedThisRound" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.IsWorkerFieldNumber">
+            <summary>Field number for the "IsWorker" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.HasFoldFieldNumber">
+            <summary>Field number for the "HasFold" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.LastActionFieldNumber">
+            <summary>Field number for the "LastAction" field.</summary>
+        </member>
+        <member name="P:Protocol.Entities.Seat.LastAction">
+            <summary>
+            HandActionTypes 참고.
+            </summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.HoleCard0FieldNumber">
+            <summary>Field number for the "HoleCard0" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.HoleCard1FieldNumber">
+            <summary>Field number for the "HoleCard1" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Seat.PortraitExFieldNumber">
+            <summary>Field number for the "PortraitEx" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.IsWinnerFieldNumber">
+            <summary>Field number for the "IsWinner" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.WinMoneyFieldNumber">
+            <summary>Field number for the "WinMoney" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.HoleCard0FieldNumber">
+            <summary>Field number for the "HoleCard0" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.HoleCard1FieldNumber">
+            <summary>Field number for the "HoleCard1" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.JudgeInfo.ScoreFieldNumber">
+            <summary>Field number for the "Score" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomConfig.SBlindFieldNumber">
+            <summary>Field number for the "SBlind" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomConfig.MinBuyInFieldNumber">
+            <summary>Field number for the "MinBuyIn" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomConfig.MaxBuyInFieldNumber">
+            <summary>Field number for the "MaxBuyIn" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.ScoreFieldNumber">
+            <summary>Field number for the "Score" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.ScoreTimeFieldNumber">
+            <summary>Field number for the "ScoreTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.TierNoFieldNumber">
+            <summary>Field number for the "TierNo" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.ZoneIdxFieldNumber">
+            <summary>Field number for the "ZoneIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.PortraitNoFieldNumber">
+            <summary>Field number for the "PortraitNo" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ZonePlayer.FbUserIdFieldNumber">
+            <summary>Field number for the "FbUserId" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueZoneStatus.LgSeqNoFieldNumber">
+            <summary>Field number for the "LgSeqNo" field.</summary>
+        </member>
+        <member name="P:Protocol.Entities.LeagueZoneStatus.LgSeqNo">
+            <summary>
+            이 값을 이용하여 메시지들끼리의 순서 역전현상을 클라에서 보정해야 함.
+            </summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueZoneStatus.IsSettlementFieldNumber">
+            <summary>Field number for the "IsSettlement" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueZoneStatus.TierNoFieldNumber">
+            <summary>Field number for the "TierNo" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueZoneStatus.ZoneMoneyFieldNumber">
+            <summary>Field number for the "ZoneMoney" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueZoneStatus.ZonePlayersFieldNumber">
+            <summary>Field number for the "ZonePlayers" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ProductStatus.IdFieldNumber">
+            <summary>Field number for the "Id" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.ShopStatus.ProductStatusesFieldNumber">
+            <summary>Field number for the "ProductStatuses" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Reward.TypeFieldNumber">
+            <summary>Field number for the "Type" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Reward.CntFieldNumber">
+            <summary>Field number for the "Cnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LoginSelectInfo.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LoginSelectInfo.LvFieldNumber">
+            <summary>Field number for the "Lv" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LoginSelectInfo.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.IdFieldNumber">
+            <summary>Field number for the "Id" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.SendTimeFieldNumber">
+            <summary>Field number for the "SendTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.SenderFieldNumber">
+            <summary>Field number for the "Sender" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.RecipientFieldNumber">
+            <summary>Field number for the "Recipient" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.MsgFieldNumber">
+            <summary>Field number for the "Msg" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.RewardTypeFieldNumber">
+            <summary>Field number for the "RewardType" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Mail.RewardCntFieldNumber">
+            <summary>Field number for the "RewardCnt" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.RoomDevOptions.FlagsFieldNumber">
+            <summary>Field number for the "Flags" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueResult.TierFieldNumber">
+            <summary>Field number for the "Tier" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueResult.RankFieldNumber">
+            <summary>Field number for the "Rank" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueResult.NextTierFieldNumber">
+            <summary>Field number for the "NextTier" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.LeagueResult.PrizeFieldNumber">
+            <summary>Field number for the "Prize" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.MaintenanceStatus.StateFieldNumber">
+            <summary>Field number for the "State" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.MaintenanceStatus.BeginTimeFieldNumber">
+            <summary>Field number for the "BeginTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.MaintenanceStatus.EndTimeFieldNumber">
+            <summary>Field number for the "EndTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.MaintenanceStatus.MsgFieldNumber">
+            <summary>Field number for the "Msg" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.TickerStatus.TimeFromFieldNumber">
+            <summary>Field number for the "TimeFrom" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.TickerStatus.TimeToFieldNumber">
+            <summary>Field number for the "TimeTo" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.TickerStatus.MessageFieldNumber">
+            <summary>Field number for the "Message" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Eventplan.EventTypeFieldNumber">
+            <summary>Field number for the "EventType" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Eventplan.TimeFromFieldNumber">
+            <summary>Field number for the "TimeFrom" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Eventplan.TimeToFieldNumber">
+            <summary>Field number for the "TimeTo" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.Eventplan.ContentJFieldNumber">
+            <summary>Field number for the "ContentJ" field.</summary>
+        </member>
+        <member name="F:Protocol.Entities.EventStatus.EventsFieldNumber">
+            <summary>Field number for the "Events" field.</summary>
+        </member>
+        <member name="T:Protocol.Enums.EnumsReflection">
+            <summary>Holder for reflection information generated from Enums.proto</summary>
+        </member>
+        <member name="P:Protocol.Enums.EnumsReflection.Descriptor">
+            <summary>File descriptor for Enums.proto</summary>
+        </member>
+        <member name="F:Protocol.Enums.MiscActionTypes.DidAppRatingUrl">
+            <summary>
+            앱 평가 했음
+            </summary>
+        </member>
+        <member name="T:Protocol.ErrorCodeReflection">
+            <summary>Holder for reflection information generated from ErrorCode.proto</summary>
+        </member>
+        <member name="P:Protocol.ErrorCodeReflection.Descriptor">
+            <summary>File descriptor for ErrorCode.proto</summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidCommand">
+            <summary>
+            FatalError
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidRequest">
+            <summary>
+            Request 파라메터 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.JsonParsing">
+            <summary>
+            JSON 파싱 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.EntityNotFound">
+            <summary>
+            Entity가 DB에 존재하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidSheetInfo">
+            <summary>
+            Sheet Info 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.OnlyAdminMode">
+            <summary>
+            Admin mode로 동작하는 서버에서만 사용가능함
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidIndex">
+            <summary>
+            지정된 인덱스 범위를 벗어남
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.MismatchedType">
+            <summary>
+            타입이 다름
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.CannotSend">
+            <summary>
+            보낼 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidValue">
+            <summary>
+            사용할 수 없는 value값임
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NoPermission">
+            <summary>
+            사용권한이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.MustHaveId">
+            <summary>
+            ID가 반드시 필요함
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NotUsed">
+            <summary>
+            사용하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.CannotFind">
+            <summary>
+            찾을 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidRewardType">
+            <summary>
+            Reward Type 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidId">
+            <summary>
+            ID가 존재하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.DbInsertFail">
+            <summary>
+            ID가 중복이거나 알 수 없는 오류로 insert 실패
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.DbQueryFail">
+            <summary>
+            DB 쿼리 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.CreatePlayerFirst">
+            <summary>
+            싱글 Player 모드에서 플레이어를 생성하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NotSupportedYet">
+            <summary>
+            아직 지원하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.AlreadyAccepted">
+            <summary>
+            이미 Accept됨
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NotAcceptable">
+            <summary>
+            Accept될 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NotCallable">
+            <summary>
+            호출할 수 없는 경우인데 호출됨
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.AlreadyProcess">
+            <summary>
+            이미 실행되었음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.Cbtover">
+            <summary>
+            CBT가 종료되었음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InspectingServer">
+            <summary>
+            서버가 점검중임
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.CheckSumFailed">
+            <summary>
+            checksum 값이 오류임 '정상적이지 않은 접근입니다 게임을 종료합니다'
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.OverLastPage">
+            <summary>
+            마지막 페이지
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.LoggerFailed">
+            <summary>
+            로거 실패
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidShardIndex">
+            <summary>
+            샤드 인덱스 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.DisconnectedWebSocket">
+            <summary>
+            이미 끊어진 connection에서 param을 받음.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NoRewards">
+            <summary>
+            달성 보상이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.Accountkick">
+            <summary>
+            유저 kick ('비 정상 플레이 진행이 확인되어 게임 이용이 제한되었습니다. 자세한 내용은 고객센터를 통해 문의하여 주시기 바랍니다')
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.LogicError">
+            <summary>
+            로직 구현 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.ProtocolMismatch">
+            <summary>
+            더이상 프로토콜 호환되지 않음. 클라이언트 업데이트 필요. 
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.GuestLoginNotAllowed">
+            <summary>
+            GUEST계정생성 에러. 이미 이 디바이스로 FB 계정이 있음.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.FbloginSelect">
+            <summary>
+            FB계정생성 에러. 이미 이 디바이스로 게스트 계정이 있음. 게스트 변환 or 신규 여부를 선택해야 함.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.TimeExpired">
+            <summary>
+            시간 만료됨.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.HostUnreachable">
+            <summary>
+            호스트 연결할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.StatusCode502">
+            <summary>
+            500번대는 Http StatusCode로 활용할 수 있도록 예약하면 어떨까
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.ServerType">
+            <summary>
+            공통 에러
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.UnusableCommand">
+            <summary>
+            사용할 수 없는 command
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.UnusableEntity">
+            <summary>
+            사용할 수 없는 entity
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.TimeLimit">
+            <summary>
+            시간제한에 걸린상태(아레나 입장 불가)
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.BadIdFormat">
+            <summary>
+            ID에 허용되지 않는 문자 존재함
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NoIdPassword">
+            <summary>
+            패스워드가 필요함
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.IdAlreadyExist">
+            <summary>
+            이미 존재하는 계정 ID임
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.VerifyingFailed">
+            <summary>
+            인증 실패
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidFrontSettings">
+            <summary>
+            프론트서버 설정 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.IdNotFound">
+            <summary>
+            ID가 존재하지 않음.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.MismatchedPassword">
+            <summary>
+            패스워드 불일치
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.IdDeprecated">
+            <summary>
+            탈퇴한 계정임
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.IdBlocked">
+            <summary>
+            [로그인시 에러] 블럭된 계정임
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.InvalidVersion">
+            <summary>
+            맞지 않는 버전으로 로그인했음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.NotLoggedIn">
+            <summary>
+            로그인되지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.SessionExpired">
+            <summary>
+            세션이 만료되었음. 다시 로그인 해야함
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.LoggedInAnother">
+            <summary>
+            다른 기기에서 로그인 되었음. 프로그램 종료해야함.    
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PlayerNotFound">
+            <summary>
+            플레이어를 찾을 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PlayerNameAlreadyExist">
+            <summary>
+            이름이 이미 존재함
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.ItsNotTheTime">
+            <summary>
+            아직 해당 시간이 안됨.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.FailedByRaceCondition">
+            <summary>
+            다른 유저가 먼저 선점함.
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.RoomNotFound">
+            <summary>
+            룸 에러
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.AlreadyLoggedIn">
+            <summary>
+            로그인된 상태임(create/login account 안됨)
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.HandActionNoEffect">
+            <summary>
+            효력없음 (늦게 보냈다든지, 이미 승리처리된 경우)
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.LeaguePlayerNotFound">
+            <summary>
+            리그 에러
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.LeagueTierNotMatch">
+            <summary>
+            Tier가 달라져 해당 요청을 처리할 수 없음 (컨텐츠창 갱신필요)
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PurchaseNeedResolve">
+            <summary>
+            결제 에러
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PurchaseIdNotFound">
+            <summary>
+            잘못된 구매ID (DevPayload)
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PurchaseStateWrong">
+            <summary>
+            상태 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.OtherPurchaseIsProgressing">
+            <summary>
+            이전 구매가 완료되지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PurchaseVerificationFailed">
+            <summary>
+            영수증 검증 실패
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.PurchaseAlreadyRewarded">
+            <summary>
+            상품 이미 지급됨
+            </summary>
+        </member>
+        <member name="F:Protocol.ErrorCode.ServerIsClosing">
+            <summary>
+            서버 내부 코드
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.None">
+            <summary>
+            CommonError
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyChangedHive">
+            <summary>
+            이미 hive계정으로 전환함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughCash">
+            <summary>
+            캐쉬가 부족함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughMileage">
+            <summary>
+            마일리지가 부족함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughChargingPnt">
+            <summary>
+            과금 누적포인트가 부족함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.FriendListFull">
+            <summary>
+            친구 리스트가 가득참
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.FriendListSizeLimitExceeded">
+            <summary>
+            더이상 친구리스트를 늘일 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyExcistFriendList">
+            <summary>
+            친구가 이미 등록되어 있음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyPurchasedProduct">
+            <summary>
+            상점에서 구매제한이 걸려 있는 아이템인데 이미 결제한 경우
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorInvalidGachaId">
+            <summary>
+            가차 상품 등록이 잘못되었다 
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNoPickedGachaGroup">
+            <summary>
+            가차로 뽑힐 그룹이 없다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNoPickedGachaDestItem">
+            <summary>
+            가차로 뽑힐 아이템이 없다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorDailylimitRepeattimeProduct">
+            <summary>
+            일일 구매 제한이 걸린 아이템을 재구매 가능 시간 이전에 구매하려고 한 경우
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorOverLimitBoughtCount">
+            <summary>
+            구매제한이 걸려 있는 아이템인데 이미 결제한 경우
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorVoteMsgAlready">
+            <summary>
+            이미 평점 등록함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorVoteRateAlready">
+            <summary>
+            이미 평점 등록함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorRecommendAlready">
+            <summary>
+            이미 추천한 comment
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorMismatchedCharacterboard">
+            <summary>
+            현재 board와 행동하려는 캐릭터와 맞지않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErropStaminaChargeCountMax">
+            <summary>
+            체력 구매 횟수 max
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyUsedReceipt">
+            <summary>
+            사용된 영수증
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorMasmatchedReceiptAppId">
+            <summary>
+            이 앱에서 발급된 영수증이 아님
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorCheckReceiptFail">
+            <summary>
+            영수증 검증 실패
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorCheckPurchaseFail">
+            <summary>
+            Gamevil로 전달한 request에 오류가 있음(서버 문제)
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotAllowedMarket">
+            <summary>
+            구매할 수 있는 market이 아님
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorMaxArenaEnergyExceeded">
+            <summary>
+            투기장 횟수  MAX
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorMaxGuildraidEnergyExceeded">
+            <summary>
+            레이드 횟수  MAX
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorChargeGuildraidEnergyLimitExceeded">
+            <summary>
+            레이드 구입 횟수제한
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.PlayerLimitExceeded">
+            <summary>
+            더 이상 플레이어를 만들 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotEnoughEnergy">
+            <summary>
+            에너지가 부족함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.MaxEnergyExceeded">
+             <summary>
+            NotEnoughMoney = 110102; // 게임머니가 부족함
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.PlayerGearLimitExceeded">
+            <summary>
+            플레이어에 빈 장비 슬롯이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.PlayerLevelLow">
+            <summary>
+            플레이어레벨이 부족함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.InventoryFull">
+            <summary>
+            인벤토리가 가득참
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughCompostion">
+            <summary>
+            보유수량이 부족함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.InventorySizeLimitExceeded">
+            <summary>
+            더이상 인벤토리를 늘일 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.UnusableItem">
+            <summary>
+            사용할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotSellableItem">
+            <summary>
+            판매할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotBreakableItem">
+            <summary>
+            분해할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.UnusableMaterialItem">
+            <summary>
+            재료로 사용할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughMaterialItem">
+            <summary>
+            재료가 부족함\
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotCraftItem">
+            <summary>
+            제련할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnhancableItem">
+            <summary>
+            강화할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEvolvableItem">
+            <summary>
+            진화할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotSummonableItem">
+            <summary>
+            소환할 수 없는 아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyExistComposition">
+            <summary>
+            이미 캐릭터 또는 장비가 존재함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CannotRemovePartiedCharacter">
+            <summary>
+            파티에 속한 캐릭터는 삭제할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CannotRemoveCharacterIncludeEquipedGear">
+            <summary>
+            장비를 장착한 캐릭터는 삭제할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyPartiedCharacter">
+            <summary>
+            이미 파티에 참여한 캐릭터임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.PartyCharacterLimitExceeded">
+            <summary>
+            파티에 빈 슬롯이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyEquipedGear">
+            <summary>
+            이미 장착된 장비임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CharacterGearLimitExceeded">
+            <summary>
+            캐릭터에 빈 장비 슬롯이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CannotRemoveEquipedGear">
+            <summary>
+            장착된 장비는 삭제할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.RequireStageNotClear">
+            <summary>
+            요구 스테이지를 클리어하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.OverResetCount">
+            <summary>
+            스테이지 리셋 가능 횟수가 없음.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.MismatchedQuestTime">
+            <summary>
+            퀘스트를 완료할 수 있는 시간대가 아님
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.RequireQuestNotClear">
+            <summary>
+            요구퀘스트를 수행하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.RaidTimeExpired">
+            <summary>
+            레이드가 만료되었음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyAcceptedRaid">
+            <summary>
+            이미 레이드 리워드를 지급함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyJoinedGuildExist">
+            <summary>
+            가입한 길드가 존재함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.JoinGuildFirst">
+            <summary>
+            길드 가입이 되어있지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CannotTerminateGuildLeader">
+            <summary>
+            길드리더는 탈퇴할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CannotUsurpActiveLeader">
+            <summary>
+            길드리더가 Active 상태임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.GuildNameAlreadyExist">
+            <summary>
+            길드 이름이 이미 존재함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.GuildMemberFull">
+            <summary>
+            길드원이 가득참
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.GuildMemberSizeLimitExceeded">
+            <summary>
+            더이상 길드 크기를 늘일 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.AlreadyExistGuildMember">
+            <summary>
+            길드원으로 이미 등록되어 있음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotGuildMember">
+            <summary>
+            길드원이 아님
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotGuildPermission">
+            <summary>
+            길드 내 권한이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.CannotBanishOwn">
+            <summary>
+            자신을 추방할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.JoinedAnotherGuild">
+            <summary>
+            다른 길드에 가입된 상태임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NewGuildLimit24Hour">
+            <summary>
+            24시간동안 새 길드 가입금지
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.InvalidShopProduct">
+            <summary>
+            상점에서 판매하는 상품이 아님
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorOverMaxRenewCount">
+            <summary>
+            상점에서 사용가능한 최대 리뷰 회수를 넘었다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotRenewableShop">
+            <summary>
+            리뉴 가능한 상점이 아니다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTradeRewardTimeOver">
+            <summary>
+            TradeReward 를 받을 수 없다 (시간 X)
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTradeRewardNotEnoughBoughtCount">
+            <summary>
+            TradeReward 를 받을 수 없다 (상품 구매 X)
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTradeRewardGettedRewardAlready">
+            <summary>
+            TradeReward 를 받을 수 없다 (이미 보상지급)
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyEquipedJewel">
+            <summary>
+            이미 장착된 보석아이템임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorCharacterJewelLimitExceeded">
+            <summary>
+            장비에 빈 보석아이템 슬롯이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorCannotRemoveEquipedJewel">
+            <summary>
+            장착된 보석아이템은 삭제할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyEquipedGuardian">
+            <summary>
+            이미 장착된 수호신
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGuildDonateMax">
+            <summary>
+            길드 타워 기부 금액 max
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorRemovedGuild">
+            <summary>
+            제거된 길드
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGuildDonatePoolLevel">
+            <summary>
+            길드 타워 기부 연맹 레벨 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTimeExpired">
+            <summary>
+            기한이 만료되었음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerNotBuffFloor">
+            <summary>
+            심연의나락 버프층이 아님( 버프선택후 다시 한번 선택 했을 경우)
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterSlotEmpty">
+            <summary>
+            훈련소 에러코드 : PAENGJAEGON 
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterLimitLevel">
+            <summary>
+            훈련소 슬롯 사용 레벨 제한.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterSlotNotEmpry">
+            <summary>
+            훈련소 슬롯 비어 있지 않음.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterAlreadyTraining">
+            <summary>
+            훈련소에서 해당 용병이 이미 훈련중.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterGuildPlayerInfoNotFound">
+             <summary>
+            훈련소 이용중이 길드원의 player_ID 에 대한 정보  없음.
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterGuildMemeberNotFound">
+             <summary>
+            훈련소 길드 멤버 리스트 없음.
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterHelpSendLimitCount">
+            <summary>
+            훈련소 도움 주기 제한 횟수 초과.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterHelpReceiveLimitCount">
+             <summary>
+            훈련소 도웁 받기 제한 횟수 초과.
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterHelpReceiveCharacterNotEqual">
+            <summary>
+            훈련소 도움 받을 캐릭터가 동일하지 않음.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorTrainingCenterHelpListNotFound">
+             <summary>
+            훈현소 도움 받은 리스트 없음.
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyBeginTutorial">
+            <summary>
+            이미 시작된 튜토리얼
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyEndTutorial">
+            <summary>
+            이미 종료된 튜토리얼
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotBeginTutorial">
+            <summary>
+            튜토리얼이 시작되지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.SkillLevelLimitExceeded">
+            <summary>
+            스킬레벨을 더이상 올릴 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.MaxSkillPntExceeded">
+             <summary>
+            --public const int NotEnoughSkillPnt = 9910002; // 스킬 포인트가 부족함
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughGuildMoney">
+            <summary>
+            연맹 주화 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughArenaMoney">
+            <summary>
+            결투장 주화 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.NotEnoughAncientCoin">
+            <summary>
+            고대 주화 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorElderLimitExceeded">
+            <summary>
+            제후 임명 제한 수량 넘음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotStartGuildLeague">
+            <summary>
+            길드 리그가 시작되지 않음 // 제거요망
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorStartNewGuildLeague">
+            <summary>
+            새로운 길드 리그가 시작되었음 // 제거요망
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorPhaseChanged">
+            <summary>
+            phase가 바뀜 // 제거요망
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorAlreadyOccupiedSpot">
+            <summary>
+            이미 점령된 Spot임 // 제거요망
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorBanishGuildFromSpot">
+            <summary>
+            스팟에서 추방된 길드임 // 제거요망
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorWorldRaidAlreadyBossDie">
+            <summary>
+            보스가 이미 죽었다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorWorldRaidNotTheStartTime">
+            <summary>
+            시작 시간이 끝났다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorWorldRaidNotTheEndTime">
+            <summary>
+            아직 보상 시간이 아니다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorWorldRaidInvalidBossRegenCount">
+            <summary>
+            보스 리젠 카운트가 넘어감
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorWorldRaidAlreadyBossRegen">
+            <summary>
+            보스가 이미 되살아났다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorWorldRaidAlreadyGetReward">
+            <summary>
+            보상을 이미 받았다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGuildRaidNotGuildMember">
+            <summary>
+            찹가하지 않은 길드원
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGuildRaidLessThanMinBattleCnt">
+            <summary>
+            참여 횟수 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorEnoughGuardianSkillupMaterial">
+            <summary>
+            수호신 스킬업 재료가 부족하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGuardianSkillLevelLimitExceeded">
+            <summary>
+            수호신 스킬 레벨을 더이상 올릴 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGwarSyncProblem">
+            <summary>
+            쟁탈전 동기화 오류
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGwarNotOpenTime">
+            <summary>
+            쟁탈전 열린 시간이 아님
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGwarCannotInstallSiege">
+            <summary>
+            정복전 공성무기를 설치할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGwarLessThanMinBattleCnt">
+            <summary>
+            참여 횟수 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGwarAlreadyGetReward">
+            <summary>
+            이미 보상받음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerAlreadySelectBuff">
+            <summary>
+            무한던전 버프층 이미 버프를 선택함
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotEnoughAccTreasure">
+            <summary>
+            무한던전 보물상자 누적보상 개봉한 보물상자 부족
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerAlreadyGetReward">
+            <summary>
+            보상을 이미 받았다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerNotCharRecovery">
+            <summary>
+            회복시킬 용병이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerNotCharRevival">
+            <summary>
+            부활시킬 용병이 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerCharHpMismatck">
+            <summary>
+            부활시킬 용병이 hp가 0이 아니다
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorLosttowerCharRevivalcntLimit">
+            <summary>
+            해당 용병 부활 회수 초과
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorGwarNotExistNewSeasonStatus">
+            <summary>
+            갱신된 시즌 정보가 없다.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorCannotRemoveEquipedCostume">
+            <summary>
+            장착된 코스튬은 삭제할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotEnoughNobilityBonus">
+            <summary>
+            귀족상점 보너스가 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNobilityBonusDelayTime">
+            <summary>
+            귀족상점 보너스 타임 딜레이
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorInvalidRentedCharacter">
+            <summary>
+            해당 영웅은 임대목록에서 제외 되어 사용할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorMaxRentedCharacter">
+            <summary>
+            임대 제한수 초과
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorArenaSeasonCoolTime">
+            <summary>
+            아레나 시즌 쿨타임
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorArenaEnemyRankingOver">
+            <summary>
+            아레나 상대방 순위가 검색범위를 벗어남
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorArenaMyRankingLess">
+            <summary>
+            아레나 내 순위가 낮아져 검색범위를 벗어남
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorArenaEqualTargetRank">
+             <summary>
+            아레나 상대방 순위랑 내순위가 같은경우
+             </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorCannotUsurpGuildByRank">
+            <summary>
+            랭킹순위 안에 못들어서 찬탈할 수 없음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorDonationLimitExceeded">
+            <summary>
+            기부 제한량 초과
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorBuildingRanking">
+            <summary>
+            랭킹 빌딩중(Data가 없음)
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.ErrorNotAttentionOntime">
+            <summary>
+            출석시간이 되지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.InvalidDayno">
+            <summary>
+            데이넘버가 일치 하지 않음
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.PeriodHasExpired">
+            <summary>
+            보상 기간이 다릅니다.
+            </summary>
+        </member>
+        <member name="F:Protocol.OldErrorCode.RetryRequest">
+            <summary>
+            클라이언트에서 재시도가 필요함
+            </summary>
+        </member>
+        <member name="T:Protocol.Sync.SyncReflection">
+            <summary>Holder for reflection information generated from Sync.proto</summary>
+        </member>
+        <member name="P:Protocol.Sync.SyncReflection.Descriptor">
+            <summary>File descriptor for Sync.proto</summary>
+        </member>
+        <member name="F:Protocol.Sync.Error.ErrorCodeFieldNumber">
+            <summary>Field number for the "ErrorCode" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.Error.ErrorDescFieldNumber">
+            <summary>Field number for the "ErrorDesc" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.Error.StackInfoFieldNumber">
+            <summary>Field number for the "StackInfo" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUpdateState.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomPredeal.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomPredeal.HistoryInfoFieldNumber">
+            <summary>Field number for the "HistoryInfo" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomPreflop.HeroSeatFieldNumber">
+            <summary>Field number for the "HeroSeat" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomPreflop.RoomStatusIfHasWinnerFieldNumber">
+            <summary>Field number for the "RoomStatusIfHasWinner" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomPreflop.HistoryInfoFieldNumber">
+            <summary>Field number for the "HistoryInfo" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserEnter.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserEnter.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserEnter.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserEnter.NicknameFieldNumber">
+            <summary>Field number for the "Nickname" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserEnter.PortraitExFieldNumber">
+            <summary>Field number for the "PortraitEx" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserEnter.MoneyFieldNumber">
+            <summary>Field number for the "Money" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserExit.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserExit.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserExit.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserExit.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserExit.RoomStateChangedFieldNumber">
+            <summary>Field number for the "RoomStateChanged" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomUserExit.IsHeroFieldNumber">
+            <summary>Field number for the "IsHero" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomHandAction.SeatIdxFieldNumber">
+            <summary>Field number for the "SeatIdx" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomHandAction.PlayerTokenFieldNumber">
+            <summary>Field number for the "PlayerToken" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomHandAction.ActionTypeFieldNumber">
+            <summary>Field number for the "ActionType" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomHandAction.BetMoneyFieldNumber">
+            <summary>Field number for the "BetMoney" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomHandAction.RoomStatusFieldNumber">
+            <summary>Field number for the "RoomStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.RoomHandAction.HistoryInfoFieldNumber">
+            <summary>Field number for the "HistoryInfo" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.PlayerInfo.PlayerStatusFieldNumber">
+            <summary>Field number for the "PlayerStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.WealthInfo.WealthStatusFieldNumber">
+            <summary>Field number for the "WealthStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.LeagueInfo.ZoneStatusFieldNumber">
+            <summary>Field number for the "ZoneStatus" field.</summary>
+        </member>
+        <member name="P:Protocol.Sync.LeagueInfo.ZoneStatus">
+             <summary>
+            int32 ResolvedPlayerUid = 2;
+            int32 ResolvedTierDelta = 3;
+             </summary>
+        </member>
+        <member name="T:Protocol.Sync.LeaguePartialInfo">
+            <summary>
+            LeagueInfo와는 달리 ZoneStatus의 ZonePlayers엔 모든 Player대신 변경된 Player만 들어있다.
+            </summary>
+        </member>
+        <member name="F:Protocol.Sync.LeaguePartialInfo.ZoneStatusFieldNumber">
+            <summary>Field number for the "ZoneStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.LeagueSettleEnd.LeagueBeginTimeFieldNumber">
+            <summary>Field number for the "LeagueBeginTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.LeagueSettleEnd.LeagueEndTimeFieldNumber">
+            <summary>Field number for the "LeagueEndTime" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.LeagueSettleEnd.ZoneStatusFieldNumber">
+            <summary>Field number for the "ZoneStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.LeagueSettleEnd.LeagueResultFieldNumber">
+            <summary>Field number for the "LeagueResult" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.Speech.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.Speech.MacroIdFieldNumber">
+            <summary>Field number for the "MacroId" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.Speech.MessageFieldNumber">
+            <summary>Field number for the "Message" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.ShowHoleCards.PlayerUidFieldNumber">
+            <summary>Field number for the "PlayerUid" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.ShowHoleCards.HoleCard0FieldNumber">
+            <summary>Field number for the "HoleCard0" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.ShowHoleCards.HoleCard1FieldNumber">
+            <summary>Field number for the "HoleCard1" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.TickerInfo.TickerStatusFieldNumber">
+            <summary>Field number for the "TickerStatus" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.EventsInfo.EventsFieldNumber">
+            <summary>Field number for the "Events" field.</summary>
+        </member>
+        <member name="F:Protocol.Sync.KickOut.ReasonFieldNumber">
+            <summary>Field number for the "Reason" field.</summary>
+        </member>
+    </members>
+</doc>

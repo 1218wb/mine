@@ -1,0 +1,7 @@
+<linker>
+       <assembly fullname="System">
+            <type fullname="System.ComponentModel.EnumConverter" preserve="all"/>
+	   </assembly>
+	   <!--<assembly fullname="Google.Protobuf" preserve="all"/>-->
+	   <!--<assembly fullname="Protocol" preserve="all"/>-->
+</linker>

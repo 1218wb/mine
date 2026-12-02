@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Engine.FrameworkCore</name>
+    </assembly>
+    <members>
+        <member name="T:Engine.Framework.Callback">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Engine.Framework.ErrorCallback">
+            <summary>
+            
+            </summary>
+            <param name="errorCode"></param>
+            <param name="errorDesc"></param>
+        </member>
+        <member name="T:Engine.Framework.DebugLevel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Engine.Framework.DebugLevel.None">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Engine.Framework.DebugLevel.Max">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Engine.Framework.Id`1">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="F:Engine.Framework.Id`1.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Engine.Framework.INotifier">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Engine.Framework.INotifier.Response``1(``0)">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Engine.Framework.INotifier.Notify``1(``0)">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="msg"></param>
+        </member>
+        <member name="T:Engine.Framework.GameException">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Engine.Framework.GameException.#ctor(System.Int32)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Engine.Framework.GameException.#ctor(System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Engine.Framework.GameException.ErrorCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Engine.Framework.Result">
+            <summary>
+            .net 비동기 Task 결과값을 캡슐화하는 클래스.
+            참고: https://alunablog.com/2018/02/04/csharp-tpl-socket-methods/
+            </summary>
+        </member>
+        <member name="M:Engine.Framework.Result.#ctor(System.Int32,System.String)">
+            <summary></summary>
+        </member>
+        <member name="P:Engine.Framework.Result.Success">
+            <summary></summary>
+        </member>
+        <member name="P:Engine.Framework.Result.ErrorDesc">
+            <summary></summary>
+        </member>
+        <member name="P:Engine.Framework.Result.ErrorCode">
+            <summary></summary>
+        </member>
+        <member name="P:Engine.Framework.Result.Failure">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result.Fail(System.String)">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result.Fail(System.Int32,System.String)">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result.Fail``1(System.Int32,System.String)">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result.Ok">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result.Ok``1(``0)">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result.Combine(Engine.Framework.Result[])">
+            <summary></summary>
+        </member>
+        <member name="T:Engine.Framework.Result`1">
+            <summary></summary>
+        </member>
+        <member name="M:Engine.Framework.Result`1.#ctor(`0,System.Int32,System.String)">
+            <summary></summary>
+        </member>
+        <member name="P:Engine.Framework.Result`1.Value">
+            <summary></summary>
+        </member>
+    </members>
+</doc>

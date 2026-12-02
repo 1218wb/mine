@@ -1,0 +1,25 @@
+﻿{
+  "General": {
+    "TimeZone": 9,
+    "ContentTimeOffset": 0,
+    "ServiceType": "DEV"
+  },
+
+  "League": {
+    "LeagueOriginDate": "2018-10-30 00:00:00",
+    "LeaguePeriod": "24:00:00"
+  },
+
+  "MySql": [
+    {
+      "Name": "Game",
+      "Ip": "192.168.0.10",
+      "Port": "3306",
+      "Id": "ukyang",
+      "Pw": "play0502",
+      "Db": "th_game",
+      "Crypt": "false"
+    }
+  ]
+
+}

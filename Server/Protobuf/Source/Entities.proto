@@ -1,0 +1,205 @@
+﻿syntax = "proto3";
+package Protocol.Entities;
+
+import "ErrorCode.proto";
+import "Enums.proto";
+
+message PlayerStatus
+{
+	int32 Uid = 1;
+	string Nickname = 2;
+	int32 Lv = 3;
+	int32 Exp = 4;
+	int64 Money = 5;
+	int32 Ruby = 6;
+	string ProfileJson = 7;
+	string HandStats = 8;
+	int64 FreeGiftTime = 9;
+}
+
+message RemoteConfig
+{
+	int32 HeartbitSecs = 1; // heartbit 패킷 간격
+	int32 KeepAliveSecs = 2; // 룸에서의 Socket KeepAlive 신호간격
+}
+
+message WealthStatus
+{
+	int32 Lv = 1;
+	int32 Exp = 2;
+	int64 Money = 3;
+	int32 Ruby = 4;
+}
+
+message RoomStatus
+{
+	int32 RoomUid = 1;
+	int32 RoomState = 2;
+	int32 Round = 3;
+	int32 Dealer = 4;
+	repeated int32 CommCards = 5;
+	repeated Seat Seats = 6;
+	int32 BetLevel = 7;
+	int64 MinRaise = 8;
+	int32 HeroSeat = 9;
+	float StateTime = 10;
+	int64 TotalPot = 11;
+	int64 PrevTotalPot = 12;
+	repeated int64 Pots = 13;
+	repeated JudgeInfo Judges = 14;
+	int32 MatchNo = 15;
+	string Time = 16;
+}
+
+message FriendInfo
+{
+	int32 PlayerUid = 1;
+	int64 portraitEx = 2;
+	string Nickname = 3;
+	int64 LoginTime = 4;
+	int32 State = 5;
+	int32 Gifts = 6;
+	int64 GiftTime = 7;
+}
+
+message FriendsStatus
+{
+	repeated FriendInfo Friends = 1;
+	repeated FriendInfo FriendsReqSent = 2;
+	repeated FriendInfo FriendsReqRecv = 3;
+	int32 NotiCnt = 4;
+	int32 GiftsRecv = 5;
+	int32 GiftsRecvDay = 6;
+	
+}
+
+message Seat
+{
+	int32 PlayerUid = 1;
+	int32 PlayerToken = 2;
+	string Nickname = 3;
+	int32 SeatIdx = 4;
+	int64 Money = 5;
+	int64 CallAmount = 6;
+	int64 CommittedThisRound = 7;
+	bool IsWorker = 8;
+	bool HasFold = 9;
+	int32 LastAction = 10; // HandActionTypes 참고.
+	int32 HoleCard0 = 11;
+	int32 HoleCard1 = 12;
+	int64 PortraitEx = 13;
+}
+
+message JudgeInfo
+{
+	int32 SeatIdx = 1;
+	int32 PlayerToken = 2;
+	bool IsWinner = 3;
+	int64 WinMoney = 4;
+	int32 HoleCard0 = 5;
+	int32 HoleCard1 = 6;
+	uint32 Score = 7;
+}
+
+message RoomConfig
+{
+	int64 SBlind = 1;
+	int64 MinBuyIn = 2;
+	int64 MaxBuyIn = 3;
+}
+
+message ZonePlayer
+{
+	int32 PlayerUid = 1;	
+	string Nickname = 2;
+	int64 Score = 3;
+	int64 ScoreTime = 4;
+	int32 TierNo = 5; 
+	int32 ZoneIdx = 6;
+	int32 PortraitNo = 7; 
+	int64 FbUserId = 8;
+}
+
+message LeagueZoneStatus
+{
+	int32 LgSeqNo = 1; // 이 값을 이용하여 메시지들끼리의 순서 역전현상을 클라에서 보정해야 함.
+	int32 IsSettlement = 2; 
+	int32 TierNo = 3;
+	int64 ZoneMoney = 4;
+	repeated ZonePlayer ZonePlayers = 5;
+}
+
+message ProductStatus
+{
+	int32 Id = 1;
+}
+
+message ShopStatus
+{
+	repeated ProductStatus ProductStatuses = 1;
+}
+
+message Reward
+{
+	int32 Type = 1;
+	int64 Cnt = 2;
+}
+
+message LoginSelectInfo
+{
+	string Nickname = 1;
+	int32 Lv = 2;
+	int64 Money = 3;
+}
+
+message Mail
+{
+	int32 Id = 1;
+	int64 SendTime = 2;		
+	int32 Sender = 3;
+	int32 Recipient = 4;
+	string Msg = 5;
+	int32 RewardType= 6;
+	int64 RewardCnt = 7;
+}
+
+message RoomDevOptions
+{
+	int32 Flags = 1;
+}
+
+message LeagueResult
+{
+	int32 Tier = 1;
+	int32 Rank = 2;
+	int32 NextTier = 3;
+	int64 Prize = 4;
+}
+
+message MaintenanceStatus
+{
+	int32 State = 1;
+	int64 BeginTime = 2;
+	int64 EndTime = 3;
+	string Msg = 4;
+}
+
+message TickerStatus
+{
+	int64 TimeFrom = 1;
+	int64 TimeTo = 2;
+	string Message = 3;
+}
+
+message Eventplan
+{
+	int32 EventType = 1;
+	int64 TimeFrom = 2;
+	int64 TimeTo = 3;
+	string ContentJ = 4;
+}
+
+message EventStatus
+{
+	repeated Eventplan Events = 1;
+}

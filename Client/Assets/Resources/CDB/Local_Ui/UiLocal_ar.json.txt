@@ -1,0 +1,1323 @@
+﻿{
+"typeInfo":
+{
+	"id":"H",
+	"idString":"T",
+	"text":"T"
+}
+,
+"records":
+[
+{
+	"id":-1358766058,
+	"idString":"TITLE",
+	"text":"لعبة البوكر الذهبي"
+},
+{
+	"id":996280380,
+	"idString":"TITLE_SUB",
+	"text":"بطل في الرياضة"
+},
+{
+	"id":-2002384485,
+	"idString":"COPYRIGHT",
+	"text":"Copyright 2019.  INDIFLAG.  All rights Reserved."
+},
+{
+	"id":328880923,
+	"idString":"CANNOT_GET_FACEBOOK_PROFILE",
+	"text":"فشل الحصول على ملف تعريف facebook."
+},
+{
+	"id":1312785325,
+	"idString":"ONLY_FACEBOOK_LOGIN_ALLOWED",
+	"text":"يسمح فقط الدخول facebook."
+},
+{
+	"id":-235180920,
+	"idString":"LOGGED_ON_ANOTHER",
+	"text":"Logged from another device."
+},
+{
+	"id":1716615825,
+	"idString":"ALREADY_ACCEPTED",
+	"text":"المقبولة بالفعل."
+},
+{
+	"id":1679546394,
+	"idString":"TIME_EXPIRED",
+	"text":"انتهى الوقت."
+},
+{
+	"id":-434500810,
+	"idString":"INVALID_ID",
+	"text":"معرف غير صالح."
+},
+{
+	"id":-123867377,
+	"idString":"YOUR_REQUEST_FAILED",
+	"text":"فشل طلب الخاص بك."
+},
+{
+	"id":-838334237,
+	"idString":"ROOM_IS_FULL",
+	"text":"There is no vacancy."
+},
+{
+	"id":1838400372,
+	"idString":"LOGIN",
+	"text":"تسجيل الدخول"
+},
+{
+	"id":-1166339435,
+	"idString":"GUEST",
+	"text":"زائر"
+},
+{
+	"id":-514820691,
+	"idString":"SOUND",
+	"text":"صوت"
+},
+{
+	"id":1786834537,
+	"idString":"VIBRATION",
+	"text":"اهتزاز"
+},
+{
+	"id":-470878181,
+	"idString":"AUTO_TOP_OFF",
+	"text":"أعلى قبالة تلقاءي"
+},
+{
+	"id":1320957657,
+	"idString":"AUTO_REBUY",
+	"text":"السيارات إعادة شراء"
+},
+{
+	"id":-1594282194,
+	"idString":"PUSH",
+	"text":"إدفع إخطار"
+},
+{
+	"id":401343962,
+	"idString":"BONUS_PUSH",
+	"text":"- مكافأة"
+},
+{
+	"id":-601941240,
+	"idString":"MESSAGE_PUSH",
+	"text":"- رسالة"
+},
+{
+	"id":-469214348,
+	"idString":"SUPPORT",
+	"text":"سند"
+},
+{
+	"id":987771413,
+	"idString":"LOGIN_CAUTION_BUY",
+	"text":"لا يمكنك شراء العناصر كدليل تسجيل دخول.\nهل ترغب في تسجيل الدخول إلى facebook الآن؟"
+},
+{
+	"id":-293893908,
+	"idString":"LOGIN_CAUTION_FRIEND",
+	"text":"لا يمكنك استخدام ميزة الأصدقاء كمعلومات تسجيل دخول الضيف.\nهل ترغب في تسجيل الدخول إلى facebook الآن؟"
+},
+{
+	"id":-2144828301,
+	"idString":"LEAGUE_TIER_1",
+	"text":"مبتدئ"
+},
+{
+	"id":421647817,
+	"idString":"LEAGUE_TIER_2",
+	"text":"الهاوي"
+},
+{
+	"id":1848042847,
+	"idString":"LEAGUE_TIER_3",
+	"text":"قاصر"
+},
+{
+	"id":-264081156,
+	"idString":"LEAGUE_TIER_4",
+	"text":"رئيسي"
+},
+{
+	"id":-2025504662,
+	"idString":"LEAGUE_TIER_5",
+	"text":"كل النجوم"
+},
+{
+	"id":508301776,
+	"idString":"LEAGUE_TIER_6",
+	"text":"سوبر ستار"
+},
+{
+	"id":1766531398,
+	"idString":"LEAGUE_TIER_7",
+	"text":"نخبة"
+},
+{
+	"id":-101434153,
+	"idString":"LEAGUE_TIER_8",
+	"text":"فئة العالم"
+},
+{
+	"id":-1896674239,
+	"idString":"LEAGUE_TIER_9",
+	"text":"ماجستير"
+},
+{
+	"id":-1983393929,
+	"idString":"LEAGUE_TIER_10",
+	"text":"أسطورة"
+},
+{
+	"id":-20906015,
+	"idString":"LEAGUE_TIER_11",
+	"text":"الرب"
+},
+{
+	"id":65874188,
+	"idString":"PROMOTING_TO_{0}",
+	"text":"الترقية إلى {0}"
+},
+{
+	"id":1002361117,
+	"idString":"SAFE_ZONE",
+	"text":"منطقة أمنة"
+},
+{
+	"id":310446736,
+	"idString":"RELEGATING_TO_{0}",
+	"text":"التساهل مع {0}"
+},
+{
+	"id":1475127519,
+	"idString":"LEAGUE",
+	"text":"الدوري"
+},
+{
+	"id":1140092643,
+	"idString":"STAGE_1",
+	"text":"تاون\nهاوس"
+},
+{
+	"id":-620937383,
+	"idString":"STAGE_2",
+	"text":"محكمة\nالمدينة"
+},
+{
+	"id":-1376120881,
+	"idString":"STAGE_3",
+	"text":"مقاطعة\nبقعة"
+},
+{
+	"id":866032236,
+	"idString":"STAGE_4",
+	"text":"الحديقة\nالإقليمية"
+},
+{
+	"id":1150921466,
+	"idString":"STAGE_5",
+	"text":"حديقة\nالولاية"
+},
+{
+	"id":-577701056,
+	"idString":"STAGE_6",
+	"text":"القاعة\nالوطنية"
+},
+{
+	"id":-1432892458,
+	"idString":"STAGE_7",
+	"text":"الاستاد\nالقاري"
+},
+{
+	"id":975754823,
+	"idString":"STAGE_8",
+	"text":"قبة\nالعالم"
+},
+{
+	"id":1937226304,
+	"idString":"LEVEL",
+	"text":"مستوى"
+},
+{
+	"id":-61131328,
+	"idString":"STAKES",
+	"text":"رهان"
+},
+{
+	"id":-1908412013,
+	"idString":"MIN_MAX_STAKES",
+	"text":"رهان {0}/{1}"
+},
+{
+	"id":1341872838,
+	"idString":"BUY_IN_RANGE",
+	"text":"شراء في المدى {0} / {1}"
+},
+{
+	"id":254911682,
+	"idString":"SHOP",
+	"text":"متجر"
+},
+{
+	"id":-562344870,
+	"idString":"BONUS",
+	"text":"مكافأة الوقت"
+},
+{
+	"id":-1720278463,
+	"idString":"STATS_INFO",
+	"text":"معلومات إحصائيات"
+},
+{
+	"id":1885660056,
+	"idString":"HANDS_WON",
+	"text":"الفوز المتوسط"
+},
+{
+	"id":-1210401111,
+	"idString":"FOLD_RATIO",
+	"text":"أضعاف نسبة"
+},
+{
+	"id":-1418364843,
+	"idString":"PRE_FLOP",
+	"text":"السابقة الفلوب"
+},
+{
+	"id":-816336533,
+	"idString":"FLOP",
+	"text":"الفلوب"
+},
+{
+	"id":-1139293121,
+	"idString":"TURN",
+	"text":"التيرن"
+},
+{
+	"id":718959796,
+	"idString":"RIVER",
+	"text":"الريفر"
+},
+{
+	"id":1461383899,
+	"idString":"PLAYED_INFO",
+	"text":"معلومات عبت"
+},
+{
+	"id":-1252252787,
+	"idString":"BIGGEST_PRIZE_WON",
+	"text":"أكبر جائزة فاز"
+},
+{
+	"id":-601537463,
+	"idString":"BIGGEST_WON",
+	"text":"أكبر المكافآت"
+},
+{
+	"id":-552342638,
+	"idString":"BEST_HAND",
+	"text":"الأفضل يد"
+},
+{
+	"id":1268891566,
+	"idString":"HIGHEST_LEAGUE_PLAYED",
+	"text":"أعلى دوري اللعب"
+},
+{
+	"id":695367696,
+	"idString":"IMAGE_SELECT",
+	"text":"اختر الصورة"
+},
+{
+	"id":-3489560,
+	"idString":"CANCEL",
+	"text":"إلغاء"
+},
+{
+	"id":-1148416519,
+	"idString":"OK",
+	"text":"حسنا"
+},
+{
+	"id":669625889,
+	"idString":"CHANGE",
+	"text":"يتغيرون"
+},
+{
+	"id":1560050036,
+	"idString":"GM",
+	"text":"GM"
+},
+{
+	"id":310351002,
+	"idString":"TIMESPAN_{0}MINUTES_{1}SECONDS",
+	"text":"{0}m {1:00}s"
+},
+{
+	"id":2004579405,
+	"idString":"TIMESPAN_{0}HOURS_{1}MINUTES",
+	"text":"{0}h {1:00}m"
+},
+{
+	"id":1869493183,
+	"idString":"TIMESPAN_{0}DAYS_{1}HOURS",
+	"text":"{0}d {1:00}h"
+},
+{
+	"id":-365854804,
+	"idString":"FRIENDS",
+	"text":"اصحاب"
+},
+{
+	"id":1850096642,
+	"idString":"ACCEPT",
+	"text":"أقبل"
+},
+{
+	"id":1885782476,
+	"idString":"REFUSE",
+	"text":"رفض"
+},
+{
+	"id":1050866811,
+	"idString":"UNFRIEND",
+	"text":"الغاء الصداقه"
+},
+{
+	"id":-188326587,
+	"idString":"PROFILE",
+	"text":"مظهر جانبي"
+},
+{
+	"id":-60634720,
+	"idString":"EXCEEDED_GIFT",
+	"text":"لقد تجاوزت عدد الهدايا التي يمكنك تلقيها اليوم"
+},
+{
+	"id":383427279,
+	"idString":"APPLICATIONS_SENT",
+	"text":"قائمة التطبيقات أرسلت"
+},
+{
+	"id":1321374207,
+	"idString":"HOW_DEAL_GUEST_ACCOUNT",
+	"text":"كيف تتعامل مع حساب الضيف؟"
+},
+{
+	"id":-1907415631,
+	"idString":"INHERIT_GUEST",
+	"text":"ترث"
+},
+{
+	"id":1824270126,
+	"idString":"REMOVE_GUEST",
+	"text":"نزع"
+},
+{
+	"id":-1326740046,
+	"idString":"TODAY",
+	"text":"اليوم"
+},
+{
+	"id":657639694,
+	"idString":"YESTERDAY",
+	"text":"في الامس"
+},
+{
+	"id":289229230,
+	"idString":"N_DAYS_AGO",
+	"text":"منذ{0}D"
+},
+{
+	"id":2145659047,
+	"idString":"FRIENDS_GIFT_BONUS_GUIDE_{0}_{1}_{2}",
+	"text":"      {0} الدوري فائدة    + {1}٪ على جميع الهدايا   حتى   {2} هدايا لكل يوم"
+},
+{
+	"id":-323363271,
+	"idString":"SEND",
+	"text":"أرسل"
+},
+{
+	"id":-1584859176,
+	"idString":"COLLECT",
+	"text":"نجمعها"
+},
+{
+	"id":1911437018,
+	"idString":"SEND_AND_COLLECT",
+	"text":"إرسال / نجمعها"
+},
+{
+	"id":1650005756,
+	"idString":"SEND_ALL",
+	"text":"ارسال الكل"
+},
+{
+	"id":407046076,
+	"idString":"COLLECT_ALL",
+	"text":"اجمعها كلها"
+},
+{
+	"id":1733560288,
+	"idString":"SEND_AND_COLLECT_ALL",
+	"text":"إرسال / نجمعها كلها"
+},
+{
+	"id":1629437155,
+	"idString":"COLLECTED_{0}/{1}",
+	"text":"تم جمعها {0} / {1}"
+},
+{
+	"id":1034142109,
+	"idString":"YOUR_FRIEND",
+	"text":"صديقك"
+},
+{
+	"id":-1465385542,
+	"idString":"ADD_FRIENDS",
+	"text":"اضف اصدقاء"
+},
+{
+	"id":-1197431710,
+	"idString":"REQUEST_SENT",
+	"text":"تم ارسال الطلب"
+},
+{
+	"id":-134128215,
+	"idString":"REQUEST_RECV",
+	"text":"قبول الأصدقاء"
+},
+{
+	"id":33333058,
+	"idString":"CAN_BE_FRIEND_IN_{0}",
+	"text":"يمكن أن يكون صديقًا {0}"
+},
+{
+	"id":-512778672,
+	"idString":"REMOVE_FRIEND_CONFIRM",
+	"text":"Remove [b]{0}[-] as a friend?"
+},
+{
+	"id":1409201469,
+	"idString":"FREE_GIFT_IN",
+	"text":"هدية مجانية"
+},
+{
+	"id":-2012471818,
+	"idString":"{0}_OF_{1}",
+	"text":"{0} / {1}"
+},
+{
+	"id":1222928111,
+	"idString":"CHAT_1",
+	"text":"هههه!"
+},
+{
+	"id":-772982955,
+	"idString":"CHAT_2",
+	"text":"شكر"
+},
+{
+	"id":-1494612029,
+	"idString":"CHAT_3",
+	"text":"حظا سعيدا!"
+},
+{
+	"id":948867680,
+	"idString":"CHAT_4",
+	"text":"يد لطيفة"
+},
+{
+	"id":1334420214,
+	"idString":"CHAT_5",
+	"text":"محظوظ"
+},
+{
+	"id":-696192180,
+	"idString":"CHAT_6",
+	"text":"مستحيل"
+},
+{
+	"id":-1584938022,
+	"idString":"CHAT_7",
+	"text":"خداع"
+},
+{
+	"id":825810507,
+	"idString":"CHAT_8",
+	"text":"لم يتقدم؟"
+},
+{
+	"id":1178595037,
+	"idString":"CHAT_9",
+	"text":"على مستوى التحدي؟"
+},
+{
+	"id":439828985,
+	"idString":"CHAT_10",
+	"text":"لعب جيد"
+},
+{
+	"id":1831891311,
+	"idString":"CHAT_11",
+	"text":"قريبة جدا"
+},
+{
+	"id":-197582635,
+	"idString":"CHAT_12",
+	"text":"لعب جيد"
+},
+{
+	"id":-2093084605,
+	"idString":"CHAT_13",
+	"text":"أهلا!"
+},
+{
+	"id":492471776,
+	"idString":"CHAT_14",
+	"text":"نعم فعلا"
+},
+{
+	"id":1784526198,
+	"idString":"CHAT_15",
+	"text":"نجاح باهر!"
+},
+{
+	"id":-212540212,
+	"idString":"CHAT_16",
+	"text":"LoL!"
+},
+{
+	"id":-2074880934,
+	"idString":"CHAT_17",
+	"text":"و انت ايضا"
+},
+{
+	"id":351062475,
+	"idString":"CHAT_18",
+	"text":"كنت سأفوز"
+},
+{
+	"id":1676409181,
+	"idString":"CHAT_19",
+	"text":"ZZZzzzzz"
+},
+{
+	"id":410124192,
+	"idString":"CHAT_20",
+	"text":"أنا أعلم"
+},
+{
+	"id":1870057270,
+	"idString":"CHAT_21",
+	"text":"أنا موافق"
+},
+{
+	"id":-159408500,
+	"idString":"CHAT_22",
+	"text":"يا الهي!"
+},
+{
+	"id":-2122797542,
+	"idString":"CHAT_23",
+	"text":"وداعا"
+},
+{
+	"id":521943993,
+	"idString":"CHAT_24",
+	"text":"جعله على"
+},
+{
+	"id":1746602799,
+	"idString":"CHAT_25",
+	"text":"هيا يا رجل"
+},
+{
+	"id":791814600,
+	"idString":"HANDRANK_1",
+	"text":"HIGH CARD"
+},
+{
+	"id":-1237618574,
+	"idString":"HANDRANK_2",
+	"text":"ONE PAIR"
+},
+{
+	"id":-1053015836,
+	"idString":"HANDRANK_3",
+	"text":"TWO PAIR"
+},
+{
+	"id":1599657287,
+	"idString":"HANDRANK_4",
+	"text":"THREE OF A KIND"
+},
+{
+	"id":677373393,
+	"idString":"HANDRANK_5",
+	"text":"STRAIGHT"
+},
+{
+	"id":-1319717781,
+	"idString":"HANDRANK_6",
+	"text":"FLUSH"
+},
+{
+	"id":-967736067,
+	"idString":"HANDRANK_7",
+	"text":"FULL HOUSE"
+},
+{
+	"id":1458477420,
+	"idString":"HANDRANK_8",
+	"text":"FOUR OF A KIND"
+},
+{
+	"id":568961530,
+	"idString":"HANDRANK_9",
+	"text":"STRAIGHT FLUSH"
+},
+{
+	"id":675954809,
+	"idString":"HANDRANK_10",
+	"text":"الرويال فلاش"
+},
+{
+	"id":830644828,
+	"idString":"LEAGUE_BENEFITS_MSG",
+	"text":"[FEB904]{0}[-] الدوري فوائد: [FEB904]{1}[-]% علاوة"
+},
+{
+	"id":-993076544,
+	"idString":"RECEIVED_MAILS_{0}",
+	"text":"بريد استلم [FFFFFF] {0} [-]"
+},
+{
+	"id":-692593514,
+	"idString":"THE_USER_CANNOT_RECV_MORE_FRIEND_REQUEST",
+	"text":"المستلم لا يمكن طلب أكثر من صديق."
+},
+{
+	"id":-1337136307,
+	"idString":"YOU_CANNOT_SEND_MORE_FRIEND_REQUEST",
+	"text":"غير قادر على طلب صديق."
+},
+{
+	"id":-466305057,
+	"idString":"THE_USER_CANNOT_ADD_MORE_FRIENDS",
+	"text":"لا يستطيع المستلم إضافة المزيد من الأصدقاء."
+},
+{
+	"id":853074360,
+	"idString":"YOU_CANNOT_ADD_MORE_FRIENDS",
+	"text":"غير قادر على إضافة المزيد من الأصدقاء."
+},
+{
+	"id":148064586,
+	"idString":"NOTICE",
+	"text":"تنويه"
+},
+{
+	"id":-206491364,
+	"idString":"NEWTABLE_NOTICE",
+	"text":"رقائق غير كافية للانتقال إلى الجدول الجديد.\nهل أنت متأكد من أنك تريد الذهاب إلى المتجر؟ "
+},
+{
+	"id":720709154,
+	"idString":"LOBBY",
+	"text":"ردهة"
+},
+{
+	"id":1418108055,
+	"idString":"게임을_종료하시겠습니까?",
+	"text":"\n\n هل أنت متأكد أنك تريد إنهاء اللعبة؟"
+},
+{
+	"id":1253852224,
+	"idString":"EXIT_GAME",
+	"text":"EXIT_GAME"
+},
+{
+	"id":-921251515,
+	"idString":"RECONNECT",
+	"text":"RECONNECT"
+},
+{
+	"id":-1201279914,
+	"idString":"INVITE",
+	"text":"دعا"
+},
+{
+	"id":-1267678343,
+	"idString":"RATE_US",
+	"text":"قيمنا"
+},
+{
+	"id":-2050812685,
+	"idString":"SETTINGS",
+	"text":"الإعدادات"
+},
+{
+	"id":-251396994,
+	"idString":"MAILBOX",
+	"text":"صندوق البريد"
+},
+{
+	"id":788585051,
+	"idString":"GET_ALL",
+	"text":"الحصول على كل شيء"
+},
+{
+	"id":-134606579,
+	"idString":"DELETE",
+	"text":"حذف"
+},
+{
+	"id":1011825540,
+	"idString":"NET_ERROR",
+	"text":"خطأ في الشبكة"
+},
+{
+	"id":913265750,
+	"idString":"NETWORK_UNSTABLE.",
+	"text":"\n\n شبكة غير مستقرة."
+},
+{
+	"id":819831739,
+	"idString":"LEADER_PRIZES",
+	"text":"الزعيم والجوائز"
+},
+{
+	"id":-1211709497,
+	"idString":"PRIZE_POOL",
+	"text":"بركة الجائزة"
+},
+{
+	"id":-1166580778,
+	"idString":"1ST_PLACE_PRIZE",
+	"text":"جائزة المركز الأول"
+},
+{
+	"id":-1111454827,
+	"idString":"MOST_POPULAR",
+	"text":"الأكثر\n شعبية"
+},
+{
+	"id":820422751,
+	"idString":"BEST_VALUE",
+	"text":"القيمة \nالأفضل"
+},
+{
+	"id":1487023211,
+	"idString":"WINNER",
+	"text":"الفائز!"
+},
+{
+	"id":-1713269523,
+	"idString":"PLEASE_WAIT_FOR_THE_NEXT_HAND",
+	"text":"يرجى الانتظار في اليد القادمة"
+},
+{
+	"id":-1142041535,
+	"idString":"NOT_ENOUGH_MONEY",
+	"text":"لا يكفي الرقائق."
+},
+{
+	"id":-736332758,
+	"idString":"RECOMMEND",
+	"text":"توصي!"
+},
+{
+	"id":-7411837,
+	"idString":"MIN",
+	"text":"دقيقة الشراء"
+},
+{
+	"id":-2018946152,
+	"idString":"EXIT_TO_LOBBY",
+	"text":"ردهة"
+},
+{
+	"id":1771015638,
+	"idString":"HAND_RANK",
+	"text":"يد مرتبة"
+},
+{
+	"id":-1921176777,
+	"idString":"NEW_TABLE",
+	"text":"طاولة جديدة"
+},
+{
+	"id":-1711245541,
+	"idString":"GET_CHIPS",
+	"text":"الحصول على رقائق"
+},
+{
+	"id":282506299,
+	"idString":"RETRY_SECONDS",
+	"text":"إعادة المحاولة {0} الثانية"
+},
+{
+	"id":-220825992,
+	"idString":"IMPORT_PHOTO",
+	"text":"استيراد صور"
+},
+{
+	"id":1390799486,
+	"idString":"AVARTARS",
+	"text":"الرمزية"
+},
+{
+	"id":-388466605,
+	"idString":"ADD_NOW",
+	"text":"إضافة الآن"
+},
+{
+	"id":-1739411910,
+	"idString":"REMOVE_NOW",
+	"text":"أزل الآن"
+},
+{
+	"id":147939891,
+	"idString":"SHOP_BONUS",
+	"text":"علاوة"
+},
+{
+	"id":-654956800,
+	"idString":"PURCHASE_COMPLETE",
+	"text":"اكتمل الشراء"
+},
+{
+	"id":-1895860100,
+	"idString":"HAND_RANK_CHART",
+	"text":"يد مرتبة"
+},
+{
+	"id":1598910703,
+	"idString":"HANDRANK_11",
+	"text":"ROYAL FLUSH"
+},
+{
+	"id":-2089652836,
+	"idString":"ALL_IN",
+	"text":"الكل فى"
+},
+{
+	"id":2124428413,
+	"idString":"X{0}_BLIND",
+	"text":"X{0} BLIND"
+},
+{
+	"id":593413852,
+	"idString":"X{0}_POT",
+	"text":"الوعاء X{0}"
+},
+{
+	"id":1599003899,
+	"idString":"{0}_POT",
+	"text":"الوعاء {0}"
+},
+{
+	"id":-1643040392,
+	"idString":"POT",
+	"text":"الوعاء"
+},
+{
+	"id":1627218053,
+	"idString":"RAISE",
+	"text":"الزيادة"
+},
+{
+	"id":-1871994465,
+	"idString":"FOLD",
+	"text":"الانسحاب"
+},
+{
+	"id":1941485675,
+	"idString":"CALL",
+	"text":" المجاوبة"
+},
+{
+	"id":-800188551,
+	"idString":"X{0}_RAISE",
+	"text":"الزيادة X{0}"
+},
+{
+	"id":1890586642,
+	"idString":"CHECK",
+	"text":"التشيك"
+},
+{
+	"id":-24228134,
+	"idString":"CHECK/FOLD",
+	"text":"التشيك/\nالانسحاب"
+},
+{
+	"id":-1985580980,
+	"idString":"BET",
+	"text":"رهان"
+},
+{
+	"id":-1104861405,
+	"idString":"BEGIN_PRACTICE_MODE",
+	"text":"Practice Mode"
+},
+{
+	"id":1621168972,
+	"idString":"END_PRACTICE_MODE",
+	"text":"Exit Practice"
+},
+{
+	"id":831892404,
+	"idString":"PRACTICE_MODE_HAS_ENDED",
+	"text":"Practice mode has ended."
+},
+{
+	"id":206727827,
+	"idString":"GUIDE",
+	"text":"دليل"
+},
+{
+	"id":463182534,
+	"idString":"SERVICE_MAINTENANCE",
+	"text":"الخدمة تحت الصيانة."
+},
+{
+	"id":73009969,
+	"idString":"SERVER_IS_UNDER_MAINTENANCE",
+	"text":"الخدمة تحت الصيانة."
+},
+{
+	"id":2091962577,
+	"idString":"PERIOD",
+	"text":"فترة"
+},
+{
+	"id":1101794315,
+	"idString":"LEAVE_GAME",
+	"text":"أترك اللعبة"
+},
+{
+	"id":2142613550,
+	"idString":"ERROR",
+	"text":"خطأ"
+},
+{
+	"id":775455885,
+	"idString":"COPY_CLIPBOARD",
+	"text":"نسخ إلى الحافظة"
+},
+{
+	"id":1031109733,
+	"idString":"TRY_TO_CONNECT",
+	"text":"محاولة ربط .."
+},
+{
+	"id":-1121770537,
+	"idString":"NO",
+	"text":"لا"
+},
+{
+	"id":-1754198890,
+	"idString":"CONFIRM",
+	"text":"CONFIRM"
+},
+{
+	"id":-717556119,
+	"idString":"RECEIVE",
+	"text":"تسلم"
+},
+{
+	"id":-26577602,
+	"idString":"TIME_REMAINING",
+	"text":"الوقت المتبقي"
+},
+{
+	"id":-276253976,
+	"idString":"SELECT_AVARTAR",
+	"text":"اختر الصورة الرمزية"
+},
+{
+	"id":-1206153935,
+	"idString":"PLAY",
+	"text":"لعب"
+},
+{
+	"id":789925086,
+	"idString":"BUY_IN",
+	"text":"شراء في"
+},
+{
+	"id":-216401039,
+	"idString":"LEAGUE_BONUS",
+	"text":"الدوري علاوة"
+},
+{
+	"id":-2069736605,
+	"idString":"LEAGUE_RESULTS",
+	"text":"الدوري النتائج"
+},
+{
+	"id":1150727133,
+	"idString":"ZONE",
+	"text":"المنطقة"
+},
+{
+	"id":401405407,
+	"idString":"PRIZE",
+	"text":"جائزة"
+},
+{
+	"id":1697296722,
+	"idString":"TAP_TO_CONTINUE",
+	"text":"إضغط للإستمرار"
+},
+{
+	"id":-1086352056,
+	"idString":"CALCULATING",
+	"text":"احتساب…"
+},
+{
+	"id":149465205,
+	"idString":"SELECT_LANGUAGE",
+	"text":"اختار اللغة"
+},
+{
+	"id":-70091704,
+	"idString":"LOGOUT",
+	"text":"تسجيل خروج"
+},
+{
+	"id":-1268139787,
+	"idString":"COPY",
+	"text":"نسخة"
+},
+{
+	"id":1127121247,
+	"idString":"CS_CODE",
+	"text":"CS CODE"
+},
+{
+	"id":-297202462,
+	"idString":"BGM",
+	"text":"BGM"
+},
+{
+	"id":1518212214,
+	"idString":"LANGUAGE",
+	"text":"لغة"
+},
+{
+	"id":-1576564992,
+	"idString":"PRE_FLOP_1",
+	"text":"السابقة الفلوب"
+},
+{
+	"id":-1042266564,
+	"idString":"FLOP_1",
+	"text":"الفلوب"
+},
+{
+	"id":-289399823,
+	"idString":"TURN_1",
+	"text":"التيرن"
+},
+{
+	"id":1996377001,
+	"idString":"RIVER_1",
+	"text":"الريفر"
+},
+{
+	"id":-1900908263,
+	"idString":"LEAGUE_POINTS",
+	"text":"نقاط الدوري"
+},
+{
+	"id":1266456633,
+	"idString":"LAST_LOGIN",
+	"text":"آخر تسجيل الدخول"
+},
+{
+	"id":-963764775,
+	"idString":"GIFTS",
+	"text":"هدايا"
+},
+{
+	"id":-1722216632,
+	"idString":"REQUEST",
+	"text":"طلب"
+},
+{
+	"id":352314414,
+	"idString":"SHARE_LINK",
+	"text":"رابط المشاركة"
+},
+{
+	"id":15876988,
+	"idString":"YES",
+	"text":"نعم"
+},
+{
+	"id":-2007987567,
+	"idString":"SERVER_ERROR",
+	"text":"SEVER ERROR"
+},
+{
+	"id":-1626865021,
+	"idString":"FINAL_RANK",
+	"text":"الرهان النهائي"
+},
+{
+	"id":419504605,
+	"idString":"RETRY",
+	"text":"\nحاول مرة أخري؟"
+},
+{
+	"id":2051191958,
+	"idString":"CONNECTION_CLOSED.",
+	"text":"الاتصال مغلق."
+},
+{
+	"id":-1077580023,
+	"idString":"ERROR_OCCURRED.",
+	"text":"حدث خطأ"
+},
+{
+	"id":1348813118,
+	"idString":"접속_시도_중",
+	"text":"الرابط"
+},
+{
+	"id":-995774032,
+	"idString":"네트웍_연결_재시도",
+	"text":"إعادة محاولة الاتصال"
+},
+{
+	"id":-664690181,
+	"idString":"LEAGUE_PROMOTION",
+	"text":"ترويج"
+},
+{
+	"id":-2012925112,
+	"idString":"LEAGUE_SAFE",
+	"text":"آمنة"
+},
+{
+	"id":1513280304,
+	"idString":"LEAGUE_RELEGATION",
+	"text":"إبعاد"
+},
+{
+	"id":-2057689729,
+	"idString":"LEAVE_STAGE_IN_BET",
+	"text":"إذا غادرت الآن ، فستفقد رهانك الحالي."
+},
+{
+	"id":-1913928558,
+	"idString":"FourOfAKind",
+	"text":"FOUR OF A KIND"
+},
+{
+	"id":886022591,
+	"idString":"WRITE_SOMETHING",
+	"text":"أكتب شيئا"
+},
+{
+	"id":-24091192,
+	"idString":"NOT_ENOUGH_CHIPS",
+	"text":"لا يكفي الرقائق."
+},
+{
+	"id":-266269596,
+	"idString":"APP_REVIEW_ASK_WHETHER_ENJOYING",
+	"text":""
+},
+{
+	"id":375699866,
+	"idString":"REVIEW_ASKING_BTCAP_POSITIVE",
+	"text":"Yes!"
+},
+{
+	"id":551374295,
+	"idString":"REVIEW_ASKING_BTCAP_NEGATIVE",
+	"text":"Not really"
+},
+{
+	"id":102776554,
+	"idString":"APP_REVIEW_ASK_RATING",
+	"text":"How about a rating on the app store?"
+},
+{
+	"id":-2127138818,
+	"idString":"APP_REVIEW_ASK_FEEDBACK",
+	"text":"Would you mind giving us some feedback?"
+},
+{
+	"id":-905871240,
+	"idString":"REVIEW_ASKING_BTCAP_YES",
+	"text":"Ok, sure"
+},
+{
+	"id":-706044111,
+	"idString":"REVIEW_ASKING_BTCAP_NO",
+	"text":"No, thanks"
+},
+{
+	"id":1713739127,
+	"idString":"INGAME_INQUERY_MAIL_TITLE",
+	"text":"GOLDEN POKER INQUERY [{0}-{1}]"
+},
+{
+	"id":-393455273,
+	"idString":"INGAME_INQUERY_MAIL_BODY",
+	"text":"Complete here, please.\n\n\n\n________________\nCS Code : {0}\nDevice Model : {1}\nDevice OS : {2}\n________________"
+},
+{
+	"id":-1432585401,
+	"idString":"SHARE_LINK_TITLE",
+	"text":"Let's play Golden Poker - Come play... I'm getting Chips in the game if you join with this link. Help a friend out :) "
+},
+{
+	"id":-967574115,
+	"idString":"SHARE_INTENT_CHOOSER_TITLE",
+	"text":"Share Via"
+},
+{
+	"id":1447248543,
+	"idString":"FREE_GIFT_NOTIFICATION_TITLE",
+	"text":"FREE_GIFT_NOTIFICATION_MSG"
+},
+{
+	"id":870199629,
+	"idString":"FREE_GIFT_NOTIFICATION_MSG",
+	"text":"FREE_GIFT_NOTIFICATION_MSG"
+},
+{
+	"id":1010358240,
+	"idString":"EVENT_{0}X",
+	"text":"Event\n{0}X"
+},
+{
+	"id":-13507325,
+	"idString":"LANGUAGE_SELECTION_POPUP_TITLE",
+	"text":"اختر اللغة"
+},
+{
+	"id":-1728359922,
+	"idString":"COUNTRY_SELECTION_POPUP_TITLE",
+	"text":"اختر البلد"
+},
+{
+	"id":-1191356293,
+	"idString":"AD_HAS_PROBLEM_LOADING_VIDEO",
+	"text":"حدث خطأ"
+}
+
+]
+}

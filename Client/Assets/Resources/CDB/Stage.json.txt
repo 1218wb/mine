@@ -1,0 +1,89 @@
+﻿{
+"typeInfo":
+{
+	"id":"I",
+	"StageName":"T",
+	"smallBlind":"L",
+	"rechargeChip":"j",
+	"expRatio":"j",
+	"recommandMoney":"L",
+	"minLv":"I"
+}
+,
+"records":
+[
+{
+	"id":1,
+	"StageName":"STAGE_1",
+	"smallBlind":100,
+	"rechargeChip":[200, 25000],
+	"expRatio":[1, 0.4, 0.1],
+	"recommandMoney":25000,
+	"minLv":1
+},
+{
+	"id":2,
+	"StageName":"STAGE_2",
+	"smallBlind":500,
+	"rechargeChip":[20000, 125000],
+	"expRatio":[0.6, 0.24, 0.06],
+	"recommandMoney":125000,
+	"minLv":1
+},
+{
+	"id":3,
+	"StageName":"STAGE_3",
+	"smallBlind":1000,
+	"rechargeChip":[40000, 250000],
+	"expRatio":[0.6, 0.24, 0.06],
+	"recommandMoney":250000,
+	"minLv":1
+},
+{
+	"id":4,
+	"StageName":"STAGE_4",
+	"smallBlind":3000,
+	"rechargeChip":[120000, 750000],
+	"expRatio":[0.4, 0.16, 0.04],
+	"recommandMoney":750000,
+	"minLv":5
+},
+{
+	"id":5,
+	"StageName":"STAGE_5",
+	"smallBlind":10000,
+	"rechargeChip":[400000, 2500000],
+	"expRatio":[0.2, 0.08, 0.02],
+	"recommandMoney":2500000,
+	"minLv":10
+},
+{
+	"id":6,
+	"StageName":"STAGE_6",
+	"smallBlind":30000,
+	"rechargeChip":[1200000, 7500000],
+	"expRatio":[0.12, 0.048, 0.012],
+	"recommandMoney":7500000,
+	"minLv":20
+},
+{
+	"id":7,
+	"StageName":"STAGE_7",
+	"smallBlind":100000,
+	"rechargeChip":[4000000, 25000000],
+	"expRatio":[0.06, 0.024, 0.006],
+	"recommandMoney":25000000,
+	"minLv":30
+},
+{
+	"id":8,
+	"StageName":"STAGE_8",
+	"smallBlind":500000,
+	"rechargeChip":[20000000, 125000000],
+	"expRatio":[0.04, 0.016, 0.004],
+	"recommandMoney":125000000,
+	"minLv":40
+}
+
+]
+}

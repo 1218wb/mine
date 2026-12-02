@@ -1,0 +1,12 @@
+﻿syntax = "proto3";
+package Protocol.Enums;
+
+enum MiscActionTypes {
+	MiscActionTypes_None = 0;
+	DidAppRatingUrl = 1; // 앱 평가 했음
+}
+
+enum KickOutReasons {
+	KickOutReasons_None = 0;
+	LoggedFromAnother = 1;
+}

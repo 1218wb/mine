@@ -1,0 +1,25 @@
+-dontwarn android.support.**
+-dontwarn org.apache.http.**
+
+-keep class com.unity3d.player.** { *; }
+-keep class com.google.unity.** { *; }
+-keep class com.facebook.** { *; }
+-keep class com.kochava.base.** { *; }
+-keep class com.hellotora.** { *; }
+-keep class net.agasper.unitynotification.** { *; }
+-keep class com.google.installreferrer.** { *; }
+-keep class com.google.android.finsky.externalreferrer.** { *; }
+-keep class com.google.android.aidl.** { *; }
+-keep class org.apache.** { *; }
+-keep interface org.apache.http.** { *; }
+
+#GameService Rules
+-keep class com.google.android.gms.** { *; }
+-keep class com.google.games.bridge.** { *; }
+#-keep public class com.google.android.gms.ads.**{ public *; }
+
+-keep public class com.google.ads.**{ public *; }
+-keep public class com.google.games.**{public *; }
+
+-keepattributes *Annotation*,JavascriptInterface
+-dontobfuscate

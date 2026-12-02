@@ -1,0 +1,780 @@
+﻿{
+"typeInfo":
+{
+	"id":"I",
+	"alpha2":"T"
+}
+,
+"records":
+[
+{
+	"id":4,
+	"alpha2":"AF"
+},
+{
+	"id":8,
+	"alpha2":"AL"
+},
+{
+	"id":12,
+	"alpha2":"DZ"
+},
+{
+	"id":20,
+	"alpha2":"AD"
+},
+{
+	"id":24,
+	"alpha2":"AO"
+},
+{
+	"id":28,
+	"alpha2":"AG"
+},
+{
+	"id":32,
+	"alpha2":"AR"
+},
+{
+	"id":51,
+	"alpha2":"AM"
+},
+{
+	"id":36,
+	"alpha2":"AU"
+},
+{
+	"id":40,
+	"alpha2":"AT"
+},
+{
+	"id":31,
+	"alpha2":"AZ"
+},
+{
+	"id":44,
+	"alpha2":"BS"
+},
+{
+	"id":48,
+	"alpha2":"BH"
+},
+{
+	"id":50,
+	"alpha2":"BD"
+},
+{
+	"id":52,
+	"alpha2":"BB"
+},
+{
+	"id":112,
+	"alpha2":"BY"
+},
+{
+	"id":56,
+	"alpha2":"BE"
+},
+{
+	"id":84,
+	"alpha2":"BZ"
+},
+{
+	"id":204,
+	"alpha2":"BJ"
+},
+{
+	"id":64,
+	"alpha2":"BT"
+},
+{
+	"id":68,
+	"alpha2":"BO"
+},
+{
+	"id":70,
+	"alpha2":"BA"
+},
+{
+	"id":72,
+	"alpha2":"BW"
+},
+{
+	"id":76,
+	"alpha2":"BR"
+},
+{
+	"id":96,
+	"alpha2":"BN"
+},
+{
+	"id":100,
+	"alpha2":"BG"
+},
+{
+	"id":854,
+	"alpha2":"BF"
+},
+{
+	"id":104,
+	"alpha2":"MM"
+},
+{
+	"id":108,
+	"alpha2":"BI"
+},
+{
+	"id":116,
+	"alpha2":"KH"
+},
+{
+	"id":120,
+	"alpha2":"CM"
+},
+{
+	"id":124,
+	"alpha2":"CA"
+},
+{
+	"id":132,
+	"alpha2":"CV"
+},
+{
+	"id":140,
+	"alpha2":"CF"
+},
+{
+	"id":148,
+	"alpha2":"TD"
+},
+{
+	"id":152,
+	"alpha2":"CL"
+},
+{
+	"id":156,
+	"alpha2":"CN"
+},
+{
+	"id":170,
+	"alpha2":"CO"
+},
+{
+	"id":174,
+	"alpha2":"KM"
+},
+{
+	"id":178,
+	"alpha2":"CG"
+},
+{
+	"id":180,
+	"alpha2":"CD"
+},
+{
+	"id":188,
+	"alpha2":"CR"
+},
+{
+	"id":384,
+	"alpha2":"CI"
+},
+{
+	"id":191,
+	"alpha2":"HR"
+},
+{
+	"id":192,
+	"alpha2":"CU"
+},
+{
+	"id":196,
+	"alpha2":"CY"
+},
+{
+	"id":203,
+	"alpha2":"CZ"
+},
+{
+	"id":208,
+	"alpha2":"DK"
+},
+{
+	"id":262,
+	"alpha2":"DJ"
+},
+{
+	"id":212,
+	"alpha2":"DM"
+},
+{
+	"id":214,
+	"alpha2":"DO"
+},
+{
+	"id":626,
+	"alpha2":"TL"
+},
+{
+	"id":218,
+	"alpha2":"EC"
+},
+{
+	"id":818,
+	"alpha2":"EG"
+},
+{
+	"id":222,
+	"alpha2":"SV"
+},
+{
+	"id":226,
+	"alpha2":"GQ"
+},
+{
+	"id":232,
+	"alpha2":"ER"
+},
+{
+	"id":233,
+	"alpha2":"EE"
+},
+{
+	"id":231,
+	"alpha2":"ET"
+},
+{
+	"id":242,
+	"alpha2":"FJ"
+},
+{
+	"id":246,
+	"alpha2":"FI"
+},
+{
+	"id":250,
+	"alpha2":"FR"
+},
+{
+	"id":266,
+	"alpha2":"GA"
+},
+{
+	"id":270,
+	"alpha2":"GM"
+},
+{
+	"id":268,
+	"alpha2":"GE"
+},
+{
+	"id":276,
+	"alpha2":"DE"
+},
+{
+	"id":288,
+	"alpha2":"GH"
+},
+{
+	"id":300,
+	"alpha2":"GR"
+},
+{
+	"id":308,
+	"alpha2":"GD"
+},
+{
+	"id":320,
+	"alpha2":"GT"
+},
+{
+	"id":324,
+	"alpha2":"GN"
+},
+{
+	"id":624,
+	"alpha2":"GW"
+},
+{
+	"id":328,
+	"alpha2":"GY"
+},
+{
+	"id":332,
+	"alpha2":"HT"
+},
+{
+	"id":340,
+	"alpha2":"HN"
+},
+{
+	"id":348,
+	"alpha2":"HU"
+},
+{
+	"id":352,
+	"alpha2":"IS"
+},
+{
+	"id":356,
+	"alpha2":"IN"
+},
+{
+	"id":360,
+	"alpha2":"ID"
+},
+{
+	"id":364,
+	"alpha2":"IR"
+},
+{
+	"id":368,
+	"alpha2":"IQ"
+},
+{
+	"id":372,
+	"alpha2":"IE"
+},
+{
+	"id":376,
+	"alpha2":"IL"
+},
+{
+	"id":380,
+	"alpha2":"IT"
+},
+{
+	"id":388,
+	"alpha2":"JM"
+},
+{
+	"id":392,
+	"alpha2":"JP"
+},
+{
+	"id":400,
+	"alpha2":"JO"
+},
+{
+	"id":398,
+	"alpha2":"KZ"
+},
+{
+	"id":404,
+	"alpha2":"KE"
+},
+{
+	"id":296,
+	"alpha2":"KI"
+},
+{
+	"id":414,
+	"alpha2":"KW"
+},
+{
+	"id":417,
+	"alpha2":"KG"
+},
+{
+	"id":418,
+	"alpha2":"LA"
+},
+{
+	"id":428,
+	"alpha2":"LV"
+},
+{
+	"id":422,
+	"alpha2":"LB"
+},
+{
+	"id":426,
+	"alpha2":"LS"
+},
+{
+	"id":430,
+	"alpha2":"LR"
+},
+{
+	"id":434,
+	"alpha2":"LY"
+},
+{
+	"id":438,
+	"alpha2":"LI"
+},
+{
+	"id":440,
+	"alpha2":"LT"
+},
+{
+	"id":442,
+	"alpha2":"LU"
+},
+{
+	"id":446,
+	"alpha2":"MO"
+},
+{
+	"id":807,
+	"alpha2":"MK"
+},
+{
+	"id":454,
+	"alpha2":"MW"
+},
+{
+	"id":458,
+	"alpha2":"MY"
+},
+{
+	"id":462,
+	"alpha2":"MV"
+},
+{
+	"id":466,
+	"alpha2":"ML"
+},
+{
+	"id":470,
+	"alpha2":"MT"
+},
+{
+	"id":584,
+	"alpha2":"MH"
+},
+{
+	"id":478,
+	"alpha2":"MR"
+},
+{
+	"id":480,
+	"alpha2":"MU"
+},
+{
+	"id":484,
+	"alpha2":"MX"
+},
+{
+	"id":583,
+	"alpha2":"FM"
+},
+{
+	"id":498,
+	"alpha2":"MD"
+},
+{
+	"id":492,
+	"alpha2":"MC"
+},
+{
+	"id":496,
+	"alpha2":"MN"
+},
+{
+	"id":499,
+	"alpha2":"ME"
+},
+{
+	"id":504,
+	"alpha2":"MA"
+},
+{
+	"id":508,
+	"alpha2":"MZ"
+},
+{
+	"id":516,
+	"alpha2":"NA"
+},
+{
+	"id":520,
+	"alpha2":"NR"
+},
+{
+	"id":524,
+	"alpha2":"NP"
+},
+{
+	"id":528,
+	"alpha2":"NL"
+},
+{
+	"id":554,
+	"alpha2":"NZ"
+},
+{
+	"id":558,
+	"alpha2":"NI"
+},
+{
+	"id":562,
+	"alpha2":"NE"
+},
+{
+	"id":566,
+	"alpha2":"NG"
+},
+{
+	"id":578,
+	"alpha2":"NO"
+},
+{
+	"id":512,
+	"alpha2":"OM"
+},
+{
+	"id":586,
+	"alpha2":"PK"
+},
+{
+	"id":585,
+	"alpha2":"PW"
+},
+{
+	"id":591,
+	"alpha2":"PA"
+},
+{
+	"id":598,
+	"alpha2":"PG"
+},
+{
+	"id":600,
+	"alpha2":"PY"
+},
+{
+	"id":604,
+	"alpha2":"PE"
+},
+{
+	"id":608,
+	"alpha2":"PH"
+},
+{
+	"id":616,
+	"alpha2":"PL"
+},
+{
+	"id":620,
+	"alpha2":"PT"
+},
+{
+	"id":634,
+	"alpha2":"QA"
+},
+{
+	"id":642,
+	"alpha2":"RO"
+},
+{
+	"id":643,
+	"alpha2":"RU"
+},
+{
+	"id":646,
+	"alpha2":"RW"
+},
+{
+	"id":659,
+	"alpha2":"KN"
+},
+{
+	"id":662,
+	"alpha2":"LC"
+},
+{
+	"id":670,
+	"alpha2":"VC"
+},
+{
+	"id":882,
+	"alpha2":"WS"
+},
+{
+	"id":674,
+	"alpha2":"SM"
+},
+{
+	"id":678,
+	"alpha2":"ST"
+},
+{
+	"id":682,
+	"alpha2":"SA"
+},
+{
+	"id":686,
+	"alpha2":"SN"
+},
+{
+	"id":688,
+	"alpha2":"RS"
+},
+{
+	"id":690,
+	"alpha2":"SC"
+},
+{
+	"id":694,
+	"alpha2":"SL"
+},
+{
+	"id":702,
+	"alpha2":"SG"
+},
+{
+	"id":703,
+	"alpha2":"SK"
+},
+{
+	"id":705,
+	"alpha2":"SI"
+},
+{
+	"id":90,
+	"alpha2":"SB"
+},
+{
+	"id":706,
+	"alpha2":"SO"
+},
+{
+	"id":710,
+	"alpha2":"ZA"
+},
+{
+	"id":410,
+	"alpha2":"KR"
+},
+{
+	"id":724,
+	"alpha2":"ES"
+},
+{
+	"id":144,
+	"alpha2":"LK"
+},
+{
+	"id":729,
+	"alpha2":"SD"
+},
+{
+	"id":740,
+	"alpha2":"SR"
+},
+{
+	"id":748,
+	"alpha2":"SZ"
+},
+{
+	"id":752,
+	"alpha2":"SE"
+},
+{
+	"id":756,
+	"alpha2":"CH"
+},
+{
+	"id":760,
+	"alpha2":"SY"
+},
+{
+	"id":158,
+	"alpha2":"TW"
+},
+{
+	"id":762,
+	"alpha2":"TJ"
+},
+{
+	"id":834,
+	"alpha2":"TZ"
+},
+{
+	"id":764,
+	"alpha2":"TH"
+},
+{
+	"id":768,
+	"alpha2":"TG"
+},
+{
+	"id":776,
+	"alpha2":"TO"
+},
+{
+	"id":780,
+	"alpha2":"TT"
+},
+{
+	"id":788,
+	"alpha2":"TN"
+},
+{
+	"id":792,
+	"alpha2":"TR"
+},
+{
+	"id":795,
+	"alpha2":"TM"
+},
+{
+	"id":798,
+	"alpha2":"TV"
+},
+{
+	"id":800,
+	"alpha2":"UG"
+},
+{
+	"id":804,
+	"alpha2":"UA"
+},
+{
+	"id":784,
+	"alpha2":"AE"
+},
+{
+	"id":826,
+	"alpha2":"GB"
+},
+{
+	"id":840,
+	"alpha2":"US"
+},
+{
+	"id":858,
+	"alpha2":"UY"
+},
+{
+	"id":860,
+	"alpha2":"UZ"
+},
+{
+	"id":548,
+	"alpha2":"VU"
+},
+{
+	"id":862,
+	"alpha2":"VE"
+},
+{
+	"id":704,
+	"alpha2":"VN"
+},
+{
+	"id":887,
+	"alpha2":"YE"
+},
+{
+	"id":894,
+	"alpha2":"ZM"
+},
+{
+	"id":716,
+	"alpha2":"ZW"
+}
+
+]
+}

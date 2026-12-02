@@ -1,0 +1,286 @@
+syntax = "proto3";
+package Protocol;
+
+enum ErrorCode {
+	None = 0;
+	Fail = -1;
+	Timeout = -4;
+	NotConnect = -3;
+	ClientInternalNetworkError = -2;
+	// FatalError
+	InvalidCommand = 1; // Command 오류
+    InvalidRequest = 2; // Request 파라메터 오류
+    JsonParsing = 3; // JSON 파싱 오류
+    EntityNotFound = 4; // Entity가 DB에 존재하지 않음
+    InvalidSheetInfo = 5; // Sheet Info 오류
+    OnlyAdminMode = 6; // Admin mode로 동작하는 서버에서만 사용가능함
+    InvalidIndex = 7; // 지정된 인덱스 범위를 벗어남
+    MismatchedType = 8; // 타입이 다름
+    CannotSend = 9; // 보낼 수 없음
+    InvalidValue = 10; // 사용할 수 없는 value값임
+    NoPermission = 11; // 사용권한이 없음
+    MustHaveID = 12; // ID가 반드시 필요함
+    NotUsed = 13; // 사용하지 않음
+    CannotFind = 14; // 찾을 수 없음
+    InvalidRewardType = 15; // Reward Type 오류
+    InvalidID = 16; // ID가 존재하지 않음
+    DbInsertFail = 17; // ID가 중복이거나 알 수 없는 오류로 insert 실패
+    DbQueryFail = 18; // DB 쿼리 오류
+    CreatePlayerFirst = 19; // 싱글 Player 모드에서 플레이어를 생성하지 않음
+    NotSupportedYet = 20; // 아직 지원하지 않음
+    AlreadyAccepted = 21; // 이미 Accept됨
+    NotAcceptable = 22; // Accept될 수 없음
+    NotCallable = 23; // 호출할 수 없는 경우인데 호출됨
+    AlreadyProcess = 24; // 이미 실행되었음
+    CBTOver = 25; // CBT가 종료되었음
+    InspectingServer = 26; // 서버가 점검중임
+    CheckSumFailed = 27; // checksum 값이 오류임 '정상적이지 않은 접근입니다 게임을 종료합니다'
+    OverLastPage = 28; // 마지막 페이지
+    LoggerFailed = 29; // 로거 실패
+    InvalidShardIndex = 30; // 샤드 인덱스 오류
+    DisconnectedWebSocket = 31; // 이미 끊어진 connection에서 param을 받음.
+	NoRewards = 32; // 달성 보상이 없음
+	Accountkick = 33; // 유저 kick ('비 정상 플레이 진행이 확인되어 게임 이용이 제한되었습니다. 자세한 내용은 고객센터를 통해 문의하여 주시기 바랍니다')
+	LogicError = 34; // 로직 구현 오류
+	ProtocolMismatch = 35; // 더이상 프로토콜 호환되지 않음. 클라이언트 업데이트 필요. 
+	GuestLoginNotAllowed = 36; // GUEST계정생성 에러. 이미 이 디바이스로 FB 계정이 있음.
+	FBLoginSelect = 37; // FB계정생성 에러. 이미 이 디바이스로 게스트 계정이 있음. 게스트 변환 or 신규 여부를 선택해야 함.
+	TimeExpired = 38; // 시간 만료됨.
+	HostUnreachable = 39; // 호스트 연결할 수 없음
+    // 500번대는 Http StatusCode로 활용할 수 있도록 예약하면 어떨까
+    StatusCode502 = 502; // Bad Gateway
+
+	// 공통 에러
+    ServerType = 1001; // 서버 타입 오류(해당 서버타입에서 사용할 수 없는 함수를 사용했음)
+    UnusableCommand = 1002; // 사용할 수 없는 command
+    UnusableEntity = 1003; // 사용할 수 없는 entity
+    TimeLimit = 1004; // 시간제한에 걸린상태(아레나 입장 불가)
+	BadIdFormat = 1005; // ID에 허용되지 않는 문자 존재함
+    NoIdPassword = 1006; // 패스워드가 필요함
+    IdAlreadyExist = 1007; // 이미 존재하는 계정 ID임
+    VerifyingFailed = 1008; // 인증 실패
+    InvalidFrontSettings = 1009; // 프론트서버 설정 오류
+    IdNotFound = 1010; // ID가 존재하지 않음.
+    MismatchedPassword = 1011; // 패스워드 불일치
+    IdDeprecated = 1012; // 탈퇴한 계정임
+    IdBlocked = 1013; // [로그인시 에러] 블럭된 계정임
+    InvalidVersion = 1014; // 맞지 않는 버전으로 로그인했음
+    NotLoggedIn = 1015; // 로그인되지 않음
+    SessionExpired = 1016; // 세션이 만료되었음. 다시 로그인 해야함
+    LoggedInAnother = 1017; // 다른 기기에서 로그인 되었음. 프로그램 종료해야함.    
+	PlayerNotFound = 1018; // 플레이어를 찾을 수 없음
+    PlayerNameAlreadyExist = 1019; // 이름이 이미 존재함
+    ItsNotTheTime = 1020; // 아직 해당 시간이 안됨.
+	FailedByRaceCondition = 1021; // 다른 유저가 먼저 선점함.
+
+	// 룸 에러
+	RoomNotFound = 2000;
+	RoomIsFull = 2001;
+	HandActionNotAllowed = 2002;
+	IsNotYourTurn = 2003;
+	NotEnoughMoney = 2004;
+	AlreadyLoggedIn = 2005; // 로그인된 상태임(create/login account 안됨)
+    YouAreNotInTheRoom = 2006;
+	HandActionNoEffect = 2007; // 효력없음 (늦게 보냈다든지, 이미 승리처리된 경우)
+	
+	// 리그 에러
+	LeaguePlayerNotFound = 3000;
+	LeagueTierNotMatch = 3001; // Tier가 달라져 해당 요청을 처리할 수 없음 (컨텐츠창 갱신필요)
+
+	// 결제 에러
+	PurchaseNeedResolve = 4000; // 앱을 다시 실행하여 클라 서버 결제정보 불일치를 해결해야 함.
+	PurchaseIdNotFound = 4001; // 잘못된 구매ID (DevPayload)
+	PurchaseStateWrong = 4002; // 상태 오류
+	OtherPurchaseIsProgressing = 4003; // 이전 구매가 완료되지 않음
+	PurchaseVerificationFailed = 4004; // 영수증 검증 실패
+	PurchaseAlreadyRewarded = 4005; // 상품 이미 지급됨
+	// 서버 내부 코드
+	ServerIsClosing = 9000;
+}
+
+enum OldErrorCode {
+    // CommonError
+	OldErrorCodeNone = 0;
+    
+	AlreadyChangedHive = 100204; // 이미 hive계정으로 전환함
+    NotEnoughCash = 100301; // 캐쉬가 부족함
+    NotEnoughMileage = 100302; // 마일리지가 부족함
+	NotEnoughChargingPnt = 100303; // 과금 누적포인트가 부족함
+    FriendListFull = 100401; // 친구 리스트가 가득참
+    FriendListSizeLimitExceeded = 100402; // 더이상 친구리스트를 늘일 수 없음
+    AlreadyExcistFriendList = 100403; // 친구가 이미 등록되어 있음
+
+    ERROR_ALREADY_PURCHASED_PRODUCT = 100501; // 상점에서 구매제한이 걸려 있는 아이템인데 이미 결제한 경우
+    ERROR_INVALID_GACHA_ID = 100502; // 가차 상품 등록이 잘못되었다 
+    ERROR_NO_PICKED_GACHA_GROUP = 100503; // 가차로 뽑힐 그룹이 없다
+    ERROR_NO_PICKED_GACHA_DEST_ITEM = 100504; // 가차로 뽑힐 아이템이 없다
+    ERROR_DAILYLIMIT_REPEATTIME_PRODUCT = 100505; // 일일 구매 제한이 걸린 아이템을 재구매 가능 시간 이전에 구매하려고 한 경우
+    ERROR_OVER_LIMIT_BOUGHT_COUNT = 100506; // 구매제한이 걸려 있는 아이템인데 이미 결제한 경우
+
+    ERROR_ALREADY_CHECKED_DAY = 100601;
+
+	ERROR_VOTE_MSG_ALREADY = 100799; // 이미 평점 등록함
+	ERROR_VOTE_RATE_ALREADY = 100800; // 이미 평점 등록함
+    ERROR_RECOMMEND_ALREADY = 100801; // 이미 추천한 comment
+    ERROR_MISMATCHED_CHARACTERBOARD = 100802; // 현재 board와 행동하려는 캐릭터와 맞지않음
+
+    ERROP_STAMINA_CHARGE_COUNT_MAX = 100901; // 체력 구매 횟수 max
+
+    ERROR_ALREADY_USED_RECEIPT = 101101; // 사용된 영수증
+    ERROR_MASMATCHED_RECEIPT_APP_ID = 101102; // 이 앱에서 발급된 영수증이 아님
+    ERROR_CHECK_RECEIPT_FAIL = 101103; // 영수증 검증 실패
+    ERROR_CHECK_PURCHASE_FAIL = 101104; // Gamevil로 전달한 request에 오류가 있음(서버 문제)
+    ERROR_NOT_ALLOWED_MARKET = 101105; // 구매할 수 있는 market이 아님
+    ERROR_MAX_ARENA_ENERGY_EXCEEDED = 101106; // 투기장 횟수  MAX
+    ERROR_MAX_GUILDRAID_ENERGY_EXCEEDED = 101107; // 레이드 횟수  MAX
+    ERROR_CHARGE_GUILDRAID_ENERGY_LIMIT_EXCEEDED = 101108; // 레이드 구입 횟수제한
+
+    PlayerLimitExceeded = 110001; // 더 이상 플레이어를 만들 수 없음
+    ERROR_NOT_ENOUGH_ENERGY = 110101; // 에너지가 부족함
+    //NotEnoughMoney = 110102; // 게임머니가 부족함
+    MaxEnergyExceeded = 110103; // 에너지가 가득차서 회복을 할 수 없음
+    PlayerGearLimitExceeded = 110104; // 플레이어에 빈 장비 슬롯이 없음
+    PlayerLevelLow = 110106; // 플레이어레벨이 부족함
+    InventoryFull = 110201; // 인벤토리가 가득참
+    NotEnoughCompostion = 110202; // 보유수량이 부족함
+    InventorySizeLimitExceeded = 110203; // 더이상 인벤토리를 늘일 수 없음
+    UnusableItem = 110204; // 사용할 수 없는 아이템임
+    NotSellableItem = 110205; // 판매할 수 없는 아이템임
+    NotBreakableItem = 110206; // 분해할 수 없는 아이템임
+    UnusableMaterialItem = 110207; // 재료로 사용할 수 없는 아이템임
+    NotEnoughMaterialItem = 110208; // 재료가 부족함\
+	NotCraftItem = 110209; // 제련할 수 없는 아이템임
+    NotEnhancableItem = 110210; // 강화할 수 없는 아이템임
+    NotEvolvableItem = 110211; // 진화할 수 없는 아이템임
+    NotSummonableItem = 110212; // 소환할 수 없는 아이템임
+    AlreadyExistComposition = 110301; // 이미 캐릭터 또는 장비가 존재함
+    CannotRemovePartiedCharacter = 110302; // 파티에 속한 캐릭터는 삭제할 수 없음
+    CannotRemoveCharacterIncludeEquipedGear = 110303; // 장비를 장착한 캐릭터는 삭제할 수 없음
+    AlreadyPartiedCharacter = 110305; // 이미 파티에 참여한 캐릭터임
+    PartyCharacterLimitExceeded = 110306; // 파티에 빈 슬롯이 없음
+    AlreadyEquipedGear = 110401; // 이미 장착된 장비임
+    CharacterGearLimitExceeded = 110402; // 캐릭터에 빈 장비 슬롯이 없음
+    CannotRemoveEquipedGear = 110403; // 장착된 장비는 삭제할 수 없음
+    RequireStageNotClear = 110601; // 요구 스테이지를 클리어하지 않음
+    OverResetCount = 110602; // 스테이지 리셋 가능 횟수가 없음.
+    MismatchedQuestTime = 110701; // 퀘스트를 완료할 수 있는 시간대가 아님
+    RequireQuestNotClear = 110702; // 요구퀘스트를 수행하지 않음
+    RaidTimeExpired = 110801; // 레이드가 만료되었음
+    AlreadyAcceptedRaid = 110802; // 이미 레이드 리워드를 지급함
+    AlreadyJoinedGuildExist = 110901; // 가입한 길드가 존재함
+    JoinGuildFirst = 110902; // 길드 가입이 되어있지 않음
+    CannotTerminateGuildLeader = 110903; // 길드리더는 탈퇴할 수 없음
+    CannotUsurpActiveLeader = 110905; // 길드리더가 Active 상태임
+    GuildNameAlreadyExist = 111001; // 길드 이름이 이미 존재함
+    GuildMemberFull = 111002; // 길드원이 가득참
+    GuildMemberSizeLimitExceeded = 111003; // 더이상 길드 크기를 늘일 수 없음
+    AlreadyExistGuildMember = 111004; // 길드원으로 이미 등록되어 있음
+    NotGuildMember = 111005; // 길드원이 아님
+    NotGuildPermission = 111006; // 길드 내 권한이 없음
+    CannotBanishOwn = 111007; // 자신을 추방할 수 없음
+    JoinedAnotherGuild = 111020; // 다른 길드에 가입된 상태임
+    NewGuildLimit24Hour = 111021; // 24시간동안 새 길드 가입금지
+
+    InvalidShopProduct = 111008; // 상점에서 판매하는 상품이 아님
+    ERROR_OVER_MAX_RENEW_COUNT = 111009; // 상점에서 사용가능한 최대 리뷰 회수를 넘었다
+    ERROR_NOT_RENEWABLE_SHOP = 111010; // 리뉴 가능한 상점이 아니다
+    ERROR_TRADE_REWARD_TIME_OVER = 111011; // TradeReward 를 받을 수 없다 (시간 X)
+    ERROR_TRADE_REWARD_NOT_ENOUGH_BOUGHT_COUNT = 111012; // TradeReward 를 받을 수 없다 (상품 구매 X)
+    ERROR_TRADE_REWARD_GETTED_REWARD_ALREADY = 111013; // TradeReward 를 받을 수 없다 (이미 보상지급)
+
+    ERROR_ALREADY_EQUIPED_JEWEL = 111014; // 이미 장착된 보석아이템임
+    ERROR_CHARACTER_JEWEL_LIMIT_EXCEEDED = 111015; // 장비에 빈 보석아이템 슬롯이 없음
+    ERROR_CANNOT_REMOVE_EQUIPED_JEWEL = 111016; // 장착된 보석아이템은 삭제할 수 없음
+
+    ERROR_ALREADY_EQUIPED_GUARDIAN = 111017; // 이미 장착된 수호신
+    ERROR_GUILD_DONATE_MAX = 111018; // 길드 타워 기부 금액 max
+    ERROR_REMOVED_GUILD = 111019; // 제거된 길드
+    ERROR_GUILD_DONATE_POOL_LEVEL = 111022; // 길드 타워 기부 연맹 레벨 부족
+    ERROR_TIME_EXPIRED = 111101; // 기한이 만료되었음
+    ERROR_LOSTTOWER_NOT_BUFF_FLOOR = 111102; // 심연의나락 버프층이 아님( 버프선택후 다시 한번 선택 했을 경우)
+
+    // 훈련소 에러코드 : PAENGJAEGON 
+    ERROR_TRAINING_CENTER_SLOT_EMPTY = 111401;                     // 용병 훈련소 등록 용병 없음.
+    ERROR_TRAINING_CENTER_LIMIT_LEVEL = 111402;                    // 훈련소 슬롯 사용 레벨 제한.
+    ERROR_TRAINING_CENTER_SLOT_NOT_EMPRY = 111403;                 // 훈련소 슬롯 비어 있지 않음.
+    ERROR_TRAINING_CENTER_ALREADY_TRAINING = 111404;                // 훈련소에서 해당 용병이 이미 훈련중.
+    ERROR_TRAINING_CENTER_GUILD_PLAYER_INFO_NOT_FOUND = 111405;     //훈련소 이용중이 길드원의 player_ID 에 대한 정보  없음.
+    ERROR_TRAINING_CENTER_GUILD_MEMEBER_NOT_FOUND = 111406;         //훈련소 길드 멤버 리스트 없음.
+    ERROR_TRAINING_CENTER_HELP_SEND_LIMIT_COUNT = 111407;           // 훈련소 도움 주기 제한 횟수 초과.
+    ERROR_TRAINING_CENTER_HELP_RECEIVE_LIMIT_COUNT = 111408;         //훈련소 도웁 받기 제한 횟수 초과.
+    ERROR_TRAINING_CENTER_HELP_RECEIVE_CHARACTER_NOT_EQUAL = 111409; // 훈련소 도움 받을 캐릭터가 동일하지 않음.
+    ERROR_TRAINING_CENTER_HELP_LIST_NOT_FOUND = 111410;              //훈현소 도움 받은 리스트 없음.
+
+    ERROR_ALREADY_BEGIN_TUTORIAL = 111601; // 이미 시작된 튜토리얼
+    ERROR_ALREADY_END_TUTORIAL = 111602;   // 이미 종료된 튜토리얼
+    ERROR_NOT_BEGIN_TUTORIAL = 111603;     // 튜토리얼이 시작되지 않음
+
+    SkillLevelLimitExceeded = 9910001; // 스킬레벨을 더이상 올릴 수 없음
+                                       //--public const int NotEnoughSkillPnt = 9910002; // 스킬 포인트가 부족함
+    MaxSkillPntExceeded = 9910003; // 스킬 포인트가 가득차서 회복을 할 수 없음
+    NotEnoughGuildMoney = 9910005; // 연맹 주화 부족
+    NotEnoughArenaMoney = 9910006; // 결투장 주화 부족
+    NotEnoughAncientCoin = 9910007; // 고대 주화 부족
+
+    ERROR_ELDER_LIMIT_EXCEEDED = 9910102; // 제후 임명 제한 수량 넘음
+    ERROR_NOT_START_GUILD_LEAGUE = 9910201; // 길드 리그가 시작되지 않음 // 제거요망
+    ERROR_START_NEW_GUILD_LEAGUE = 9910202; // 새로운 길드 리그가 시작되었음 // 제거요망
+    ERROR_PHASE_CHANGED = 9910301; // phase가 바뀜 // 제거요망
+    ERROR_ALREADY_OCCUPIED_SPOT = 9910302; // 이미 점령된 Spot임 // 제거요망
+    ERROR_BANISH_GUILD_FROM_SPOT = 9910303; // 스팟에서 추방된 길드임 // 제거요망
+
+    ERROR_WORLD_RAID_ALREADY_BOSS_DIE = 9910401;   // 보스가 이미 죽었다
+    ERROR_WORLD_RAID_NOT_THE_START_TIME = 9910402; // 시작 시간이 끝났다
+    ERROR_WORLD_RAID_NOT_THE_END_TIME = 9910501;   // 아직 보상 시간이 아니다
+    ERROR_WORLD_RAID_INVALID_BOSS_REGEN_COUNT = 9910601; // 보스 리젠 카운트가 넘어감
+    ERROR_WORLD_RAID_ALREADY_BOSS_REGEN = 9910701; // 보스가 이미 되살아났다
+    ERROR_WORLD_RAID_ALREADY_GET_REWARD = 9910801; // 보상을 이미 받았다
+    ERROR_GUILD_RAID_NOT_GUILD_MEMBER = 9910802;   // 찹가하지 않은 길드원
+    ERROR_GUILD_RAID_LESS_THAN_MIN_BATTLE_CNT = 9910803;   // 참여 횟수 부족
+
+    ERROR_ENOUGH_GUARDIAN_SKILLUP_MATERIAL = 9911001; // 수호신 스킬업 재료가 부족하지 않음
+    ERROR_GUARDIAN_SKILL_LEVEL_LIMIT_EXCEEDED = 9911002; // 수호신 스킬 레벨을 더이상 올릴 수 없음
+
+    ERROR_GWAR_SYNC_PROBLEM = 9911101; // 쟁탈전 동기화 오류
+    ERROR_GWAR_NOT_OPEN_TIME = 9911102; // 쟁탈전 열린 시간이 아님
+    ERROR_GWAR_CANNOT_INSTALL_SIEGE = 9911103; // 정복전 공성무기를 설치할 수 없음
+    ERROR_GWAR_LESS_THAN_MIN_BATTLE_CNT = 9911104; // 참여 횟수 부족
+    ERROR_GWAR_ALREADY_GET_REWARD = 9911105; // 이미 보상받음
+
+    ERROR_LOSTTOWER_ALREADY_SELECT_BUFF = 9911203; // 무한던전 버프층 이미 버프를 선택함
+    ERROR_NOT_ENOUGH_ACC_TREASURE = 9911204; // 무한던전 보물상자 누적보상 개봉한 보물상자 부족
+    ERROR_LOSTTOWER_ALREADY_GET_REWARD = 9911205; // 보상을 이미 받았다
+    ERROR_LOSTTOWER_NOT_CHAR_RECOVERY = 9911206; // 회복시킬 용병이 없음
+    ERROR_LOSTTOWER_NOT_CHAR_REVIVAL = 9911207; // 부활시킬 용병이 없음
+    ERROR_LOSTTOWER_CHAR_HP_MISMATCK = 9911208; // 부활시킬 용병이 hp가 0이 아니다
+    ERROR_LOSTTOWER_CHAR_REVIVALCNT_LIMIT = 9911209; // 해당 용병 부활 회수 초과
+
+    ERROR_GWAR_NOT_EXIST_NEW_SEASON_STATUS = 9911401; // 갱신된 시즌 정보가 없다.
+
+    ERROR_CANNOT_REMOVE_EQUIPED_COSTUME = 9911501; // 장착된 코스튬은 삭제할 수 없음
+
+    ERROR_NOT_ENOUGH_NOBILITY_BONUS = 9911701; // 귀족상점 보너스가 없음
+    ERROR_NOBILITY_BONUS_DELAY_TIME = 9911702; // 귀족상점 보너스 타임 딜레이
+
+    ERROR_INVALID_RENTED_CHARACTER = 9911803; // 해당 영웅은 임대목록에서 제외 되어 사용할 수 없음
+    ERROR_MAX_RENTED_CHARACTER = 9911806; // 임대 제한수 초과
+
+    ERROR_ARENA_SEASON_COOL_TIME = 9911901; // 아레나 시즌 쿨타임
+    ERROR_ARENA_ENEMY_RANKING_OVER = 9911902; // 아레나 상대방 순위가 검색범위를 벗어남
+    ERROR_ARENA_MY_RANKING_LESS = 9911903; // 아레나 내 순위가 낮아져 검색범위를 벗어남
+	ERROR_ARENA_EQUAL_TARGET_RANK = 9911904; //아레나 상대방 순위랑 내순위가 같은경우
+
+    ERROR_CANNOT_USURP_GUILD_BY_RANK = 9912001; // 랭킹순위 안에 못들어서 찬탈할 수 없음
+
+    ERROR_DONATION_LIMIT_EXCEEDED = 9913001; // 기부 제한량 초과
+
+    ERROR_BUILDING_RANKING = 9914002; // 랭킹 빌딩중(Data가 없음)
+
+	ERROR_NOT_ATTENTION_ONTIME = 9914003; // 출석시간이 되지 않음
+	INVALID_DAYNO = 9914004;			  // 데이넘버가 일치 하지 않음
+	PeriodHasExpired = 9914005;			  // 보상 기간이 다릅니다.
+
+    RetryRequest = 99998; // 클라이언트에서 재시도가 필요함
+	
+  
+}

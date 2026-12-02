@@ -1,0 +1,254 @@
+﻿{
+"typeInfo":
+{
+	"id":"I",
+	"exp":"I",
+	"rewards":"L",
+	"maxExp":"I"
+}
+,
+"records":
+[
+{
+	"id":1,
+	"exp":2000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":2,
+	"exp":3000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":3,
+	"exp":4000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":4,
+	"exp":5000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":5,
+	"exp":6000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":6,
+	"exp":7000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":7,
+	"exp":8000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":8,
+	"exp":9000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":9,
+	"exp":10000,
+	"rewards":5000,
+	"maxExp":2000
+},
+{
+	"id":10,
+	"exp":11800,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":11,
+	"exp":13600,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":12,
+	"exp":15400,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":13,
+	"exp":17200,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":14,
+	"exp":19000,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":15,
+	"exp":20800,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":16,
+	"exp":22600,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":17,
+	"exp":24400,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":18,
+	"exp":26200,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":19,
+	"exp":28000,
+	"rewards":6500,
+	"maxExp":2000
+},
+{
+	"id":20,
+	"exp":34000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":21,
+	"exp":40000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":22,
+	"exp":46000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":23,
+	"exp":52000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":24,
+	"exp":58000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":25,
+	"exp":65000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":26,
+	"exp":72000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":27,
+	"exp":79000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":28,
+	"exp":86000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":29,
+	"exp":93000,
+	"rewards":8000,
+	"maxExp":2000
+},
+{
+	"id":30,
+	"exp":103000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":31,
+	"exp":113000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":32,
+	"exp":123000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":33,
+	"exp":133000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":34,
+	"exp":143000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":35,
+	"exp":158000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":36,
+	"exp":173000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":37,
+	"exp":188000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":38,
+	"exp":203000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":39,
+	"exp":218000,
+	"rewards":10000,
+	"maxExp":3000
+},
+{
+	"id":40,
+	"exp":0,
+	"rewards":12000,
+	"maxExp":3000
+}
+
+]
+}

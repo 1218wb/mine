@@ -1,0 +1,336 @@
+﻿{
+"typeInfo":
+{
+	"id":"h",
+	"idString":"T",
+	"category":"I",
+	"fileName":"T",
+	"loop":"I",
+	"volume":"I"
+}
+,
+"records":
+[
+{
+	"id":641128366,
+	"idString":"BGM_Lobby",
+	"category":3,
+	"fileName":"BGM_Lobby.wave",
+	"loop":1,
+	"volume":50
+},
+{
+	"id":753531082,
+	"idString":"BGM_League",
+	"category":3,
+	"fileName":"BGM_League.wave",
+	"loop":1,
+	"volume":50
+},
+{
+	"id":-335870537,
+	"idString":"Launcher_Sound",
+	"category":3,
+	"fileName":"Launcher_Sound.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-169709205,
+	"idString":"Common_Button",
+	"category":3,
+	"fileName":"Common_Button.wave",
+	"loop":0,
+	"volume":50
+},
+{
+	"id":-375923502,
+	"idString":"Common_Money",
+	"category":3,
+	"fileName":"Common_Money.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-556914753,
+	"idString":"Common_Trophy",
+	"category":3,
+	"fileName":"Common_Trophy.wave",
+	"loop":1,
+	"volume":100
+},
+{
+	"id":-672469518,
+	"idString":"Popup_Smallinfo",
+	"category":3,
+	"fileName":"Popup_Smallinfo.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-210779186,
+	"idString":"Popup_Biginfo",
+	"category":3,
+	"fileName":"Popup_Biginfo.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1596155914,
+	"idString":"Popup_Open",
+	"category":3,
+	"fileName":"Popup_Open.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1616683620,
+	"idString":"Popup_OpenShop",
+	"category":3,
+	"fileName":"Popup_OpenShop.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1387462053,
+	"idString":"Popup_Friend",
+	"category":3,
+	"fileName":"Popup_Friend.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-2128440770,
+	"idString":"Popup_PostBox",
+	"category":3,
+	"fileName":"Popup_PostBox.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1336785922,
+	"idString":"Popup_PrizeSlider",
+	"category":3,
+	"fileName":"Popup_PrizeSlider.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1256850315,
+	"idString":"Stage_Slide",
+	"category":3,
+	"fileName":"Stage_Slide.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1154498710,
+	"idString":"Stage_Entrance",
+	"category":3,
+	"fileName":"Stage_Entrance.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1310320426,
+	"idString":"Play_GetCard",
+	"category":3,
+	"fileName":"Play_GetCard.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1846232060,
+	"idString":"Play_ThrowCard",
+	"category":3,
+	"fileName":"Play_ThrowCard.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1812301073,
+	"idString":"Play_Me",
+	"category":3,
+	"fileName":"Play_Me.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":361960818,
+	"idString":"Play_Timer",
+	"category":3,
+	"fileName":"Play_Timer.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":37485247,
+	"idString":"Play_TimeOver",
+	"category":3,
+	"fileName":"Play_TimeOver.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":27764598,
+	"idString":"Play_Pot",
+	"category":3,
+	"fileName":"Play_Pot.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-389577175,
+	"idString":"Play_OpenCard",
+	"category":3,
+	"fileName":"Play_OpenCard.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1979301283,
+	"idString":"Play_TableOut",
+	"category":3,
+	"fileName":"Play_TableOut.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1327583453,
+	"idString":"Play_TableIn",
+	"category":3,
+	"fileName":"Play_TableIn.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1281040870,
+	"idString":"Play_Chat",
+	"category":3,
+	"fileName":"Play_Chat.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-2128928643,
+	"idString":"Play_UpRank02",
+	"category":3,
+	"fileName":"Play_UpRank02.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1508306808,
+	"idString":"Play_UpRank",
+	"category":3,
+	"fileName":"Play_UpRank.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":17081635,
+	"idString":"Play_VictoryMe",
+	"category":3,
+	"fileName":"Play_VictoryMe.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-785807986,
+	"idString":"Play_Victory",
+	"category":3,
+	"fileName":"Play_Victory.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":13480128,
+	"idString":"Play_VictoryFold",
+	"category":3,
+	"fileName":"Play_VictoryFold.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":537020509,
+	"idString":"Bet_Allin",
+	"category":3,
+	"fileName":"Bet_AllIn.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":20673549,
+	"idString":"Bet_Bet02",
+	"category":3,
+	"fileName":"Bet_Bet02.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1258221739,
+	"idString":"Bet_Bet",
+	"category":3,
+	"fileName":"Bet_Bet.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":1358212064,
+	"idString":"Bet_Check",
+	"category":3,
+	"fileName":"Bet_Check.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-2088278944,
+	"idString":"Bet_Fold",
+	"category":3,
+	"fileName":"Bet_Fold.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-783839679,
+	"idString":"Friend_SendCollect",
+	"category":3,
+	"fileName":"Friend_SendCollect.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":602435205,
+	"idString":"Production_Collect",
+	"category":3,
+	"fileName":"Production_Collect.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1564241088,
+	"idString":"Production_LevelUp",
+	"category":3,
+	"fileName":"Production_LevelUp.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1328987538,
+	"idString":"Production_LeagueResult",
+	"category":3,
+	"fileName":"Production_LeagueResult.wave",
+	"loop":0,
+	"volume":100
+},
+{
+	"id":-1798880279,
+	"idString":"Production_FriendCollect",
+	"category":3,
+	"fileName":"Production_FriendCollect.wave",
+	"loop":0,
+	"volume":100
+}
+
+]
+}
