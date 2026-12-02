@@ -1,6 +1,6 @@
 # Holdem
 
-클라이언트와 서버를 한 저장소에서 관리한다.
+클라이언트와 서버를 한 저장소에서 관리한다. 구조를 정한 이유와 앞으로의 Shared 전환 계획은 [Docs/RepoStructure.md](Docs/RepoStructure.md)에 있다.
 
 | 폴더 | 내용 |
 |---|---|
