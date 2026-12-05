@@ -31,12 +31,26 @@ namespace RoomServer.HoldemLogic
 		int betLevel;
 		int round;
 
+		// 라운드별 사람 단위 상태 (R4: 모자란 올인 레이즈는 이미 행동한 사람에게 레이즈 권한을 다시 주지 않는다)
+		// hasActed: 이번 라운드에 자발적 액션(블라인드 포스트 제외)을 했나
+		// matchedLevel: 그 사람이 마지막으로 행동했을 때의 mostCommitted(맞춘 금액)
+		bool[] hasActed;
+		long[] matchedLevel;
+		bool[] folded;
+		bool[] allIn;
+
 		public long MostCommitted {  get { return mostCommitted;  } }
 
+		/// <summary>
+		/// 라운드 종료 판정.
+		/// - 생존자 1명 이하면 종료
+		/// - 베팅 가능한 사람(폴드·올인 아님) 전원이 이번 라운드에 행동했고 최고 금액을 맞췄으면 종료
+		/// - 베팅 가능한 사람이 1명뿐이고 이미 최고 금액을 맞췄으면(상대할 사람이 없음) 종료
+		/// (기존: NumberCalls 카운트 방식. 모자란 올인 레이즈가 카운트를 0으로 되돌려 이미 행동한 사람에게 다시 레이즈 기회를 줬다.)
+		/// </summary>
 		public bool CheckRoundOver()
 		{
-			if ((numberPlayersCanStillBet <= 1 && numberAllIns == 0)
-			|| (numberPlayersCanStillBet <= NumberCalls && (NumberCalls > 0 || numberAllIns > 0)))
+			if (isRoundOver())
 			{
 				NumberCalls = 0;
 				round++;
@@ -44,6 +58,8 @@ namespace RoomServer.HoldemLogic
 				{
 					committedThisRound[i] = 0;
 					lastActionThisRound[i] = HandActionTypes.None;
+					hasActed[i] = false;
+					matchedLevel[i] = 0;
 				}
 				TotalCommitedUpToLastRound += TotalCommitedThisRound;
 				TotalCommitedThisRound = 0;
@@ -56,6 +72,56 @@ namespace RoomServer.HoldemLogic
 				return true;
 			}
 			return false;
+		}
+
+		bool isRoundOver()
+		{
+			if (numberPlayersIn <= 1)
+				return true;
+
+			int activeCnt = 0;
+			bool allMatched = true;
+			bool allActedAndMatched = true;
+			for (int i = 0; i < committedTotal.Count; i++)
+			{
+				if (folded[i] || allIn[i])
+					continue;
+				activeCnt++;
+				bool matched = committedTotal[i] >= mostCommitted;
+				if (!matched)
+					allMatched = false;
+				if (!(hasActed[i] && matched))
+					allActedAndMatched = false;
+			}
+
+			if (activeCnt == 0)
+				return true;
+			if (activeCnt == 1 && allMatched)
+				return true;
+			return allActedAndMatched;
+		}
+
+		/// <summary>
+		/// 이 사람이 지금 레이즈(베팅)할 수 있나.
+		/// - 베팅 가능한 다른 사람이 없으면 불가(콜·폴드만)
+		/// - 콜하면 남는 칩이 없으면 불가(올인 콜)
+		/// - 이번 라운드에 아직 행동하지 않았으면 가능
+		/// - 이미 행동했으면, 그 뒤 누적 인상액이 최소 레이즈 이상(풀 레이즈)일 때만 가능.
+		///   모자란 올인 레이즈만 있었다면 콜·폴드만 가능(모자란 올인이 쌓여 풀 레이즈 이상이 되면 다시 열림).
+		/// 임시 가정: 권장안(표준 규칙 적용) — 홀덤 규칙 적합성 점검 R4.
+		/// </summary>
+		public bool CanRaise(int workerIdx)
+		{
+			if (folded[workerIdx] || allIn[workerIdx])
+				return false;
+			if (numberPlayersCanStillBet <= 1)
+				return false;
+			long toCall = mostCommitted - committedTotal[workerIdx];
+			if (startingChips[workerIdx] - committedTotal[workerIdx] <= toCall)
+				return false;
+			if (!hasActed[workerIdx])
+				return true;
+			return (mostCommitted - matchedLevel[workerIdx]) >= minimumRaise;
 		}
 
 		public int BetLevel
@@ -99,6 +165,10 @@ namespace RoomServer.HoldemLogic
 			committedThisRound = new List<long>();
 			committedTotal = new List<long>();
 			startingChips = new List<long>();
+			hasActed = new bool[workerChips.Count];
+			matchedLevel = new long[workerChips.Count];
+			folded = new bool[workerChips.Count];
+			allIn = new bool[workerChips.Count];
 
 			for(int i=0; i<workerChips.Count; i++)
 			{
@@ -210,6 +280,8 @@ namespace RoomServer.HoldemLogic
 			if (committedTotal[action.WorkerIdx] >= mostCommitted)//check if you don't have to call anything
 				return validateCheck(action);
 
+			// Raise/Bet을 콜로 보정하는 경우(R4)에도 Commit이 콜로 처리하도록 액션 종류를 확정한다.
+			action.ActionType = HandActionTypes.Call;
 			action.Amount = mostCommitted - committedTotal[action.WorkerIdx];
 
 			if (action.Amount + committedTotal[action.WorkerIdx] >= startingChips[action.WorkerIdx])
@@ -234,6 +306,9 @@ namespace RoomServer.HoldemLogic
 			//if someone has already bet, we have to raise.
 			if (betLevel > 0)
 				return validateRaise(action);
+
+			if (!CanRaise(action.WorkerIdx))
+				return validateCall(action);
 
 			if (action.ActionType != HandActionTypes.Bet)
 				action.ActionType = HandActionTypes.Bet;
@@ -268,6 +343,11 @@ namespace RoomServer.HoldemLogic
 			//if someone has already bet, we have to raise.
 			if (betLevel == 0)
 				return validateBet(action);
+
+			// R4: 레이즈 권한이 없으면 콜(콜할 금액이 없으면 체크)로 보정한다.
+			// 보정 내역은 HandEngine이 "(Fixed: ...)" 이벤트로 알리고 Room이 서버 로그로 남긴다.
+			if (!CanRaise(action.WorkerIdx))
+				return validateCall(action);
 
 			if (action.ActionType != HandActionTypes.Raise)
 				action.ActionType = HandActionTypes.Raise;
@@ -309,31 +389,48 @@ namespace RoomServer.HoldemLogic
 
 			lastActionThisRound[workerIdx] = action.ActionType;
 
+			bool isForced = action.ActionType == HandActionTypes.PostAnte
+				|| action.ActionType == HandActionTypes.PostSmallBlind
+				|| action.ActionType == HandActionTypes.PostBigBlind;
+
 			//Handle all-in cases
 			if (action.AllIn)
 			{
-				Debug.Assert(numberPlayersCanStillBet > 0);
-
 				committedTotal[workerIdx] += amt;
 				committedThisRound[workerIdx] += amt;
 				TotalCommitedThisRound += amt;
 				long total = committedTotal[workerIdx];
+
+				// R14: 블라인드·앤티를 내다 올인해도 포스트한 것으로 센다(기존: 세지 않아 BB가 자동 폴드됨)
+				if (action.ActionType == HandActionTypes.PostSmallBlind || action.ActionType == HandActionTypes.PostBigBlind)
+					numberBlindsPosted++;
+				else if (action.ActionType == HandActionTypes.PostAnte)
+					numberAntesPosted++;
+
 				if (total > mostCommitted)//if the all-in is a raise
 				{
-					minimumRaise = Math.Max(committedTotal[workerIdx] - mostCommitted, minimumRaise);
-					mostCommitted = committedTotal[workerIdx];
-					betLevel++;
+					long increment = total - mostCommitted;
+					// 풀 레이즈일 때만 최소 레이즈가 커진다. 모자란 올인은 최소 레이즈·레이즈 권한을 바꾸지 않는다(R4).
+					if (!isForced && increment >= minimumRaise)
+						minimumRaise = increment;
+					mostCommitted = total;
+					if (action.ActionType != HandActionTypes.PostSmallBlind && action.ActionType != HandActionTypes.PostAnte)
+						betLevel++;
 					NumberCalls = 0;
-					numberAllIns++;
-					numberPlayersCanStillBet--;
 				}
-				else//else the all-in is a short stack who just calls off his stack
+				numberAllIns++;
+				numberPlayersCanStillBet--;
+				allIn[workerIdx] = true;
+				if (!isForced)
 				{
-					numberAllIns++;
-					numberPlayersCanStillBet--;
+					hasActed[workerIdx] = true;
+					matchedLevel[workerIdx] = mostCommitted;
 				}
 				return;
 			}
+
+			if (!isForced)
+				hasActed[workerIdx] = true;
 
 			switch (action.ActionType)
 			{
@@ -384,11 +481,13 @@ namespace RoomServer.HoldemLogic
 
 						numberPlayersIn--;
 						numberPlayersCanStillBet--;
+						folded[workerIdx] = true;
 					}
 					break;
 				case HandActionTypes.Check:
 					{
 						NumberCalls++;
+						matchedLevel[workerIdx] = mostCommitted;
 					}
 					break;
 				case HandActionTypes.Call:
@@ -397,7 +496,7 @@ namespace RoomServer.HoldemLogic
 						committedThisRound[workerIdx] += amt;
 						TotalCommitedThisRound += amt;
 						NumberCalls++;
-
+						matchedLevel[workerIdx] = mostCommitted;
 					}
 					break;
 				case HandActionTypes.Bet:
@@ -409,6 +508,7 @@ namespace RoomServer.HoldemLogic
 						betLevel++;
 						minimumRaise = amt;
 						NumberCalls = 1;//technically, the player has called his own bet.
+						matchedLevel[workerIdx] = mostCommitted;
 					}
 					break;
 				case HandActionTypes.Raise:
@@ -420,12 +520,38 @@ namespace RoomServer.HoldemLogic
 						mostCommitted = committedTotal[workerIdx];
 						betLevel++;
 						NumberCalls = 1;//technically, the player has called his own bet.
+						matchedLevel[workerIdx] = mostCommitted;
 					}
 					break;
 				default:
 					break;
 			}
 		}
+
+		/// <summary>
+		/// 언콜드 벳 반환을 베팅 기록에 반영한다(R1). 칩 지급과 팟 차감은 HandEngine/PotManager가 한다.
+		/// </summary>
+		public void ReturnUncalled(int workerIdx, long amount)
+		{
+			if (amount <= 0)
+				return;
+			committedTotal[workerIdx] -= amount;
+			if (committedThisRound[workerIdx] >= amount)
+			{
+				committedThisRound[workerIdx] -= amount;
+				TotalCommitedThisRound -= amount;
+			}
+			else
+			{
+				TotalCommitedUpToLastRound -= amount;
+			}
+			long most = 0;
+			for (int i = 0; i < committedTotal.Count; i++)
+				most = Math.Max(most, committedTotal[i]);
+			mostCommitted = most;
+		}
+
+		public bool HasActedThisRound(int workerIdx) { return hasActed[workerIdx]; }
 
 		//public int GetPlayerMoneyToCall(string name)
 		//{

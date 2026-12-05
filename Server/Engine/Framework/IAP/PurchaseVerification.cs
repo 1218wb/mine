@@ -26,6 +26,7 @@ namespace Engine.Framework.IAP
 			public GoogleInAppPurchaseData i_Receipt;
 			public bool i_IsSampleData;
 			public string i_AppId;
+			public int i_ExpectedPurchaseId; // BeginPurchase에서 발급한 구매ID. developerPayload의 purchaseId와 같아야 한다. 0이면 검사 생략.
 			//public string ProductId;
 			//public string PurchaseToken;
 			//public string DevPayload;
@@ -147,6 +148,42 @@ namespace Engine.Framework.IAP
 			public string client_email;
 		}
 
+		/// <summary>
+		/// developerPayload 문자열에서 purchaseId를 찾는다. 형식을 알 수 없으면 null.
+		/// 지원: {"purchaseId":N} 그대로인 경우, {"developerPayload":"..."}로 한 번 감싼 경우(값이 JSON 또는 base64 JSON).
+		/// </summary>
+		static int? TryExtractPurchaseId(string payload, int depth = 0)
+		{
+			if (string.IsNullOrEmpty(payload) || depth > 2)
+				return null;
+			try
+			{
+				var token = Newtonsoft.Json.Linq.JToken.Parse(payload);
+				if (token is Newtonsoft.Json.Linq.JObject obj)
+				{
+					var idToken = obj["purchaseId"];
+					if (idToken != null && idToken.Type == Newtonsoft.Json.Linq.JTokenType.Integer)
+						return (int)idToken;
+					var inner = obj["developerPayload"];
+					if (inner != null && inner.Type == Newtonsoft.Json.Linq.JTokenType.String)
+					{
+						string innerS = (string)inner;
+						int? r = TryExtractPurchaseId(innerS, depth + 1);
+						if (r.HasValue)
+							return r;
+						try
+						{
+							string decoded = Encoding.UTF8.GetString(Convert.FromBase64String(innerS));
+							return TryExtractPurchaseId(decoded, depth + 1);
+						}
+						catch (Exception) { }
+					}
+				}
+			}
+			catch (Exception) { }
+			return null;
+		}
+
 		ServiceAccountCredential _credential_IU = null;
 		ServiceAccountCredential _credential_GP = null;
 
@@ -179,12 +216,10 @@ namespace Engine.Framework.IAP
 					var cr = JsonConvert.DeserializeObject<PersonalServiceAccountCred>(json); // "personal" service account credential
 
 					// Create an explicit ServiceAccountCredential credential
+					// 기존: Analytics 읽기 scope로 발급해 AndroidPublisher API 호출이 권한 부족으로 실패했다(검증 전부 실패).
 					_credential_GP = new ServiceAccountCredential(new ServiceAccountCredential.Initializer(cr.client_email)
 					{
-						Scopes = new[] {
-							AnalyticsService.Scope.AnalyticsManageUsersReadonly,
-							AnalyticsService.Scope.AnalyticsReadonly
-						}
+						Scopes = new[] { AndroidPublisherService.Scope.Androidpublisher }
 					}.FromPrivateKey(cr.private_key));
 				}
 				curCredential = _credential_GP;
@@ -211,10 +246,31 @@ namespace Engine.Framework.IAP
 
 			if (!request.i_IsSampleData)
 			{
+				// 구매 상태: 0 구매 완료, 1 취소, 2 보류. 완료가 아니면 지급하지 않는다.
+				if (pp.PurchaseState != 0)
+				{
+					request.ErrorNo = 4004;//PurchaseVerificationFailed
+					return;
+				}
+
 				if (pp.DeveloperPayload != request.i_Receipt.developerPayload)
 				{
 					request.ErrorNo = 4004;//PurchaseVerificationFailed
 					return;
+				}
+
+				// developerPayload에서 purchaseId를 찾을 수 있으면 이번 구매ID와 같아야 한다.
+				// (이전 구매의 영수증을 새 구매ID에 재사용하는 것 방지)
+				// [임시] payload 형식이 클라 결제 라이브러리에 따라 다를 수 있어(Unity IAP가 감싸는 경우, 최신 라이브러리는 비어 있음)
+				//        purchaseId를 찾지 못하면 이 검사는 생략한다. 재사용 방지는 EndPurchaseQuery의 token 중복 검사가 담당.
+				if (request.i_ExpectedPurchaseId != 0)
+				{
+					int? payloadPurchaseId = TryExtractPurchaseId(pp.DeveloperPayload);
+					if (payloadPurchaseId.HasValue && payloadPurchaseId.Value != request.i_ExpectedPurchaseId)
+					{
+						request.ErrorNo = 4004;//PurchaseVerificationFailed
+						return;
+					}
 				}
 
 				// 이미 소비된 상품.

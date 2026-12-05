@@ -1,4 +1,5 @@
 ﻿using Basis.Data.Models;
+using Engine.Database;
 using Engine.Framework;
 using Engine.Framework.Utils;
 using MySql.Data.MySqlClient;
@@ -30,7 +31,10 @@ namespace Application.Game.Queries
 
 			string timestampS = i_TimestampAuto ? ServerClock.Time.ToSqlString() : i_Timestamp.ToSqlString();
 				
-			command.CommandText = $"INSERT INTO Snippets(Id, TimeVal, Data) VALUES ('{i_Id}', '{timestampS}', '{i_Data}') ON DUPLICATE KEY UPDATE TimeVal='{timestampS}', Data='{i_Data}';";
+			command.SetSql("INSERT INTO Snippets(Id, TimeVal, Data) VALUES (@id, @time, @data) ON DUPLICATE KEY UPDATE TimeVal=@time, Data=@data;")
+				.AddStr("@id", i_Id)
+				.AddStr("@time", timestampS)
+				.AddStr("@data", i_Data);
 
 			command.ExecuteNonQuery();
 		}

@@ -35033,7 +35033,7 @@ MonoBehaviour:
   bottomType: 1
   topType: 1
   mAtlas: {fileID: 11400000, guid: a53410403f30fa044810661e33dc74f4, type: 2}
-  mSpriteName: MarketingBM
+  mSpriteName: Lobby_AdReward_New
   mFixedAspect: 0
   mFillCenter: 1
 --- !u!114 &8355790787630046972
@@ -104655,7 +104655,7 @@ MonoBehaviour:
   bottomType: 1
   topType: 1
   mAtlas: {fileID: 11400000, guid: a53410403f30fa044810661e33dc74f4, type: 2}
-  mSpriteName: Friends
+  mSpriteName: Lobby_Friends_New
   mFixedAspect: 0
   mFillCenter: 1
 --- !u!61 &61503278408734416
@@ -124554,7 +124554,7 @@ MonoBehaviour:
   bottomType: 1
   topType: 1
   mAtlas: {fileID: 11400000, guid: a53410403f30fa044810661e33dc74f4, type: 2}
-  mSpriteName: Post
+  mSpriteName: Lobby_Mail_New
   mFixedAspect: 0
   mFillCenter: 1
 --- !u!61 &61656959739906330
@@ -124679,7 +124679,7 @@ MonoBehaviour:
   mColor: {r: 1, g: 1, b: 1, a: 1}
   mPivot: 4
   mWidth: 40
-  mHeight: 30
+  mHeight: 40
   mDepth: 22
   mMat: {fileID: 0}
   autoResizeBoxCollider: 0
@@ -124702,7 +124702,7 @@ MonoBehaviour:
   bottomType: 1
   topType: 1
   mAtlas: {fileID: 11400000, guid: a53410403f30fa044810661e33dc74f4, type: 2}
-  mSpriteName: Label_Fold
+  mSpriteName: Lobby_Badge_Red
   mFixedAspect: 0
   mFillCenter: 1
 --- !u!1 &1567452445601556
@@ -164673,7 +164673,7 @@ MonoBehaviour:
   mColor: {r: 1, g: 1, b: 1, a: 1}
   mPivot: 4
   mWidth: 40
-  mHeight: 30
+  mHeight: 40
   mDepth: 22
   mMat: {fileID: 0}
   autoResizeBoxCollider: 0
@@ -164696,7 +164696,7 @@ MonoBehaviour:
   bottomType: 1
   topType: 1
   mAtlas: {fileID: 11400000, guid: a53410403f30fa044810661e33dc74f4, type: 2}
-  mSpriteName: Label_Fold
+  mSpriteName: Lobby_Badge_Red
   mFixedAspect: 0
   mFillCenter: 1
 --- !u!1 &1753450208214722
@@ -189533,7 +189533,7 @@ MonoBehaviour:
   keepCrispWhenShrunk: 1
   mTrueTypeFont: {fileID: 0}
   mFont: {fileID: 11400000, guid: 1f33b39d972c2f744a6cffa6898d9d05, type: 3}
-  mText: NicknameYOUU
+  mText: 
   mFontSizeType: 0
   mLocalizeOp: 3
   mLocalizeKey: 
@@ -219146,7 +219146,7 @@ MonoBehaviour:
   mColor: {r: 1, g: 1, b: 1, a: 0.2}
   mPivot: 4
   mWidth: 250
-  mHeight: 65
+  mHeight: 70
   mDepth: 19
   mMat: {fileID: 2100000, guid: 58fcde9ffaeb35943bbf2d3dd7844c6a, type: 2}
   autoResizeBoxCollider: 0
@@ -219174,7 +219174,7 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
-  mTexture: {fileID: 2800000, guid: ed79c64d570e510499ad4db4eac60aa9, type: 3}
+  mTexture: {fileID: 2800000, guid: 2b83513841d8a8f409b8f06997bd95f1, type: 3}
   mShader: {fileID: 0}
   mBorder: {x: 25.94, y: 29.97, z: 25.41, w: 22.72}
   mFixedAspect: 0
@@ -219872,8 +219872,8 @@ MonoBehaviour:
   updateAnchors: 1
   mColor: {r: 1, g: 1, b: 1, a: 1}
   mPivot: 4
-  mWidth: 64
-  mHeight: 30
+  mWidth: 80
+  mHeight: 34
   mDepth: 25
   mMat: {fileID: 0}
   autoResizeBoxCollider: 1
@@ -219896,7 +219896,7 @@ MonoBehaviour:
   bottomType: 1
   topType: 1
   mAtlas: {fileID: 11400000, guid: a53410403f30fa044810661e33dc74f4, type: 2}
-  mSpriteName: circle-64
+  mSpriteName: Lobby_Badge_Gold
   mFixedAspect: 0
   mFillCenter: 1
 --- !u!114 &4641198272287997596
@@ -220512,7 +220512,7 @@ MonoBehaviour:
     relative: 1
     absolute: 0
   updateAnchors: 1
-  mColor: {r: 0, g: 0, b: 0, a: 1}
+  mColor: {r: 0.43137255, g: 0.23529412, b: 0, a: 1}
   mPivot: 4
   mWidth: 100
   mHeight: 100

@@ -64,17 +64,23 @@ namespace Application.Game
 		{
 			// 1. 쓰레드안전성 확인. RoomNotify호출은 UserTask.Parallel, LayerUpdate 쓰레드로부터 발생.
 
-			//MemoryStream stream = new MemoryStream();
-			MemoryStream stream = Engine.Framework.Api.RmsMgr.GetStream();
-			serializer.Serialize(stream);
+			// 기존: 스트림 하나를 모든 수신자에게 공유해, 각 연결의 전송 스레드가 같은 Position을 Seek/CopyTo 하면서
+			//       수신자 일부가 빈·잘린 패킷을 받을 수 있었다(#10).
+			// 변경: 한 번만 직렬화해 byte[]로 만들고, 수신자마다 그 배열을 감싼 읽기 전용 스트림을 따로 넘긴다.
+			byte[] bytes;
+			using (MemoryStream stream = Engine.Framework.Api.RmsMgr.GetStream())
+			{
+				serializer.Serialize(stream);
+				bytes = stream.ToArray();
+			}
 
 			foreach (int playerUid in playerUids)
 			{
 				UserTask userTask = Entities.UserTask.FindLoginUser(playerUid)?._userTask;
 				if (userTask != null)
 				{
-					
-					userTask.AddRoomNoti(stream, debug);
+					// writable=false, publiclyVisible=true (Tcp 쪽에서 GetBuffer를 쓰더라도 안전)
+					userTask.AddRoomNoti(new MemoryStream(bytes, 0, bytes.Length, false, true), debug);
 					//agent.Write(serializer);
 
 				}
@@ -212,6 +218,33 @@ namespace Application.Game
 						
 				}
 			}
+		}
+
+		// 언콜드 벳 반환(아무도 콜하지 않은 베팅분)을 계정 머니에 되돌린다.
+		// 승리가 아니므로 승리 횟수·경험치·리그 획득 머니에는 넣지 않는다.
+		public static void OnRoomRefund(RoomServer.RoomResultSaveContext ctx)
+		{
+			if (ctx.RefundChips <= 0)
+				return;
+
+			Entities.UserTask task = Entities.UserTask.FindLoginUser(ctx.PlayerUid)?._userTask;
+
+			UpdateMoneyQuery query = new UpdateMoneyQuery();
+			query.i_PlayerUid = ctx.PlayerUid;
+			query.i_MoneyDelta = ctx.RefundChips;
+
+			query.ExecuteAsync(task ?? Engine.Framework.Api.EH, () =>
+			{
+				if (query.HasError)
+					return;
+				if (task != null)
+				{
+					task.Player.Money += ctx.RefundChips;
+					Protocol.Sync.WealthInfo wealthInfo = new Protocol.Sync.WealthInfo();
+					wealthInfo.WealthStatus = task.BuildWealthStatus();
+					task.Client.Notify(wealthInfo);
+				}
+			});
 		}
 
 		public static void OnRoomWin(RoomServer.RoomResultSaveContext ctx)

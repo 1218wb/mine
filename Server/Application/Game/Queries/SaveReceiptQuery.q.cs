@@ -1,4 +1,5 @@
 ﻿using Basis.Data.Models;
+using Engine.Database;
 using MySql.Data.MySqlClient;
 using Newtonsoft.Json;
 using System;
@@ -26,7 +27,10 @@ namespace Application.Game.Queries
 			var mySql = Engine.Database.Driver.GetSession("Game") as Engine.Database.Sessions.MySql;
 			var command = mySql.CreateCommand();
 
-			command.CommandText = $@"SELECT State FROM purchases WHERE Id={i_PurchaseId}";
+			// 다른 플레이어의 구매ID로 상태를 조회하지 못하도록 PlayerId도 조건에 넣는다.
+			command.SetSql("SELECT State FROM purchases WHERE Id=@purchaseId AND PlayerId=@playerId")
+				.AddParam("@purchaseId", i_PurchaseId)
+				.AddParam("@playerId", i_PlayerId);
 			using (var reader = command.ExecuteReader())
 			{
 				if (!reader.Read())
@@ -51,7 +55,11 @@ namespace Application.Game.Queries
 			}
 			
 			// 영수증 저장
-			command.CommandText = $@"UPDATE purchases SET State={(int)PurchaseState.HasReceipt}, Receipt='{i_Receipt}', SkuDetails='{i_Sku}' WHERE Id={i_PurchaseId} AND PlayerId={i_PlayerId}";
+			command.SetSql($@"UPDATE purchases SET State={(int)PurchaseState.HasReceipt}, Receipt=@receipt, SkuDetails=@sku WHERE Id=@purchaseId AND PlayerId=@playerId AND State={(int)PurchaseState.Begin}")
+				.AddStr("@receipt", i_Receipt)
+				.AddStr("@sku", i_Sku)
+				.AddParam("@purchaseId", i_PurchaseId)
+				.AddParam("@playerId", i_PlayerId);
 			int ret = command.ExecuteNonQuery();
 			if (ret != 1)
 			{

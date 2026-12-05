@@ -2169,7 +2169,7 @@ MonoBehaviour:
   mDepth: 18
   mMat: {fileID: 0}
   useUV2: 0
-  autoResizeBoxCollider: 1
+  autoResizeBoxCollider: 0
   hideIfOffScreen: 0
   keepAspectRatio: 0
   aspectRatio: 4
@@ -2216,7 +2216,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 240, y: 60}
+  m_Size: {x: 240, y: 80}
   m_EdgeRadius: 0
 --- !u!1 &1596617760205296
 GameObject:

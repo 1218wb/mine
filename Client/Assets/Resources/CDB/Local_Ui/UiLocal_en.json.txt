@@ -11,7 +11,7 @@
 {
 	"id":-1358766058,
 	"idString":"TITLE",
-	"text":"GOLDEN POCKER"
+	"text":"GOLDEN POKER"
 },
 {
 	"id":996280380,
@@ -1317,6 +1317,11 @@
 	"id":-1191356293,
 	"idString":"AD_HAS_PROBLEM_LOADING_VIDEO",
 	"text":"ERROR OCCURRED."
+},
+{
+	"id":-171408670,
+	"idString":"OPEN_CARD",
+	"text":"SHOW CARDS"
 }
 
 ]

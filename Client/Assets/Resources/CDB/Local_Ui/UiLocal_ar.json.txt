@@ -1317,6 +1317,11 @@
 	"id":-1191356293,
 	"idString":"AD_HAS_PROBLEM_LOADING_VIDEO",
 	"text":"حدث خطأ"
+},
+{
+	"id":-171408670,
+	"idString":"OPEN_CARD",
+	"text":"إظهار الأوراق"
 }
 
 ]

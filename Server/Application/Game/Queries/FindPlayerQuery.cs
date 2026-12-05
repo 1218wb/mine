@@ -1,4 +1,5 @@
 ﻿using Basis.Data.Models;
+using Engine.Database;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -21,8 +22,9 @@ namespace Application.Game.Queries
 			var mySql = Engine.Database.Driver.GetSession("Game") as Engine.Database.Sessions.MySql;
 			var command = mySql.CreateCommand();
 
-			command.CommandText = $@"SELECT id, accountKey, nickName, money, ruby, lv, exp, lgTier, lgScore, lgScoreTime, lgTier2, lgScore2, lgScoreTime2, lgReward FROM players
-                                            WHERE accountKey='{i_AccountKey}'";
+			command.SetSql(@"SELECT id, accountKey, nickName, money, ruby, lv, exp, lgTier, lgScore, lgScoreTime, lgTier2, lgScore2, lgScoreTime2, lgReward FROM players
+                                            WHERE accountKey=@accountKey")
+				.AddStr("@accountKey", i_AccountKey);
 
 			using (var reader = command.ExecuteReader())
 			{

@@ -83,6 +83,7 @@ namespace Application.Game
 			RoomServer.Api.RoomSpendMoney = RoomCallbacks.OnRoomSpendMoney;
 			RoomServer.Api.OnRoomLose = RoomCallbacks.OnRoomLose;
 			RoomServer.Api.OnRoomWin = RoomCallbacks.OnRoomWin;
+			RoomServer.Api.OnRoomRefund = RoomCallbacks.OnRoomRefund;
 
 			League.Api.NotifyPlayersSettlementBeginEnd = LeagueCallbacks.OnNotifyPlayersSettlementBeginEnd;
 			League.Api.LeagueCollectPlayers = LeagueCallbacks.OnLeagueCollectPlayers;

@@ -12,7 +12,6 @@ namespace RoomServer.HoldemLogic
 		private bool[] eligible;
 		private long size;
 		private string name;
-		private int eligibleCount;
 
 		public long Size
 		{
@@ -28,6 +27,22 @@ namespace RoomServer.HoldemLogic
 
 		public bool[] Eligible { get { return this.eligible; } }
 
+		/// <summary>
+		/// 자격자 수. 자격 배열에서 직접 센다.
+		/// (기존: eligibleCount를 따로 관리했는데 RemovePlayer가 원래 자격이 없던 사람도 빼서 값이 틀어졌다.)
+		/// </summary>
+		public int EligibleCount
+		{
+			get
+			{
+				int cnt = 0;
+				for (int i = 0; i < eligible.Length; i++)
+					if (eligible[i])
+						cnt++;
+				return cnt;
+			}
+		}
+
 		public Pot(string potName, Worker[] players)
 		{
 			this.players = players;
@@ -35,21 +50,18 @@ namespace RoomServer.HoldemLogic
 			eligible = new bool[players.Length];
 
 			size = 0;
-			eligibleCount = 0;
 			name = potName;
 		}
 
 		public void AddPlayer(int playerIdx, long amount)
 		{
 			eligible[playerIdx] = true;
-			eligibleCount++;
 			size += amount;
 		}
 
 		public void RemovePlayer(int playerIdx)
 		{
 			eligible[playerIdx] = false;
-			eligibleCount--;
 		}
 
 		public void Add(long amount)
@@ -57,83 +69,73 @@ namespace RoomServer.HoldemLogic
 			size += amount;
 		}
 
-		public void GetWinners(uint[] handStrengths, List<Winner> winners, long baseChips)
+		/// <summary>
+		/// 이 팟의 승자를 정하고 지급한다.
+		/// 스플릿: 몫은 내림, 남는 칩은 oddChipOrder(버튼 왼쪽부터의 Worker 인덱스 순서) 기준으로 앞의 승자부터 1칩씩.
+		/// (기존: 몫을 올림하고 baseChips 단위로 다시 올려 칩이 생겼다. 예: 1,050 → 600+600)
+		/// </summary>
+		public void GetWinners(uint[] handStrengths, List<Winner> winners, int[] oddChipOrder)
 		{
-			//if there's only 1 player who can win this pot, just give him the money
-			if (eligibleCount == 1)
-			{
-				for (int i = 0; i < eligible.Length; i++)
-					if (eligible[i])
-					{
-						winners.Add(new Winner(players[i].WorkerIdx, players[i].Name, name, size, handStrengths[i]));
-						players[i].Money += size;//pay the player
-						return;
-					}
+			if (size <= 0)
+				return;
 
-				throw new Exception("eligibleCount == 1 but no eligible players found!");
-			}
-
-			List<Worker> toPay = new List<Worker>();
+			List<int> toPay = new List<int>();
 			uint highest = uint.MinValue;
 
 			//Go through each player who showed down his hand
 			for (int player = 0; player < players.Length; player++)
 			{
 				//we only want players who are eligible to win this pot
-				if (eligible[player])
-				{
-					uint strength = handStrengths[player];
+				if (!eligible[player])
+					continue;
 
-					//if this player has the strongest hand so far, start
-					//a new list of people to pay with him being the first.
-					if (strength > highest)
-					{
-						highest = strength;
-						toPay.Clear();
-						toPay.Add(players[player]);
-					}
-					//if this player ties the strongest hand so far, add him
-					//to the current list of people to pay.
-					else if (strength == highest)
-					{
-						toPay.Add(players[player]);
-					}
+				uint strength = handStrengths[player];
+				if (toPay.Count == 0 || strength > highest)
+				{
+					highest = strength;
+					toPay.Clear();
+					toPay.Add(player);
+				}
+				else if (strength == highest)
+				{
+					toPay.Add(player);
 				}
 			}
 
 			if (toPay.Count == 0)
 			{
-				Debug.WriteLine("No winner!!");
+				// 자격자가 없는 팟은 PotManager가 만들지 않는다. 여기 오면 로직 오류.
+				Debug.WriteLine("No winner!! pot=" + name + " size=" + size);
 				return;
 			}
 
 			//if only 1 player won this hand, give him the whole thing
 			if (toPay.Count == 1)
 			{
-				winners.Add(new Winner(toPay[0].WorkerIdx, toPay[0].Name, name, size, handStrengths[toPay[0].WorkerIdx]));
-				toPay[0].Money += size;
+				int w = toPay[0];
+				winners.Add(new Winner(players[w].WorkerIdx, players[w].Name, name, size, handStrengths[w]));
+				players[w].Money += size;
 				return;
 			}
 
-			//if we have multiple winners, then this pot needs to be split
-			//long splitAmt = Math.Round(size / (double)toPay.Count, 2, MidpointRounding.AwayFromZero);
-			//long splitAmt = (long)Math.Round(size / (double)toPay.Count, 0, MidpointRounding.AwayFromZero);
-			long splitAmt = size / toPay.Count;
-
-			// 소수점 발생시 올림해준다.
-			if (size % toPay.Count > 0)
-				splitAmt += 1;
-
-			// Base값(BB를 10승수로 절삭한 값)으로 안 나눠지는 경우 올림해 준다.
-			if (splitAmt % baseChips > 0)
-				splitAmt = splitAmt - (splitAmt % baseChips) + baseChips;
-
-			//pay each player their portion of the pot.
-			foreach (Worker player in toPay)
+			// 남는 칩 순서: 버튼 왼쪽 첫 승자부터
+			if (oddChipOrder != null)
 			{
-				winners.Add(new Winner(player.WorkerIdx, player.Name, name, splitAmt, handStrengths[player.WorkerIdx]));
-				player.Money += splitAmt;
+				toPay.Sort((a, b) => Array.IndexOf(oddChipOrder, a).CompareTo(Array.IndexOf(oddChipOrder, b)));
 			}
+
+			long share = size / toPay.Count;
+			long remainder = size % toPay.Count;
+			long paid = 0;
+			for (int k = 0; k < toPay.Count; k++)
+			{
+				int w = toPay[k];
+				long amt = share + (k < remainder ? 1 : 0);
+				winners.Add(new Winner(players[w].WorkerIdx, players[w].Name, name, amt, handStrengths[w]));
+				players[w].Money += amt;
+				paid += amt;
+			}
+			Debug.Assert(paid == size, "Split payout mismatch");
 		}
 	}
 }

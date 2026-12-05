@@ -1462,7 +1462,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 60, y: 80}
+  m_Size: {x: 80, y: 80}
   m_EdgeRadius: 0
 --- !u!114 &114807235483727158
 MonoBehaviour:
@@ -1873,7 +1873,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 60, y: 80}
+  m_Size: {x: 80, y: 80}
   m_EdgeRadius: 0
 --- !u!114 &114033842270296376
 MonoBehaviour:

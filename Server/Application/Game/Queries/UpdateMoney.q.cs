@@ -1,4 +1,5 @@
 ﻿using Basis.Data.Models;
+using Engine.Database;
 using Engine.Framework;
 using MySql.Data.MySqlClient;
 using System;
@@ -23,6 +24,8 @@ namespace Application.Game.Queries
 		public int i_PersonalMailCntDelta = 0;
 		public DateTime i_FreeGiftTime = new DateTime(0);
 		public int i_PurchasingId = -1;
+		public DateTime? i_RequireFreeGiftTimeBefore = null; // 지정 시 'FreeGiftTime <= 값'일 때만 갱신, 아니면 ItsNotTheTime 예외
+		public string i_RequireGMailStatusJ = null; // 지정 시 'GMailStatusJ = 값'일 때만 갱신(낙관적 잠금), 아니면 AlreadyAccepted 예외
 
 		//public long o_moneyResult;
 		//public int o_error = 1; // unknown error
@@ -48,17 +51,20 @@ namespace Application.Game.Queries
 
 			if (i_CntStatsJ != null)
 			{
-				sb.Append(" HandCntStatsJ='"); sb.Append(i_CntStatsJ); sb.Append("',");
+				sb.Append(" HandCntStatsJ=@cntStatsJ,");
+				command.AddStr("@cntStatsJ", i_CntStatsJ);
 				doExec = true;
 			}
 			if (i_MaxStatsJ != null)
 			{
-				sb.Append(" HandMaxStatsJ='"); sb.Append(i_MaxStatsJ); sb.Append("',");
+				sb.Append(" HandMaxStatsJ=@maxStatsJ,");
+				command.AddStr("@maxStatsJ", i_MaxStatsJ);
 				doExec = true;
 			}
 			if(i_GMailStatusJ != null)
 			{
-				sb.Append(" GMailStatusJ='"); sb.Append(i_GMailStatusJ); sb.Append("',");
+				sb.Append(" GMailStatusJ=@gmailStatusJ,");
+				command.AddStr("@gmailStatusJ", i_GMailStatusJ);
 				doExec = true;
 			}
 			if(i_PersonalMailCntDelta != 0)
@@ -78,6 +84,18 @@ namespace Application.Game.Queries
 
 			sb.Append(" WHERE id=");	sb.Append(i_PlayerUid.ToString());
 
+			// 조건부 갱신: DB의 FreeGiftTime이 이 시각 이하일 때만 (시간보상 중복 수령 방지)
+			if (i_RequireFreeGiftTimeBefore.HasValue)
+			{
+				sb.Append(" AND FreeGiftTime<=@freeGiftCond");
+				command.AddParam("@freeGiftCond", i_RequireFreeGiftTimeBefore.Value);
+			}
+			if (i_RequireGMailStatusJ != null)
+			{
+				sb.Append(" AND GMailStatusJ=@gmailStatusCond");
+				command.AddStr("@gmailStatusCond", i_RequireGMailStatusJ);
+			}
+
 			command.CommandText = sb.ToString();
 #if DEBUG
 			Debug.WriteLine("SQL: " + command.CommandText);
@@ -86,6 +104,16 @@ namespace Application.Game.Queries
 			if (ret == 1)
 			{
 				//o_error = 0; // success
+			}
+			else if (i_RequireFreeGiftTimeBefore.HasValue)
+			{
+				// 다른 요청이 먼저 수령함
+				throw new GameException((int)Protocol.ErrorCode.ItsNotTheTime, "Time rewards already collected.");
+			}
+			else if (i_RequireGMailStatusJ != null)
+			{
+				// 다른 요청이 먼저 전체메일 상태를 바꿈(이미 수령)
+				throw new GameException((int)Protocol.ErrorCode.AlreadyAccepted, "Global mail status changed.");
 			}
 			else
 			{

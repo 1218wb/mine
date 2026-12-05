@@ -98,7 +98,9 @@ public partial class NetworkManager {
 				result.Seek(0, SeekOrigin.Begin);
                 readBytes += blockSize;
 
-				Debug.Log("[Recv Packet Size] Raw:" + I18N.Number(blockSize) + " Decompresssed:" + I18N.Number(result.Length));
+				// 수신 스레드에서 패킷마다 호출되므로 라이브 빌드에서는 끈다.
+				if (!FrApplication.IsLiveMode)
+					Debug.Log("[Recv Packet Size] Raw:" + I18N.Number(blockSize) + " Decompresssed:" + I18N.Number(result.Length));
 
 				OnRead(result);
             }
@@ -123,7 +125,8 @@ public partial class NetworkManager {
 
                 int pid = BitConverter.ToInt32(buffer, offset + 4);
                 int seq = BitConverter.ToInt32(buffer, offset + 8);
-				Debug.Log("tcp pid:" + pid);
+				if (!FrApplication.IsLiveMode)
+					Debug.Log("tcp pid:" + pid);
 				MemoryStream msg = new MemoryStream(buffer, offset + headerSize, size - headerSize, true, true);
                 offset += size;
 

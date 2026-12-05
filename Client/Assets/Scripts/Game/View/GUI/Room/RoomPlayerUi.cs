@@ -638,10 +638,54 @@ namespace Game.View.GUI
 			}));
 		}
 
+		// [폴리싱 B5/#16] 턴 타이머 임박 경고.
+		// Timer_1 스프라이트는 무지개 그라디언트가 텍스처 자체에 들어 있어 tint(곱하기)만으로는 단색 링이 되지 않는다.
+		// 그래서 평상시 표시는 그대로 두고, 남은 시간이 약 3초 이하일 때만 빨강 tint + 맥동(스케일)으로 경고한다.
+		// 단색 링(금/녹)은 단색(흰색) 링 스프라이트가 추가돼야 가능하다(아트 작업, 보고서 참고).
+		// 임시 가정: SetTimer(f)의 f는 남은 비율(1→0)이고, 3초 기준 비율은 액션 타이머 길이
+		//          (ActionTimeoutForCl - ActionPortraitTurningTimeout = 9.5초) 기준으로 계산한다.
+		//          바이인 대기 타이머(전체 ActionTimeoutForCl)에도 같은 비율이 적용되어 약 3.2초부터 경고가 시작된다.
+		const float TimerWarningSeconds = 3f;
+		const float TimerPulsePerSec = 2.5f;		// 맥동 속도(PingPong 기준)
+		const float TimerPulseScale = 0.06f;		// 맥동 시 최대 확대 비율
+		static readonly Color TimerWarningColor = new Color(1f, 0.25f, 0.2f, 1f);
+		bool _timerWarning;
+		Color _timerBaseColor = Color.white;
+		Vector3 _timerBaseScale = Vector3.one;
+
 		public void SetTimer(float f)
 		{
 			_timer.fillAmount = f;
 			_timer1.fillAmount = f;
+			updateTimerWarning(f);
+		}
+
+		void updateTimerWarning(float f)
+		{
+			float warningRate = TimerWarningSeconds / (GameConst.ActionTimeoutForCl - GameConst.ActionPortraitTurningTimeout);
+			bool warning = f > 0 && f <= warningRate;
+
+			if (!warning)
+			{
+				if (_timerWarning)
+				{
+					_timerWarning = false;
+					_timer.color = _timerBaseColor;
+					_timer.transform.localScale = _timerBaseScale;
+				}
+				return;
+			}
+
+			if (!_timerWarning)
+			{
+				_timerWarning = true;
+				_timerBaseColor = _timer.color;
+				_timerBaseScale = _timer.transform.localScale;
+			}
+
+			float pulse = Mathf.PingPong(Time.time * TimerPulsePerSec * 2f, 1f);	// 0..1 반복
+			_timer.color = Color.Lerp(_timerBaseColor, TimerWarningColor, 0.6f + 0.4f * pulse);
+			_timer.transform.localScale = _timerBaseScale * (1f + TimerPulseScale * pulse);
 		}
 
 		public void StartPortraitTurningAnim()

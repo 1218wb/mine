@@ -26,8 +26,34 @@ namespace Application.Game.Entities
 		protected override void OnException(Exception e)
 		{
 			Console.WriteLine(e);
-			//--Logger.Ins.WriteError(e.Message);
-			Api.ReturnError(Client, ErrorCode.Fail);
+			try
+			{
+				Logger.Instance.WriteError($"UserTask.OnException pid:{Player?.Id} {e}");
+			}
+			catch { } // 로거가 닫힌 상태(CompleteAdding 이후)면 무시
+
+			// 응답 대기(BeginResponse) 중 예외가 나면 WillResponse가 true로 남아 룸 알림이 무한히 쌓인다.
+			// 오류 응답을 먼저 보내고 대기 상태를 해제해 쌓인 알림을 흘려보낸다.
+			try
+			{
+				Api.ReturnError(Client, ErrorCode.Fail);
+			}
+			finally
+			{
+				if (WillResponse)
+				{
+					try
+					{
+						EndResponse();
+					}
+					catch (Exception e2)
+					{
+						Console.WriteLine(e2);
+						WillResponse = false;
+						NotiQueue.Clear();
+					}
+				}
+			}
 		}
 
 		public void OnError(int errorCode, string errorDesc, string stackInfo)
@@ -350,13 +376,73 @@ namespace Application.Game.Entities
 			}
 		}
 
-		void ReEnterRoom(Protocol.Actions.EnterRoom enterRoom, Action<RoomRequest_Enter> cb)
+		/// <summary>
+		/// 재접속 입장 요청의 입력값 검증. 실패하면 ErrorCode를 반환하고 룸 레이어로 요청을 보내지 않는다.
+		/// - StageId: StageCDB에 있어야 하고, Live에서는 MaxStage 이하여야 한다(EnterRoom과 동일).
+		/// - RoomUid: 0(새로 찾기)이거나 해당 스테이지의 룸이어야 한다. 개발자 룸(1~9999)은 Live에서 거부.
+		/// </summary>
+		Protocol.ErrorCode ValidateReEnterRoom(Protocol.Actions.EnterRoom enterRoom, out StageDef stageDef)
+		{
+			stageDef = null;
+			if (enterRoom == null)
+				return Protocol.ErrorCode.InvalidRequest;
+
+			stageDef = StageCDB.Instance.FindDef(enterRoom.StageId);
+			if (stageDef == null)
+				return Protocol.ErrorCode.InvalidId;
+
+			bool isLive = Engine.Framework.Api.ServiceType == ServiceTypes.Live;
+			if (isLive && enterRoom.StageId > MiscCDB.Instance.MaxStage)
+				return Protocol.ErrorCode.InvalidId;
+
+			int roomUid = enterRoom.RoomUid;
+			if (roomUid < 0)
+				return Protocol.ErrorCode.RoomNotFound;
+			if (roomUid > 0)
+			{
+				if (roomUid < 10000)
+				{
+					// 개발자 전용 룸
+					if (isLive)
+						return Protocol.ErrorCode.RoomNotFound;
+				}
+				else if (roomUid / 10000 != enterRoom.StageId)
+				{
+					// 다른 스테이지의 룸으로 들어가 스테이지 제한·바이인 규칙을 우회하지 못하게 한다.
+					return Protocol.ErrorCode.RoomNotFound;
+				}
+			}
+			return Protocol.ErrorCode.None;
+		}
+
+		/// <summary>
+		/// 재접속 바이인 계산. 클라가 보낸 BuyIn을 그대로 쓰지 않고 스테이지 Min/Max와 보유 머니(서버 값)로 제한한다.
+		/// 정상 재접속(룸에 RoomUser가 남아 있음)이면 Room.addNewUser가 BuyIn을 쓰지 않으므로 영향이 없고,
+		/// 룸에 기록이 없어 새로 앉게 되는 경우에도 보유 머니보다 큰 칩으로 앉지 못한다.
+		/// [임시 가정] 보유 머니가 MinBuyIn보다 적으면 보유 머니만큼만 전달한다(정상 재접속을 막지 않기 위함).
+		///            새로 앉는 경우의 MinBuyIn 미만 거부는 Room.addNewUser 쪽에서 해야 한다(Room 담당에게 넘김).
+		/// </summary>
+		long CalcSafeReEnterBuyIn(long clientBuyIn, StageDef stageDef)
+		{
+			long buyIn = clientBuyIn;
+			if (buyIn < stageDef.MinBuyIn)
+				buyIn = stageDef.MinBuyIn;
+			if (stageDef.MaxBuyIn > 0 && stageDef.MaxBuyIn >= stageDef.MinBuyIn && buyIn > stageDef.MaxBuyIn)
+				buyIn = stageDef.MaxBuyIn;
+			if (buyIn > this.Player.Money)
+				buyIn = this.Player.Money;
+			if (buyIn < 0)
+				buyIn = 0;
+			return buyIn;
+		}
+
+		void ReEnterRoom(Protocol.Actions.EnterRoom enterRoom, StageDef stageDef, Action<RoomRequest_Enter> cb)
 		{
 			PlayerProfile profile = JsonConvert.DeserializeObject<PlayerProfile>(this.Player.ProfileJ);
 			RoomRequest_Enter rr = new RoomRequest_Enter();
 			rr.i_PlayerUid = this.Player.Id;
 			rr.i_PlayerMoney = this.Player.Money;
-			rr.i_BuyIn = enterRoom.BuyIn;
+			rr.i_BuyIn = CalcSafeReEnterBuyIn(enterRoom.BuyIn, stageDef);
 			rr.i_AutoReBuy = enterRoom.AutoReBuy;
 			rr.i_AutoTopOff = enterRoom.AutoTopOff;
 			rr.i_Nickname = this.Player.Nickname;

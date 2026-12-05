@@ -43,10 +43,20 @@ namespace Game.View.GUI
 
 			_listView.Init(_sortedShopDefs.Count, onUpdateShopEntryUi, null, onClickShopEntryUi, false);
 
+			// 치트 구매·결제 에러 테스트 UI는 개발자 옵션을 켰을 때만 보인다(룸 개발자 패널과 같은 기준).
+			bool showDevUi = FrontInfo.DevOptionEnabled;
+			if (!showDevUi)
+				_useCheatPurchase = false;
+			_cheatPurchaseBt.SetActiveEx(showDevUi);
+			if (_errorTestValue)
+				_errorTestValue.SetActiveEx(showDevUi);
+
 			if (_errorTestPopupList)
 			{
+				// 목록의 부모(Pivot/ErrorTest)에 "Error Test" 라벨과 버튼이 함께 있으므로 묶음째 숨긴다.
+				_errorTestPopupList.transform.parent.gameObject.SetActive(showDevUi);
 				_errorTestPopupList.Clear();
-				_errorTestPopupList.SetActiveEx(PurchaseManager.Instance.ErrorTestValueList.Length > 0);
+				_errorTestPopupList.SetActiveEx(showDevUi && PurchaseManager.Instance.ErrorTestValueList.Length > 0);
 				foreach (string s in PurchaseManager.Instance.ErrorTestValueList)
 					_errorTestPopupList.AddItem(s);
 				_errorTestPopupList.value = PurchaseManager.Instance.ErrorTestValue;

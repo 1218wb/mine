@@ -1,4 +1,5 @@
 ﻿using Basis.Data.Models;
+using Engine.Database;
 using MySql.Data.MySqlClient;
 using Newtonsoft.Json;
 using System;
@@ -43,7 +44,13 @@ namespace Application.Game.Queries
 
 			
 			// 새 구매상태 생성
-			command.CommandText = $@"INSERT INTO purchases(PlayerId, MarketType, ShopId, ProductId, State, LgTier, BeginTime) VALUES ({i_PlayerId}, {i_MarketType}, {i_ShopId}, '{i_ProductId}', {i_State}, {i_LgTier}, CURRENT_TIMESTAMP)";
+			command.SetSql("INSERT INTO purchases(PlayerId, MarketType, ShopId, ProductId, State, LgTier, BeginTime) VALUES (@playerId, @marketType, @shopId, @productId, @state, @lgTier, CURRENT_TIMESTAMP)")
+				.AddParam("@playerId", i_PlayerId)
+				.AddParam("@marketType", i_MarketType)
+				.AddParam("@shopId", i_ShopId)
+				.AddStr("@productId", i_ProductId)
+				.AddParam("@state", i_State)
+				.AddParam("@lgTier", i_LgTier);
 			int ret = command.ExecuteNonQuery();
 			if (ret != 1)
 			{
@@ -56,9 +63,9 @@ namespace Application.Game.Queries
 			// Player 테이블에도 구매중인 ID 추가 (로그인시 구매중 여부 빠른 액세스)
 
 			if(i_ForceBegin)
-				command.CommandText = $@"UPDATE Players SET PurchasingId={o_PurchaseId} WHERE id={i_PlayerId}";
+				command.SetSql($@"UPDATE Players SET PurchasingId={o_PurchaseId} WHERE id={i_PlayerId}");
 			else
-				command.CommandText = $@"UPDATE Players SET PurchasingId={o_PurchaseId} WHERE id={i_PlayerId} AND PurchasingId=0";
+				command.SetSql($@"UPDATE Players SET PurchasingId={o_PurchaseId} WHERE id={i_PlayerId} AND PurchasingId=0");
 
 			ret = command.ExecuteNonQuery();
 			if (ret != 1)

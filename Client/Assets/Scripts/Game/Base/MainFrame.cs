@@ -469,7 +469,8 @@ public partial class MainFrame : MonoBehaviour {
 		//}
 #endif
 
-		UnityEngine.Random.InitState(DateTime.Today.Millisecond);
+		// DateTime.Today는 자정 시각이라 Millisecond가 항상 0 → 연출 랜덤이 매번 같았다. 현재 시각 Tick으로 시드를 준다.
+		UnityEngine.Random.InitState(unchecked((int)DateTime.Now.Ticks));
 
 		//// TitleScene이 아니거나 활성화된 SceneConfig가 없으면 Online모드 확정하고 지금 GameLogic을 생성한다.
 		//if (!FrontInfo.HasSetOnlineMode() && FrUtil.CanStartOfflineMode())

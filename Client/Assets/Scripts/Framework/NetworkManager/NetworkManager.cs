@@ -593,8 +593,10 @@ public partial class NetworkManager : MonoBehaviour
 		set
 		{
 			_keepAliveEnabled = value;
+			// 기존 코드는 value 대신 MonoBehaviour.enabled를 보고 있어서 끌 때도 룸용 값이 적용됐다. value 기준으로 수정.
+			// 참고: Tcp.SetKeepAlive()는 현재 실제 소켓 옵션을 적용하지 않는다(IOControl 주석 처리, 사유는 SetKeepAlive 주석 참고).
 			if (_tcp != null)
-				_tcp.SetKeepAlive(enabled ? Tcp.KeepAliveSecs : Tcp.KeepAliveSecsDefault);
+				_tcp.SetKeepAlive(value ? Tcp.KeepAliveSecs : Tcp.KeepAliveSecsDefault);
 		}
 	}
 	

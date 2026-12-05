@@ -33,7 +33,10 @@ namespace RoomServer
 		public DateTime kickTime;
 		public bool AutoReBuy;
 		public bool AutoTopOff;
-		public int AutoFoldCount; // 유저 방치로 클라에서 자동 폴드를 한 횟수
+		// 연속 자동 액션 횟수(R10): 클라 자동 체크·폴드(i_IsAuto) + 서버 액션 타임아웃.
+		// 직접 액션하면 0으로 리셋. MiscCDB.AutoFoldMaxCount 이상이면 핸드 종료 시 퇴장(kickoutifAutoFoldIsMax).
+		// (기존: 클라 자동 폴드만 세고 리셋 없이 누적, 서버 타임아웃은 즉시 강퇴)
+		public int AutoFoldCount;
 		public RoomUser()
 		{
 			SeatIdx = -1;

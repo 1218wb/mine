@@ -15,8 +15,8 @@ MonoBehaviour:
   material: {fileID: 2100000, guid: fd4e9095a6c9fa34581034a76cae1040, type: 2}
   mSprites:
   - name: ActionBtPre_Arm_C
-    x: 1062
-    y: 1943
+    x: 1204
+    y: 833
     width: 39
     height: 10
     borderLeft: 19
@@ -28,8 +28,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionBtPre_Arm_F
-    x: 800
-    y: 1352
+    x: 1114
+    y: 880
     width: 39
     height: 10
     borderLeft: 19
@@ -41,8 +41,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionBtPre_Arm_R
-    x: 1043
-    y: 1801
+    x: 1112
+    y: 815
     width: 39
     height: 10
     borderLeft: 19
@@ -54,8 +54,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionBtPre_Frame_C
-    x: 1176
-    y: 1829
+    x: 820
+    y: 915
     width: 39
     height: 10
     borderLeft: 19
@@ -67,8 +67,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionBtPre_Frame_F
-    x: 905
-    y: 1562
+    x: 671
+    y: 740
     width: 39
     height: 10
     borderLeft: 19
@@ -80,8 +80,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionBtPre_Frame_R
-    x: 977
-    y: 1783
+    x: 1204
+    y: 844
     width: 39
     height: 10
     borderLeft: 19
@@ -93,8 +93,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionBtPre_Frame_T
-    x: 905
-    y: 1574
+    x: 1165
+    y: 912
     width: 39
     height: 10
     borderLeft: 19
@@ -106,8 +106,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_C_1
-    x: 621
-    y: 1839
+    x: 826
+    y: 502
     width: 35
     height: 35
     borderLeft: 15
@@ -119,8 +119,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_F_1
-    x: 772
-    y: 1614
+    x: 1045
+    y: 692
     width: 35
     height: 35
     borderLeft: 15
@@ -132,8 +132,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_Frame_C
-    x: 647
-    y: 1603
+    x: 961
+    y: 855
     width: 87
     height: 82
     borderLeft: 40
@@ -145,8 +145,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 0
   - name: ActionButton_Frame_C_1
-    x: 1133
-    y: 1869
+    x: 1257
+    y: 941
     width: 41
     height: 41
     borderLeft: 15
@@ -158,8 +158,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_Frame_F
-    x: 647
-    y: 1966
+    x: 897
+    y: 755
     width: 87
     height: 82
     borderLeft: 40
@@ -171,8 +171,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 0
   - name: ActionButton_Frame_F_1
-    x: 1107
-    y: 1912
+    x: 1245
+    y: 983
     width: 41
     height: 41
     borderLeft: 15
@@ -184,8 +184,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_Frame_R
-    x: 594
-    y: 1687
+    x: 811
+    y: 664
     width: 88
     height: 82
     borderLeft: 40
@@ -197,8 +197,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 0
   - name: ActionButton_Frame_R_1
-    x: 1150
-    y: 1912
+    x: 1215
+    y: 934
     width: 41
     height: 41
     borderLeft: 15
@@ -210,8 +210,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_Frame_S
-    x: 621
-    y: 1876
+    x: 993
+    y: 942
     width: 87
     height: 82
     borderLeft: 0
@@ -223,8 +223,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 0
   - name: ActionButton_Frame_S_1
-    x: 1167
-    y: 1783
+    x: 476
+    y: 505
     width: 41
     height: 41
     borderLeft: 15
@@ -236,8 +236,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_Frame_T_1
-    x: 1133
-    y: 1826
+    x: 434
+    y: 505
     width: 41
     height: 41
     borderLeft: 15
@@ -249,8 +249,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_R_1
-    x: 1167
-    y: 1746
+    x: 877
+    y: 548
     width: 35
     height: 35
     borderLeft: 15
@@ -262,8 +262,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_S_1
-    x: 727
-    y: 1495
+    x: 1200
+    y: 764
     width: 35
     height: 35
     borderLeft: 15
@@ -275,8 +275,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_T_1
-    x: 1176
-    y: 1875
+    x: 1236
+    y: 764
     width: 35
     height: 35
     borderLeft: 15
@@ -288,8 +288,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_V_1
-    x: 627
-    y: 1202
+    x: 1204
+    y: 855
     width: 35
     height: 35
     borderLeft: 15
@@ -301,8 +301,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ActionButton_V_2
-    x: 764
-    y: 1495
+    x: 1240
+    y: 855
     width: 35
     height: 35
     borderLeft: 0
@@ -314,8 +314,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Arrow
-    x: 1107
-    y: 1880
+    x: 972
+    y: 246
     width: 24
     height: 30
     borderLeft: 0
@@ -327,8 +327,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 1
   - name: Arrow_Sit
-    x: 1091
-    y: 1815
+    x: 1163
+    y: 833
     width: 40
     height: 57
     borderLeft: 0
@@ -340,8 +340,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 1
   - name: Avartar
-    x: 1043
-    y: 1813
+    x: 1084
+    y: 411
     width: 46
     height: 59
     borderLeft: 0
@@ -353,8 +353,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 0
   - name: Avatar_GoldS_Frame
-    x: 226
-    y: 1093
+    x: 434
+    y: 756
     width: 136
     height: 138
     borderLeft: 0
@@ -366,8 +366,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 0
   - name: BG_Frame
-    x: 441
-    y: 1273
+    x: 585
+    y: 902
     width: 122
     height: 122
     borderLeft: 0
@@ -379,8 +379,8 @@ MonoBehaviour:
     paddingTop: 6
     paddingBottom: 0
   - name: Btn_Blue_Glow_2
-    x: 914
-    y: 1840
+    x: 983
+    y: 686
     width: 61
     height: 68
     borderLeft: 0
@@ -392,8 +392,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Btn_DetailInfo
-    x: 1194
-    y: 1955
+    x: 1249
+    y: 819
     width: 34
     height: 35
     borderLeft: 0
@@ -405,8 +405,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Btn_GW_Flag
-    x: 618
-    y: 1555
+    x: 809
+    y: 219
     width: 16
     height: 24
     borderLeft: 8
@@ -418,8 +418,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_-
-    x: 871
-    y: 1715
+    x: 972
+    y: 277
     width: 60
     height: 60
     borderLeft: 0
@@ -431,8 +431,8 @@ MonoBehaviour:
     paddingTop: 5
     paddingBottom: 0
   - name: Button_+
-    x: 901
-    y: 1988
+    x: 998
+    y: 216
     width: 60
     height: 60
     borderLeft: 0
@@ -444,8 +444,8 @@ MonoBehaviour:
     paddingTop: 5
     paddingBottom: 0
   - name: Button_Blue
-    x: 1062
-    y: 1524
+    x: 650
+    y: 424
     width: 32
     height: 73
     borderLeft: 15
@@ -457,8 +457,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: button_Frame
-    x: 826
-    y: 1823
+    x: 772
+    y: 755
     width: 38
     height: 79
     borderLeft: 15
@@ -470,8 +470,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Green
-    x: 612
-    y: 1123
+    x: 1059
+    y: 218
     width: 32
     height: 73
     borderLeft: 15
@@ -483,8 +483,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_New
-    x: 727
-    y: 1532
+    x: 830
+    y: 174
     width: 82
     height: 69
     borderLeft: 30
@@ -496,8 +496,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_Blue
-    x: 817
-    y: 1979
+    x: 721
+    y: 314
     width: 82
     height: 69
     borderLeft: 30
@@ -509,8 +509,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_Gray
-    x: 820
-    y: 1364
+    x: 739
+    y: 502
     width: 86
     height: 73
     borderLeft: 35
@@ -522,8 +522,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_New_Gray85
-    x: 457
-    y: 1434
+    x: 597
+    y: 337
     width: 92
     height: 85
     borderLeft: 40
@@ -535,8 +535,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_New_GrayDown
-    x: 787
-    y: 1904
+    x: 778
+    y: 428
     width: 85
     height: 73
     borderLeft: 35
@@ -548,8 +548,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_New_Green
-    x: 736
-    y: 1651
+    x: 887
+    y: 314
     width: 82
     height: 69
     borderLeft: 0
@@ -561,8 +561,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_Green_Vertical
-    x: 652
-    y: 1368
+    x: 809
+    y: 244
     width: 82
     height: 69
     borderLeft: 30
@@ -574,8 +574,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_Orange
-    x: 736
-    y: 1368
+    x: 804
+    y: 314
     width: 82
     height: 69
     borderLeft: 30
@@ -587,8 +587,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_OrangeV
-    x: 736
-    y: 1979
+    x: 892
+    y: 244
     width: 79
     height: 69
     borderLeft: 30
@@ -600,8 +600,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_Red
-    x: 684
-    y: 1722
+    x: 791
+    y: 55
     width: 82
     height: 69
     borderLeft: 30
@@ -613,8 +613,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_New_V85
-    x: 457
-    y: 1521
+    x: 671
+    y: 751
     width: 100
     height: 83
     borderLeft: 40
@@ -626,8 +626,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 1
   - name: Button_New_Yellow_Vertical
-    x: 742
-    y: 1814
+    x: 900
+    y: 685
     width: 82
     height: 69
     borderLeft: 30
@@ -639,8 +639,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Button_Orange
-    x: 578
-    y: 1123
+    x: 1130
+    y: 473
     width: 32
     height: 73
     borderLeft: 15
@@ -652,8 +652,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Red
-    x: 1089
-    y: 1738
+    x: 1128
+    y: 547
     width: 32
     height: 73
     borderLeft: 15
@@ -665,8 +665,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Switch
-    x: 1126
-    y: 1514
+    x: 1084
+    y: 588
     width: 32
     height: 32
     borderLeft: 10
@@ -678,8 +678,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Switch_1
-    x: 1123
-    y: 1738
+    x: 1299
+    y: 951
     width: 32
     height: 32
     borderLeft: 10
@@ -691,8 +691,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Switch_2
-    x: 1089
-    y: 1650
+    x: 776
+    y: 281
     width: 32
     height: 32
     borderLeft: 0
@@ -704,8 +704,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Switch_3
-    x: 1096
-    y: 1582
+    x: 1276
+    y: 872
     width: 32
     height: 32
     borderLeft: 5
@@ -717,8 +717,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Button_Switch_4
-    x: 1096
-    y: 1548
+    x: 1296
+    y: 908
     width: 32
     height: 32
     borderLeft: 5
@@ -730,8 +730,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Card_Back
-    x: 435
-    y: 1771
+    x: 624
+    y: 587
     width: 97
     height: 152
     borderLeft: 0
@@ -743,8 +743,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 1
   - name: Card_Flash
-    x: 1020
-    y: 2008
+    x: 1287
+    y: 984
     width: 40
     height: 40
     borderLeft: 20
@@ -756,8 +756,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Card_Front
-    x: 477
-    y: 1117
+    x: 571
+    y: 740
     width: 99
     height: 154
     borderLeft: 0
@@ -769,8 +769,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 1
   - name: Chat
-    x: 578
-    y: 1198
+    x: 849
+    y: 8
     width: 47
     height: 39
     borderLeft: 0
@@ -782,8 +782,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 3
   - name: Chat_Manual
-    x: 305
-    y: 1234
+    x: 427
+    y: 3
     width: 45
     height: 25
     borderLeft: 0
@@ -795,8 +795,8 @@ MonoBehaviour:
     paddingTop: 11
     paddingBottom: 9
   - name: Chip_1
-    x: 968
-    y: 1714
+    x: 962
+    y: 400
     width: 61
     height: 61
     borderLeft: 0
@@ -808,8 +808,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: Chip_2
-    x: 905
-    y: 1652
+    x: 956
+    y: 462
     width: 61
     height: 61
     borderLeft: 0
@@ -821,8 +821,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: Chip_3
-    x: 943
-    y: 1925
+    x: 956
+    y: 524
     width: 61
     height: 61
     borderLeft: 0
@@ -834,8 +834,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: Chip_4
-    x: 1062
-    y: 1987
+    x: 1050
+    y: 815
     width: 61
     height: 61
     borderLeft: 0
@@ -847,8 +847,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: Chip_5
-    x: 914
-    y: 1777
+    x: 1045
+    y: 728
     width: 61
     height: 61
     borderLeft: 0
@@ -860,8 +860,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: Chip_6
-    x: 921
-    y: 1439
+    x: 970
+    y: 338
     width: 61
     height: 61
     borderLeft: 0
@@ -873,8 +873,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: circle-16
-    x: 543
-    y: 1401
+    x: 961
+    y: 838
     width: 16
     height: 16
     borderLeft: 8
@@ -886,8 +886,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: circle-24
-    x: 933
-    y: 1717
+    x: 624
+    y: 562
     width: 24
     height: 24
     borderLeft: 12
@@ -899,8 +899,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: circle-64
-    x: 905
-    y: 1586
+    x: 916
+    y: 122
     width: 64
     height: 64
     borderLeft: 32
@@ -912,8 +912,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Close
-    x: 659
-    y: 1793
+    x: 748
+    y: 125
     width: 81
     height: 81
     borderLeft: 0
@@ -925,8 +925,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 0
   - name: CloseBt
-    x: 1082
-    y: 1480
+    x: 830
+    y: 131
     width: 42
     height: 42
     borderLeft: 0
@@ -938,8 +938,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: Frame_Green
-    x: 1123
-    y: 1654
+    x: 1196
+    y: 711
     width: 28
     height: 28
     borderLeft: 10
@@ -951,8 +951,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Frame_Half_New
-    x: 785
-    y: 1239
+    x: 1114
+    y: 909
     width: 50
     height: 50
     borderLeft: 20
@@ -964,8 +964,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Frame_InputBlank
-    x: 1089
-    y: 1616
+    x: 1135
+    y: 660
     width: 32
     height: 32
     borderLeft: 15
@@ -977,8 +977,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Frame_New
-    x: 630
-    y: 1239
+    x: 1084
+    y: 621
     width: 50
     height: 50
     borderLeft: 25
@@ -990,8 +990,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Frame_Squre_New
-    x: 733
-    y: 1239
+    x: 1112
+    y: 826
     width: 50
     height: 50
     borderLeft: 10
@@ -1003,8 +1003,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Frame_Vertical_New
-    x: 578
-    y: 1239
+    x: 1146
+    y: 974
     width: 50
     height: 50
     borderLeft: 25
@@ -1016,8 +1016,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Friend_Tap
-    x: 504
-    y: 1681
+    x: 650
+    y: 498
     width: 88
     height: 88
     borderLeft: 0
@@ -1029,8 +1029,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 0
   - name: Friends
-    x: 534
-    y: 1836
+    x: 875
+    y: 838
     width: 85
     height: 87
     borderLeft: 0
@@ -1042,8 +1042,8 @@ MonoBehaviour:
     paddingTop: 5
     paddingBottom: 0
   - name: FriendsFunc_Facebook
-    x: 1041
-    y: 1874
+    x: 1049
+    y: 877
     width: 64
     height: 64
     borderLeft: 0
@@ -1055,8 +1055,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: FriendsFunc_Link
-    x: 768
-    y: 1757
+    x: 1084
+    y: 672
     width: 49
     height: 55
     borderLeft: 0
@@ -1068,8 +1068,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 5
   - name: FriendsFunc_Profile
-    x: 846
-    y: 1238
+    x: 981
+    y: 124
     width: 62
     height: 62
     borderLeft: 0
@@ -1081,8 +1081,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 1
   - name: FriendsFunc_Profile_1
-    x: 968
-    y: 1652
+    x: 1018
+    y: 464
     width: 60
     height: 60
     borderLeft: 0
@@ -1094,8 +1094,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: FriendsFunc_Profile_2
-    x: 736
-    y: 1603
+    x: 1134
+    y: 693
     width: 34
     height: 46
     borderLeft: 0
@@ -1107,8 +1107,8 @@ MonoBehaviour:
     paddingTop: 9
     paddingBottom: 9
   - name: FriendsFunc_Unfriend
-    x: 977
-    y: 1861
+    x: 1021
+    y: 623
     width: 62
     height: 62
     borderLeft: 0
@@ -1120,8 +1120,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 1
   - name: FriendsFunc_Unfriend_1
-    x: 846
-    y: 1302
+    x: 1018
+    y: 525
     width: 60
     height: 60
     borderLeft: 0
@@ -1133,8 +1133,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 2
   - name: FriendsFunc_Unfriend_2
-    x: 736
-    y: 1968
+    x: 820
+    y: 905
     width: 43
     height: 9
     borderLeft: 0
@@ -1146,8 +1146,8 @@ MonoBehaviour:
     paddingTop: 28
     paddingBottom: 27
   - name: Gauge_Bar
-    x: 943
-    y: 1910
+    x: 1146
+    y: 960
     width: 16
     height: 13
     borderLeft: 8
@@ -1159,8 +1159,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gauge_Bar_Blue
-    x: 457
-    y: 1419
+    x: 597
+    y: 259
     width: 98
     height: 13
     borderLeft: 0
@@ -1172,8 +1172,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gauge_Button
-    x: 534
-    y: 1771
+    x: 597
+    y: 273
     width: 123
     height: 63
     borderLeft: 0
@@ -1185,8 +1185,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 0
   - name: Gauge_Button_V
-    x: 435
-    y: 1606
+    x: 529
+    y: 259
     width: 67
     height: 163
     borderLeft: 0
@@ -1198,8 +1198,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 0
   - name: Gauge_Foreground
-    x: 768
-    y: 1723
+    x: 1200
+    y: 800
     width: 48
     height: 32
     borderLeft: 20
@@ -1211,8 +1211,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gauge_Frame
-    x: 1020
-    y: 1993
+    x: 1155
+    y: 759
     width: 34
     height: 13
     borderLeft: 27
@@ -1224,8 +1224,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gauge_Frame_V
-    x: 1036
-    y: 1599
+    x: 569
+    y: 622
     width: 51
     height: 55
     borderLeft: 0
@@ -1237,8 +1237,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gauge_MainFrame
-    x: 226
-    y: 1018
+    x: 522
+    y: 9
     width: 268
     height: 73
     borderLeft: 130
@@ -1250,8 +1250,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gauge_MainFrame_V
-    x: 559
-    y: 1581
+    x: 820
+    y: 926
     width: 86
     height: 98
     borderLeft: 40
@@ -1263,8 +1263,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gift_Tap
-    x: 551
-    y: 1434
+    x: 739
+    y: 576
     width: 87
     height: 85
     borderLeft: 0
@@ -1276,8 +1276,8 @@ MonoBehaviour:
     paddingTop: 7
     paddingBottom: 0
   - name: Gold_Frame
-    x: 971
-    y: 1587
+    x: 916
+    y: 58
     width: 63
     height: 63
     borderLeft: 25
@@ -1289,8 +1289,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gold_Frame_1
-    x: 962
-    y: 1391
+    x: 914
+    y: 411
     width: 45
     height: 46
     borderLeft: 15
@@ -1302,8 +1302,8 @@ MonoBehaviour:
     paddingTop: 10
     paddingBottom: 7
   - name: GoldenChip
-    x: 908
-    y: 1310
+    x: 985
+    y: 790
     width: 64
     height: 64
     borderLeft: 0
@@ -1315,8 +1315,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gradation
-    x: 871
-    y: 1693
+    x: 776
+    y: 260
     width: 30
     height: 20
     borderLeft: 0
@@ -1328,8 +1328,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Gradian_New
-    x: 682
-    y: 1239
+    x: 1165
+    y: 923
     width: 49
     height: 50
     borderLeft: 5
@@ -1341,8 +1341,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Guide_bar
-    x: 862
-    y: 1502
+    x: 913
+    y: 187
     width: 84
     height: 56
     borderLeft: 30
@@ -1354,8 +1354,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Icon_Cam
-    x: 1031
-    y: 1737
+    x: 1032
+    y: 1
     width: 56
     height: 56
     borderLeft: 0
@@ -1367,8 +1367,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Icon_Edit
-    x: 1030
-    y: 1656
+    x: 974
+    y: 1
     width: 57
     height: 56
     borderLeft: 0
@@ -1380,8 +1380,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Infor_Bar
-    x: 226
-    y: 950
+    x: 671
+    y: 835
     width: 203
     height: 66
     borderLeft: 1
@@ -1393,8 +1393,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Invite_Tap
-    x: 557
-    y: 1960
+    x: 722
+    y: 662
     width: 88
     height: 88
     borderLeft: 0
@@ -1406,8 +1406,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 0
   - name: Label_Blind
-    x: 801
-    y: 1498
+    x: 1215
+    y: 909
     width: 44
     height: 24
     borderLeft: 0
@@ -1419,8 +1419,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 1
   - name: Label_Blue
-    x: 1089
-    y: 1684
+    x: 1168
+    y: 660
     width: 32
     height: 32
     borderLeft: 15
@@ -1432,8 +1432,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Label_Call
-    x: 557
-    y: 1926
+    x: 1161
+    y: 561
     width: 32
     height: 32
     borderLeft: 15
@@ -1445,8 +1445,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Label_Fold
-    x: 933
-    y: 1743
+    x: 1161
+    y: 594
     width: 32
     height: 32
     borderLeft: 15
@@ -1458,8 +1458,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Label_Raise
-    x: 820
-    y: 1653
+    x: 1135
+    y: 627
     width: 32
     height: 32
     borderLeft: 15
@@ -1471,8 +1471,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Line_Box
-    x: 1123
-    y: 1772
+    x: 748
+    y: 83
     width: 42
     height: 41
     borderLeft: 20
@@ -1484,8 +1484,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Line_Horizontal
-    x: 871
-    y: 1687
+    x: 1045
+    y: 687
     width: 30
     height: 4
     borderLeft: 5
@@ -1497,8 +1497,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Line_vertical
-    x: 841
-    y: 1318
+    x: 621
+    y: 633
     width: 2
     height: 44
     borderLeft: 0
@@ -1509,9 +1509,48 @@ MonoBehaviour:
     paddingRight: 0
     paddingTop: 0
     paddingBottom: 0
-  - name: Lobby_Bottom_Frame
+  - name: Lobby_AdReward_New
     x: 0
-    y: 810
+    y: 32
+    width: 173
+    height: 177
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 6
+    paddingRight: 5
+    paddingTop: 6
+    paddingBottom: 1
+  - name: Lobby_Badge_Gold
+    x: 434
+    y: 547
+    width: 189
+    height: 73
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 2
+    paddingRight: 1
+    paddingTop: 2
+    paddingBottom: 5
+  - name: Lobby_Badge_Red
+    x: 690
+    y: 410
+    width: 87
+    height: 87
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 1
+    paddingRight: 0
+    paddingTop: 1
+    paddingBottom: 0
+  - name: Lobby_Bottom_Frame
+    x: 522
+    y: 83
     width: 225
     height: 123
     borderLeft: 200
@@ -1523,8 +1562,8 @@ MonoBehaviour:
     paddingTop: 2
     paddingBottom: 0
   - name: Lobby_Bottom_Frame_1
-    x: 435
-    y: 1925
+    x: 529
+    y: 423
     width: 120
     height: 123
     borderLeft: 110
@@ -1535,9 +1574,22 @@ MonoBehaviour:
     paddingRight: 0
     paddingTop: 2
     paddingBottom: 0
+  - name: Lobby_Friends_New
+    x: 174
+    y: 29
+    width: 173
+    height: 177
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 6
+    paddingRight: 5
+    paddingTop: 6
+    paddingBottom: 1
   - name: Lobby_League_Frame
     x: 0
-    y: 1233
+    y: 210
     width: 303
     height: 293
     borderLeft: 0
@@ -1548,9 +1600,22 @@ MonoBehaviour:
     paddingRight: 23
     paddingTop: 0
     paddingBottom: 33
+  - name: Lobby_Mail_New
+    x: 348
+    y: 29
+    width: 173
+    height: 177
+    borderLeft: 0
+    borderRight: 0
+    borderTop: 0
+    borderBottom: 0
+    paddingLeft: 6
+    paddingRight: 5
+    paddingTop: 6
+    paddingBottom: 1
   - name: Lock
-    x: 305
-    y: 1261
+    x: 434
+    y: 621
     width: 134
     height: 134
     borderLeft: 0
@@ -1562,8 +1627,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: MarketingBM
-    x: 565
-    y: 1345
+    x: 811
+    y: 747
     width: 85
     height: 87
     borderLeft: 0
@@ -1575,8 +1640,8 @@ MonoBehaviour:
     paddingTop: 5
     paddingBottom: 0
   - name: Menu
-    x: 684
-    y: 1687
+    x: 985
+    y: 756
     width: 49
     height: 33
     borderLeft: 0
@@ -1588,8 +1653,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Menu_Exit
-    x: 504
-    y: 1621
+    x: 1079
+    y: 527
     width: 48
     height: 58
     borderLeft: 0
@@ -1601,8 +1666,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 3
   - name: Menu_Hand
-    x: 908
-    y: 1376
+    x: 569
+    y: 678
     width: 52
     height: 61
     borderLeft: 0
@@ -1614,8 +1679,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 2
   - name: Menu_New
-    x: 364
-    y: 1095
+    x: 791
+    y: 3
     width: 57
     height: 51
     borderLeft: 0
@@ -1627,8 +1692,8 @@ MonoBehaviour:
     paddingTop: 7
     paddingBottom: 6
   - name: Menu_Rateus
-    x: 1006
-    y: 1940
+    x: 721
+    y: 262
     width: 54
     height: 51
     borderLeft: 0
@@ -1640,8 +1705,8 @@ MonoBehaviour:
     paddingTop: 6
     paddingBottom: 7
   - name: Menu_Settings
-    x: 963
-    y: 1993
+    x: 1033
+    y: 292
     width: 55
     height: 55
     borderLeft: 0
@@ -1653,8 +1718,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 5
   - name: Menu_Shop
-    x: 559
-    y: 1523
+    x: 916
+    y: 1
     width: 57
     height: 56
     borderLeft: 0
@@ -1666,8 +1731,8 @@ MonoBehaviour:
     paddingTop: 5
     paddingBottom: 3
   - name: Menu_Support
-    x: 423
-    y: 1098
+    x: 1197
+    y: 976
     width: 47
     height: 48
     borderLeft: 0
@@ -1679,8 +1744,8 @@ MonoBehaviour:
     paddingTop: 7
     paddingBottom: 9
   - name: Misson_GaugeFrame
-    x: 1126
-    y: 1480
+    x: 690
+    y: 351
     width: 30
     height: 32
     borderLeft: 11
@@ -1692,8 +1757,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Option
-    x: 948
-    y: 1521
+    x: 980
+    y: 58
     width: 63
     height: 63
     borderLeft: 0
@@ -1705,8 +1770,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Patten_Clober
-    x: 1186
-    y: 1992
+    x: 1032
+    y: 348
     width: 56
     height: 56
     borderLeft: 0
@@ -1718,8 +1783,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 1
   - name: Patten_Diamond
-    x: 1125
-    y: 1990
+    x: 1024
+    y: 405
     width: 59
     height: 58
     borderLeft: 0
@@ -1731,8 +1796,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 1
   - name: Patten_Hart
-    x: 984
-    y: 1464
+    x: 1079
+    y: 471
     width: 50
     height: 55
     borderLeft: 0
@@ -1744,8 +1809,8 @@ MonoBehaviour:
     paddingTop: 4
     paddingBottom: 0
   - name: Patten_Spade
-    x: 1013
-    y: 1529
+    x: 1107
+    y: 758
     width: 47
     height: 56
     borderLeft: 0
@@ -1757,8 +1822,8 @@ MonoBehaviour:
     paddingTop: 3
     paddingBottom: 1
   - name: Point
-    x: 961
-    y: 1911
+    x: 1261
+    y: 892
     width: 12
     height: 12
     borderLeft: 6
@@ -1770,8 +1835,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Popup_BG
-    x: 811
-    y: 1524
+    x: 864
+    y: 412
     width: 49
     height: 125
     borderLeft: 10
@@ -1783,8 +1848,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Popup_BG_B
-    x: 820
-    y: 1687
+    x: 827
+    y: 538
     width: 49
     height: 125
     borderLeft: 10
@@ -1796,8 +1861,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Popup_Frame
-    x: 710
-    y: 1885
+    x: 877
+    y: 584
     width: 75
     height: 79
     borderLeft: 20
@@ -1809,8 +1874,8 @@ MonoBehaviour:
     paddingTop: 6
     paddingBottom: 0
   - name: PopUp_Frame_0_1
-    x: 457
-    y: 1403
+    x: 778
+    y: 413
     width: 84
     height: 14
     borderLeft: 0
@@ -1822,8 +1887,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Popup_Orange_tap
-    x: 871
-    y: 1777
+    x: 874
+    y: 48
     width: 41
     height: 125
     borderLeft: 15
@@ -1835,8 +1900,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Popup_tap
-    x: 862
-    y: 1560
+    x: 914
+    y: 458
     width: 41
     height: 125
     borderLeft: 15
@@ -1848,8 +1913,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Post
-    x: 640
-    y: 1493
+    x: 907
+    y: 938
     width: 85
     height: 86
     borderLeft: 0
@@ -1861,8 +1926,8 @@ MonoBehaviour:
     paddingTop: 5
     paddingBottom: 0
   - name: Pot_Bar
-    x: 1062
-    y: 1955
+    x: 953
+    y: 586
     width: 130
     height: 30
     borderLeft: 30
@@ -1874,8 +1939,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Raking_Mark_Adv
-    x: 565
-    y: 1318
+    x: 690
+    y: 384
     width: 271
     height: 25
     borderLeft: 30
@@ -1887,8 +1952,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Bar
-    x: 472
-    y: 1098
+    x: 1114
+    y: 891
     width: 146
     height: 17
     borderLeft: 5
@@ -1900,8 +1965,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Bar_1
-    x: 647
-    y: 1584
+    x: 900
+    y: 667
     width: 50
     height: 17
     borderLeft: 0
@@ -1913,8 +1978,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Bar_2
-    x: 504
-    y: 1608
+    x: 907
+    y: 926
     width: 50
     height: 11
     borderLeft: 0
@@ -1926,8 +1991,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Bar_Green
-    x: 984
-    y: 1445
+    x: 998
+    y: 198
     width: 146
     height: 17
     borderLeft: 5
@@ -1939,8 +2004,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Bar_Orange
-    x: 1031
-    y: 1718
+    x: 280
+    y: 11
     width: 146
     height: 17
     borderLeft: 5
@@ -1952,8 +2017,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Bar_Red
-    x: 652
-    y: 1345
+    x: 1107
+    y: 740
     width: 146
     height: 17
     borderLeft: 5
@@ -1965,8 +2030,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Mark_1
-    x: 565
-    y: 1291
+    x: 529
+    y: 207
     width: 279
     height: 25
     borderLeft: 0
@@ -1978,8 +2043,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Mark_Demo
-    x: 640
-    y: 1439
+    x: 0
+    y: 3
     width: 279
     height: 25
     borderLeft: 30
@@ -1991,8 +2056,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Ranking_Mark_Safe
-    x: 640
-    y: 1466
+    x: 529
+    y: 233
     width: 279
     height: 25
     borderLeft: 30
@@ -2004,8 +2069,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: RingDeco
-    x: 1193
-    y: 1918
+    x: 1261
+    y: 905
     width: 34
     height: 35
     borderLeft: 0
@@ -2017,8 +2082,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Room_League_Frame
-    x: 0
-    y: 935
+    x: 304
+    y: 207
     width: 224
     height: 296
     borderLeft: 0
@@ -2030,8 +2095,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 1
   - name: shop_Indicate
-    x: 305
-    y: 1397
+    x: 434
+    y: 895
     width: 150
     height: 129
     borderLeft: 15
@@ -2043,8 +2108,8 @@ MonoBehaviour:
     paddingTop: 1
     paddingBottom: 0
   - name: ShopFrame
-    x: 1123
-    y: 1684
+    x: 1169
+    y: 707
     width: 26
     height: 32
     borderLeft: 10
@@ -2056,8 +2121,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: ShopFrame_1
-    x: 1036
-    y: 1470
+    x: 1155
+    y: 773
     width: 44
     height: 52
     borderLeft: 15
@@ -2069,8 +2134,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: SpecialDungeon_Img_Select
-    x: 977
-    y: 1795
+    x: 1081
+    y: 960
     width: 64
     height: 64
     borderLeft: 31
@@ -2082,8 +2147,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: SpeechBubble
-    x: 874
-    y: 1910
+    x: 953
+    y: 617
     width: 67
     height: 67
     borderLeft: 10
@@ -2095,8 +2160,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 1
   - name: SpeechBubble_Tail
-    x: 591
-    y: 1926
+    x: 1168
+    y: 627
     width: 27
     height: 32
     borderLeft: 0
@@ -2109,7 +2174,7 @@ MonoBehaviour:
     paddingBottom: 0
   - name: Table
     x: 0
-    y: 1528
+    y: 504
     width: 433
     height: 520
     borderLeft: 230
@@ -2121,8 +2186,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: Timer_1
-    x: 364
-    y: 1148
+    x: 708
+    y: 913
     width: 111
     height: 111
     borderLeft: 0
@@ -2134,8 +2199,8 @@ MonoBehaviour:
     paddingTop: 9
     paddingBottom: 8
   - name: White
-    x: 1030
-    y: 1652
+    x: 897
+    y: 752
     width: 2
     height: 2
     borderLeft: 1
@@ -2147,8 +2212,8 @@ MonoBehaviour:
     paddingTop: 0
     paddingBottom: 0
   - name: White_Solid
-    x: 1176
-    y: 1841
+    x: 1328
+    y: 992
     width: 32
     height: 32
     borderLeft: 2

@@ -109,6 +109,7 @@
   <ItemGroup>
     <Compile Include="Database.Api.cs" />
     <Compile Include="Driver.cs" />
+    <Compile Include="MySqlCommandExtensions.cs" />
     <Compile Include="Sessions\Redis.cs" />
     <Compile Include="Sessions\MySQL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

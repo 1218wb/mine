@@ -26,9 +26,10 @@ namespace Application.Game.Entities
 		/// <param name="msg"></param>
 		public void OnMessage(INotifier notifier, GetTimeRewards msg)
 		{
-			DateTime nextTime = ServerClock.Time + TimeSpan.FromHours(MiscCDB.Instance.TimeRewardsPeriodHours);
+			DateTime now = ServerClock.Time;
+			DateTime nextTime = now + TimeSpan.FromHours(MiscCDB.Instance.TimeRewardsPeriodHours);
 
-			if (ServerClock.Time < this.Player.FreeGiftTime)
+			if (now < this.Player.FreeGiftTime)
 			{
 				Game.Api.ReturnError(notifier, Protocol.ErrorCode.ItsNotTheTime);
 				return;
@@ -51,6 +52,9 @@ namespace Application.Game.Entities
 			query.i_PlayerUid = this.Player.Id;
 			query.i_MoneyDelta = totalRewards;
 			query.i_FreeGiftTime = nextTime;
+			// 연타로 응답 전에 두 번 요청하면 메모리의 FreeGiftTime이 아직 갱신되지 않아 둘 다 통과한다.
+			// DB에서 'FreeGiftTime <= now'일 때만 갱신하고, 영향 행이 없으면 ItsNotTheTime으로 실패시킨다.
+			query.i_RequireFreeGiftTimeBefore = now;
 
 			query.ExecuteAsync(this, ()=>
 			{

@@ -48,6 +48,7 @@ namespace RoomServer
 		public delegate void RoomSpendMoneyCb(RoomSpentMoneySaveContext ctx);
 		public delegate void RoomLoseCb(RoomResultSaveContext ctx);
 		public delegate void RoomWinCb(RoomResultSaveContext ctx);
+		public delegate void RoomRefundCb(RoomResultSaveContext ctx);
 
 		public static RoomNotifyCb RoomNotify;
 		public static RoomNotifyAllCb RoomNotifyAll;
@@ -55,6 +56,11 @@ namespace RoomServer
 		public static RoomSpendMoneyCb RoomSpendMoney;
 		public static RoomLoseCb OnRoomLose;
 		public static RoomWinCb OnRoomWin;
+		/// <summary>
+		/// 언콜드 벳 반환(ctx.RefundChips)을 계정 머니에 더하는 콜백(R1). 승리 통계·리그 획득 머니에 넣지 않아야 한다.
+		/// 임시 가정: Application이 아직 연결하지 않았으면(null) Room이 OnRoomWin으로 대신 지급한다(머니는 맞고 승리 통계가 오염될 수 있음).
+		/// </summary>
+		public static RoomRefundCb OnRoomRefund;
 
 		static int _nextUserToken = 1;
 		public static int GetNextUserToken()

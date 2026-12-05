@@ -88,10 +88,7 @@ namespace RoomServer
 			predealMsg.RoomStatus = buildRoomStatus();
 			
 			var history = _engine.History;
-#if DEBUG
-			if (Engine.Framework.Api.ServiceType != ServiceTypes.Live)
-				predealMsg.HistoryInfo = JsonConvert.SerializeObject(history, Formatting.Indented);
-#endif
+			// E7: HistoryInfo(전원 홀카드 포함)는 클라이언트로 보내지 않는다.
 
 			foreach (RoomUser user in _roomUsers)
 			{
@@ -199,27 +196,31 @@ namespace RoomServer
 				return;
 
 			//#if !DEBUG
-			// 최대 허용시간이 지나면 통신 장애임.
-			// 폴드시키고 연결을 끊어야 한다.
+			// 최대 허용시간이 지나면 서버가 대신 행동한다(R9).
+			// 체크할 수 있으면 체크, 아니면 폴드. 즉시 강퇴하지 않고 연속 자동 액션 횟수(AutoFoldCount)만 올린다.
+			// 횟수가 MiscCDB.AutoFoldMaxCount 이상이면 핸드 종료 시 kickoutifAutoFoldIsMax에서 퇴장(R10).
+			// (기존: 무조건 폴드 + 즉시 강퇴·연결 종료)
+			// 임시 가정: 권장안 — sit-out 기능이 생기면 퇴장 대신 sit-out으로 바꾼다.
 			if (isTimeout && !this.DevOptions.Flags.HasFlag(RoomDevOptionFlags.IgnoreActionTimeout))
 			{
-				RoomUser roomUserToKick = null;
-				if (!_engine.HeroWorker.HasExitOrStand)
-					roomUserToKick = _seats[_engine.HeroWorker.SeatIdx];
+				Worker hero = _engine.HeroWorker;
+				long toCall = _engine.BetMgr.MostCommitted - _engine.BetMgr.committedTotal[hero.WorkerIdx];
+				HandActionTypes timeoutAction = (toCall <= 0) ? HandActionTypes.Check : HandActionTypes.Fold;
 
-				onHandAction(_engine.HeroWorker, HandActionTypes.Fold, 0);
-
-				if (roomUserToKick != null)
+				RoomUser heroUser = null;
+				if (!hero.HasExitOrStand)
 				{
-					Logger.Instance.WriteInfo($"Room[{RoomUid}] OnUserExit By ActionTimeout: {roomUserToKick.Nickname}({roomUserToKick.PlayerUid})");
-					Debug.WriteLine($"Room[{RoomUid}] OnUserExit By ActionTimeout: {roomUserToKick.Nickname}({roomUserToKick.PlayerUid})");
-					onUserExitOrStand(roomUserToKick, true);
-					Api.RoomKickOut(roomUserToKick.PlayerUid, roomUserToKick.PlayerToken, true);
-					if (_isPracticeMode)
-					{
-						endPracticeMode();
-					}
+					heroUser = _seats[hero.SeatIdx];
+					if (heroUser != null && heroUser.PlayerToken != hero.PlayerToken)
+						heroUser = null;
 				}
+				if (heroUser != null)
+				{
+					heroUser.AutoFoldCount++;
+					Logger.Instance.WriteInfo($"Room[{RoomUid}] ActionTimeout: {heroUser.Nickname}({heroUser.PlayerUid}) auto {timeoutAction}, consecutive={heroUser.AutoFoldCount}/{MiscCDB.Instance.AutoFoldMaxCount}");
+				}
+
+				onHandAction(hero, timeoutAction, 0);
 				return;
 			}
 			//#endif
@@ -264,9 +265,19 @@ namespace RoomServer
 			// 승리 보상, 패배 보상
 			foreach (Worker worker in _engine.Workers)
 			{
+				RoomUser roomUser = _seats[worker.SeatIdx];
+				bool isSameUser = roomUser != null && roomUser.MatchNo == _matchNo && roomUser.PlayerToken == worker.PlayerToken;
+
+				// R3: 테이블 칩은 Worker.Money(베팅 차감·상금·언콜드 반환이 모두 반영된 값)로 한 번만 맞춘다.
+				// (기존: 액션 때 roomUser.Money = hero.Money로 상금까지 반영된 뒤 여기서 winner.Amount를 또 더해 이중 가산)
+				if (isSameUser)
+					roomUser.Money = worker.Money;
+
 				// 폴드 경우는 이미 지급됨.
 				if (_engine.History.Folded[worker.WorkerIdx])
 					continue;
+
+				long refund = _engine.GetUncalledReturn(worker.WorkerIdx);
 
 				ulong candiCardBits = 0;
 				uint handScore = 0;
@@ -280,31 +291,53 @@ namespace RoomServer
 					
 				long totalCommit = _engine.BetMgr.committedTotal[worker.WorkerIdx];
 
+				bool saveToDb = !worker.IsAI && !_isPracticeMode;
+				bool refundCbReady = Api.OnRoomRefund != null;
+
 				var winner = _engine.History.MergedWinners.Find(w => w.WorkerIdx == worker.WorkerIdx);
 				if(winner != null)
 				{
-					RoomUser roomUser = _seats[worker.SeatIdx];
-					if (roomUser != null && roomUser.MatchNo == _matchNo)
+					if (isSameUser)
+						roomUser.PlayerMoney += winner.Amount + refund;
+					if (saveToDb)
 					{
-						if(roomUser.PlayerToken == worker.PlayerToken)
-						roomUser.PlayerMoney += winner.Amount;
-						roomUser.Money += winner.Amount;
-					}
-					if (!worker.IsAI && !_isPracticeMode)
-					{
-						var ctx = new RoomResultSaveContext() { PlayerUid = worker.PlayerUid, StageId = this.RoomUid / 10000, TotalSpent = totalCommit, WinChips=winner.Amount, HandScore = handScore, HandCardBits = candiCardBits };
+						// 언콜드 반환은 계정 머니로 돌려줘야 한다(베팅 때 이미 DB에서 차감됨).
+						// OnRoomRefund가 없으면 기존처럼 승리 금액에 합쳐 지급한다(기존 동작도 반환분이 승리 금액에 포함돼 있었다).
+						long winChips = winner.Amount + (refundCbReady ? 0 : refund);
+						var ctx = new RoomResultSaveContext() { PlayerUid = worker.PlayerUid, StageId = this.RoomUid / 10000, TotalSpent = totalCommit, WinChips=winChips, HandScore = handScore, HandCardBits = candiCardBits };
 						Api.OnRoomWin(ctx);
+						if (refund > 0 && refundCbReady)
+							Api.OnRoomRefund(new RoomResultSaveContext() { PlayerUid = worker.PlayerUid, StageId = this.RoomUid / 10000, RefundChips = refund });
 					}
 				}
 				else
 				{
-					if (!worker.IsAI && !_isPracticeMode)
+					if (isSameUser)
+						roomUser.PlayerMoney += refund;
+					if (saveToDb)
 					{
 						var ctx = new RoomResultSaveContext() { PlayerUid = worker.PlayerUid, StageId = this.RoomUid / 10000, TotalSpent = totalCommit, HandScore = handScore, HandCardBits = candiCardBits };
 						Api.OnRoomLose(ctx);
+						if (refund > 0)
+						{
+							if (refundCbReady)
+							{
+								Api.OnRoomRefund(new RoomResultSaveContext() { PlayerUid = worker.PlayerUid, StageId = this.RoomUid / 10000, RefundChips = refund });
+							}
+							else
+							{
+								// 임시 가정: OnRoomRefund 미연결 시 머니가 사라지지 않도록 OnRoomWin으로 반환분만 지급한다.
+								// (승리 횟수·리그 획득 머니에 반환분이 들어가는 부작용 있음 → Application에서 OnRoomRefund 연결 필요)
+								Logger.Instance.WriteWarning($"Room[{RoomUid}]", "UncalledRefund", $"OnRoomRefund not wired. pid={worker.PlayerUid} refund={refund} paid via OnRoomWin");
+								Api.OnRoomWin(new RoomResultSaveContext() { PlayerUid = worker.PlayerUid, StageId = this.RoomUid / 10000, TotalSpent = 0, WinChips = refund });
+							}
+						}
 					}
 				}
 			}
+
+			if (_engine.ChipDelta != 0)
+				Logger.Instance.WriteError($"Room[{RoomUid}] match={_matchNo} chip conservation failed: delta={_engine.ChipDelta}");
 #if DEBUG
 			string json = JsonConvert.SerializeObject(_engine.History, Formatting.Indented);
 			DirectoryInfo dirInfo = new DirectoryInfo(Path.Combine(Directory.GetCurrentDirectory(), "../Log"));

@@ -115,6 +115,13 @@ public partial class NetworkManager
 			Array.Copy(BitConverter.GetBytes(keepAliveInterval), 0, inArray, size, size);
 			Array.Copy(BitConverter.GetBytes(retryInterval), 0, inArray, size * 2, size);
 
+			// 의도적으로 비활성 상태 유지(현재 이 함수는 실제 소켓에 아무것도 적용하지 않음).
+			// - IOControlCode.KeepAliveValues(SIO_KEEPALIVE_VALS)는 Windows 전용 ioctl이라 Android/iOS(IL2CPP)에서는
+			//   PlatformNotSupportedException 등으로 실패할 수 있어 되살리지 않는다.
+			// - 연결 유지·끊김 감지는 앱 레벨 heartbeat(NetworkManager.SetHeartbeatSeconds, remoteConfig.HeartbitSecs)와
+			//   요청 타임아웃(NetworkManager_Update.cs)이 담당한다.
+			// - 필요해지면 SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, true)처럼 크로스플랫폼 옵션을
+			//   try/catch로 감싸 쓰는 방향으로 검토(OS 기본 keepalive 주기는 보통 2시간이라 효과는 제한적).
 			//_socket.IOControl(IOControlCode.KeepAliveValues, inArray, null);
 		}
 		private void connectComplete(IAsyncResult ar)
@@ -155,7 +162,9 @@ public partial class NetworkManager
 				{
 					int len = (int)_socket.EndReceive(ar, out error);
 
-					Debug.Log($"<color=white>[NET]Socket.Recv:{len}</color>");
+					// 수신 스레드에서 호출되므로 FrDebug(FileLogger, 스레드 비안전) 대신 Debug.Log를 쓰고, 라이브 빌드에서는 끈다.
+					if (!FrApplication.IsLiveMode)
+						Debug.Log($"<color=white>[NET]Socket.Recv:{len}</color>");
 
 					if (len == 0)
 					{

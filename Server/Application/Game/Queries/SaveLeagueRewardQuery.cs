@@ -1,4 +1,6 @@
-﻿namespace Application.Game.Queries
+﻿using Engine.Database;
+
+namespace Application.Game.Queries
 {
 	public class SaveLeagueRewardQuery : Engine.Database.Driver.Query
 	{
@@ -19,9 +21,11 @@
 
 			string maxStatsQ = string.Empty;
 			if (i_MaxStatsJ != null)
-				maxStatsQ = $", handMaxStatsJ='{i_MaxStatsJ}'";
+				maxStatsQ = ", handMaxStatsJ=@maxStatsJ";
 
-			command.CommandText = $@"UPDATE players SET lgReward = lgReward + {i_Reward}, lgRank={i_Rank}, lgTier2 = {i_NextTier}, lgRewardDayNo = {i_RewardDayNo} {maxStatsQ} WHERE id = {i_PlayerUid} AND lgRewardDayNo <> {i_RewardDayNo}";
+			command.SetSql($@"UPDATE players SET lgReward = lgReward + {i_Reward}, lgRank={i_Rank}, lgTier2 = {i_NextTier}, lgRewardDayNo = {i_RewardDayNo} {maxStatsQ} WHERE id = {i_PlayerUid} AND lgRewardDayNo <> {i_RewardDayNo}");
+			if (i_MaxStatsJ != null)
+				command.AddStr("@maxStatsJ", i_MaxStatsJ);
 
 			int ret = command.ExecuteNonQuery();
 			if (ret == 1)

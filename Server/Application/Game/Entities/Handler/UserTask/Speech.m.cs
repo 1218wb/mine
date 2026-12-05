@@ -16,8 +16,17 @@ namespace Application.Game.Entities
 {
 	public partial class UserTask
 	{
+		// [임시 값] 채팅 메시지 최대 길이(문자 수). 기획 확정 전 임시. 금칙어 필터는 아직 없음.
+		const int SpeechMaxLength = 100;
+
 		public void OnMessage(INotifier notifier, Speech msg)
 		{
+			if (msg.Message != null && msg.Message.Length > SpeechMaxLength)
+			{
+				Api.ReturnError(notifier, Protocol.ErrorCode.InvalidRequest, "Message too long");
+				return;
+			}
+
 			if (this.RoomUid == 0)
 			{
 				Api.ReturnError(notifier, Protocol.ErrorCode.YouAreNotInTheRoom);

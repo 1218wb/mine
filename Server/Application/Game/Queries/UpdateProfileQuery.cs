@@ -1,4 +1,5 @@
 ﻿using Basis.Data.Models;
+using Engine.Database;
 using Engine.Framework;
 using MySql.Data.MySqlClient;
 using System;
@@ -22,9 +23,10 @@ namespace Application.Game.Queries
 			var command = mySql.CreateCommand();
 
 			if(i_Nickname != null)
-				command.CommandText = $@"UPDATE players SET Nickname='{i_Nickname}' WHERE id={i_PlayerUid}";
+				command.SetSql("UPDATE players SET Nickname=@value WHERE id=@playerId").AddStr("@value", i_Nickname);
 			else
-				command.CommandText = $@"UPDATE players SET profileJ='{i_ProfileJson}' WHERE id={i_PlayerUid}";
+				command.SetSql("UPDATE players SET profileJ=@value WHERE id=@playerId").AddStr("@value", i_ProfileJson);
+			command.AddParam("@playerId", i_PlayerUid);
 
 			int ret = command.ExecuteNonQuery();
 			if (ret == 1)

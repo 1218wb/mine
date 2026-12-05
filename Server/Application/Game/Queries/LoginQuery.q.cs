@@ -1,5 +1,6 @@
 ﻿using Basis.CDB;
 using Basis.Data.Models;
+using Engine.Database;
 using Engine.Framework;
 using MySql.Data.MySqlClient;
 using Newtonsoft.Json;
@@ -69,7 +70,8 @@ namespace Application.Game.Queries
 			if(i_AccountType == Const.AccountTypes.Guest)
 			{
 				// 현Device로 FB계정이 있는가. 있으면 이 Device에서는 게스트 로그인을 허용하지 않는다.
-				command.CommandText = $@"SELECT id, accountKey from devices where id='{i_DeviceId}'";
+				command.SetSql("SELECT id, accountKey from devices where id=@deviceId")
+					.AddStr("@deviceId", i_DeviceId);
 				using (var reader = command.ExecuteReader())
 				{
 					if(reader.Read())
@@ -92,7 +94,8 @@ namespace Application.Game.Queries
 				if (i_CreateAccountOp == Const.CreateAccountOps.None && !string.IsNullOrEmpty(i_DeviceId))
 				{
 
-					command.CommandText = $@"SELECT nickName, money, lv FROM players WHERE accountKey='{oldGuestAccountKey}'";
+					command.SetSql("SELECT nickName, money, lv FROM players WHERE accountKey=@oldKey")
+						.AddStr("@oldKey", oldGuestAccountKey);
 					using (var reader = command.ExecuteReader())
 					{
 						if (reader.Read())
@@ -127,7 +130,13 @@ namespace Application.Game.Queries
 					if (o_Player.Nickname.StartsWith("GUEST"))
 						o_Player.Nickname = i_SocialNickname;
 
-					command.CommandText = $@"UPDATE players SET accountKey='{newAccountKey}', nickName='{o_Player.Nickname}', deviceId='{i_DeviceId}', loginTime='{curTimeS}', profileJ='{o_Player.ProfileJ}' WHERE accountKey='{oldGuestAccountKey}'";
+					command.SetSql("UPDATE players SET accountKey=@newKey, nickName=@nick, deviceId=@deviceId, loginTime=@time, profileJ=@profileJ WHERE accountKey=@oldKey")
+						.AddStr("@newKey", newAccountKey)
+						.AddStr("@nick", o_Player.Nickname)
+						.AddStr("@deviceId", i_DeviceId)
+						.AddStr("@time", curTimeS)
+						.AddStr("@profileJ", o_Player.ProfileJ)
+						.AddStr("@oldKey", oldGuestAccountKey);
 					int ret = command.ExecuteNonQuery();
 					if (ret != 1)
 					{
@@ -141,7 +150,8 @@ namespace Application.Game.Queries
 				// 기존 계정을 버리고 새 계정을 생성한다.
 				if (i_CreateAccountOp == Const.CreateAccountOps.Overwrite)
 				{
-					command.CommandText = $@"SELECT id FROM players WHERE accountKey='{oldGuestAccountKey}'";
+					command.SetSql("SELECT id FROM players WHERE accountKey=@oldKey")
+						.AddStr("@oldKey", oldGuestAccountKey);
 					using (var reader = command.ExecuteReader())
 					{
 						if (reader.Read())
@@ -193,17 +203,26 @@ namespace Application.Game.Queries
 				string maxStatsJ = JsonConvert.SerializeObject(maxStats);
 				if (playerIdToOverwrite == 0)
 				{
-					command.CommandText = $@"INSERT INTO players(accountKey, nickName, deviceId, profileJ, money, ruby, lv, exp, loginTime, lgTier, lgScore, lgScoreTime, lgTier2, lgScore2, lgScoreTime2, lgReward, lgRewardDayNo, lgRank, freeGiftTime, handCntStatsJ, handMaxStatsJ, GMailStatusJ, FriendsNoti, MailNoti, FrGiftsRecv, FrGiftsRecvDay, PurchasingId) " +
-																				$@"VALUES ('{i_AccountKey}', '{nickname}', '{i_DeviceId}', '{profileJson}', {money}, {ruby}, 1, 0, '{curTimeS}', 1, 0, '{curTimeS}', 0, 0, '{curTimeS}', 0, 0, 0, '{curTimeS}', '{{}}', '{maxStatsJ}', '{{}}', 0,0, 0,0, 0)";
+					command.SetSql("INSERT INTO players(accountKey, nickName, deviceId, profileJ, money, ruby, lv, exp, loginTime, lgTier, lgScore, lgScoreTime, lgTier2, lgScore2, lgScoreTime2, lgReward, lgRewardDayNo, lgRank, freeGiftTime, handCntStatsJ, handMaxStatsJ, GMailStatusJ, FriendsNoti, MailNoti, FrGiftsRecv, FrGiftsRecvDay, PurchasingId) " +
+																				"VALUES (@accountKey, @nick, @deviceId, @profileJ, @money, @ruby, 1, 0, @time, 1, 0, @time, 0, 0, @time, 0, 0, 0, @time, '{}', @maxStatsJ, '{}', 0,0, 0,0, 0)");
 				}
 				else
 				{
 					// 초기화
-					command.CommandText = $@"UPDATE players SET accountKey='{i_AccountKey}', nickName='{nickname}', deviceId='{i_DeviceId}', profileJ='{profileJson}', money={money}, ruby={ruby}, lv=1, exp=0, loginTime='{curTimeS}', lgTier=1, lgScore=0, lgScoreTime='{curTimeS}', lgTier2=0, lgScore2=0, lgScoreTime2='{curTimeS}', lgReward=0, lgRewardDayNo=0, lgRank=0, freeGiftTime='{curTimeS}', handCntStatsJ='{{}}', handMaxStatsJ='{maxStatsJ}', GMailStatusJ='{{}}' WHERE id={playerIdToOverwrite};";
+					command.SetSql("UPDATE players SET accountKey=@accountKey, nickName=@nick, deviceId=@deviceId, profileJ=@profileJ, money=@money, ruby=@ruby, lv=1, exp=0, loginTime=@time, lgTier=1, lgScore=0, lgScoreTime=@time, lgTier2=0, lgScore2=0, lgScoreTime2=@time, lgReward=0, lgRewardDayNo=0, lgRank=0, freeGiftTime=@time, handCntStatsJ='{}', handMaxStatsJ=@maxStatsJ, GMailStatusJ='{}' WHERE id=@overwriteId;")
+						.AddParam("@overwriteId", playerIdToOverwrite);
 					// 메일도 삭제?
 					//command.CommandText += $@"DELETE FROM Mails WHERE To={playerIdToOverwrite};";
 					// 친구도 삭제?
 				}
+				command.AddStr("@accountKey", i_AccountKey)
+					.AddStr("@nick", nickname)
+					.AddStr("@deviceId", i_DeviceId)
+					.AddStr("@profileJ", profileJson)
+					.AddParam("@money", money)
+					.AddParam("@ruby", ruby)
+					.AddStr("@time", curTimeS)
+					.AddStr("@maxStatsJ", maxStatsJ);
 				int ret = command.ExecuteNonQuery();
 				if (ret > 0)
 				{
@@ -252,8 +271,9 @@ namespace Application.Game.Queries
 			player = null;
 			oldDeviceId = string.Empty;
 
-			command.CommandText = $@"SELECT id, accountKey, nickName, deviceId, profileJ, money, ruby, lv, exp, lgTier, lgScore, lgScoreTime, lgTier2, lgScore2, lgScoreTime2, lgReward, lgRank, freeGiftTime, handCntStatsJ, handMaxStatsJ, GMailStatusJ, FriendsNoti, MailNoti, FrGiftsRecv, FrGiftsRecvDay, PurchasingId FROM players
-                                            WHERE accountKey='{accountKey}'";
+			command.SetSql(@"SELECT id, accountKey, nickName, deviceId, profileJ, money, ruby, lv, exp, lgTier, lgScore, lgScoreTime, lgTier2, lgScore2, lgScoreTime2, lgReward, lgRank, freeGiftTime, handCntStatsJ, handMaxStatsJ, GMailStatusJ, FriendsNoti, MailNoti, FrGiftsRecv, FrGiftsRecvDay, PurchasingId FROM players
+                                            WHERE accountKey=@accountKey")
+				.AddStr("@accountKey", accountKey);
 
 			using (var reader = command.ExecuteReader())
 			{
@@ -293,18 +313,24 @@ namespace Application.Game.Queries
 
 		void updateWithDeviceId(MySqlCommand command, int playerId)
 		{
-			command.CommandText = $@"UPDATE players SET deviceId='{i_DeviceId}' WHERE id={playerId}";
+			command.SetSql("UPDATE players SET deviceId=@deviceId WHERE id=@playerId")
+				.AddStr("@deviceId", i_DeviceId)
+				.AddParam("@playerId", playerId);
 			command.ExecuteNonQuery();
 		}
 		void updateWithLoginTime(MySqlCommand command, int playerId, string date)
 		{
-			command.CommandText = $@"UPDATE players SET loginTime='{date}' WHERE id={playerId}";
+			command.SetSql("UPDATE players SET loginTime=@time WHERE id=@playerId")
+				.AddStr("@time", date)
+				.AddParam("@playerId", playerId);
 			command.ExecuteNonQuery();
 
 		}
 		bool insertOrUpdateDeviceTable(MySqlCommand command)
 		{
-			command.CommandText = $@"INSERT INTO devices(Id, AccountKey) values ('{i_DeviceId}', '{i_AccountKey}') ON DUPLICATE KEY UPDATE AccountKey='{i_AccountKey}'";
+			command.SetSql("INSERT INTO devices(Id, AccountKey) values (@deviceId, @accountKey) ON DUPLICATE KEY UPDATE AccountKey=@accountKey")
+				.AddStr("@deviceId", i_DeviceId)
+				.AddStr("@accountKey", i_AccountKey);
 			int ret = command.ExecuteNonQuery();
 			if (ret == 0)
 			{

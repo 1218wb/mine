@@ -3583,7 +3583,7 @@ MonoBehaviour:
   keepCrispWhenShrunk: 1
   mTrueTypeFont: {fileID: 0}
   mFont: {fileID: 11400000, guid: 1f33b39d972c2f744a6cffa6898d9d05, type: 3}
-  mText: Hanriza
+  mText: 
   mFontSizeType: 0
   mLocalizeOp: 3
   mLocalizeKey: 
@@ -4261,7 +4261,7 @@ MonoBehaviour:
   keepCrispWhenShrunk: 1
   mTrueTypeFont: {fileID: 0}
   mFont: {fileID: 11400000, guid: 1f33b39d972c2f744a6cffa6898d9d05, type: 3}
-  mText: Hanriza
+  mText: 
   mFontSizeType: 0
   mLocalizeOp: 3
   mLocalizeKey: 

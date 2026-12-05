@@ -320,6 +320,20 @@ namespace RoomServer
 			}
 			else
 			{
+				long buyIn = req.i_BuyIn;
+				if (req.i_PlayerUid > 0 && !isPracticeAi)
+				{
+					// R12: 새로 앉는 유저(재접속 i_WantRoomUid > 0인데 기존 RoomUser가 없는 경우 포함)의 바이인은
+					// 서버 값(스테이지 Min/Max, 서버가 넘긴 계정 머니 i_PlayerMoney)으로 검증하고, 벗어나면 입장을 거부한다.
+					Protocol.ErrorCode buyInError = validateBuyIn(req.i_BuyIn, req.i_PlayerMoney);
+					if (buyInError != Protocol.ErrorCode.None)
+					{
+						Logger.Instance.WriteInfo($"Room[{RoomUid}] Enter rejected (buy-in {buyInError}): pid={req.i_PlayerUid} wantRoom={req.i_WantRoomUid} req={req.i_BuyIn} playerMoney={req.i_PlayerMoney} min={Config.MinBuyIn} max={Config.MaxBuyIn}");
+						req.o_ErrorCode = buyInError;
+						return;
+					}
+				}
+
 				// RoomUser 생성
 				roomUser = new RoomUser()
 				{
@@ -328,8 +342,8 @@ namespace RoomServer
 					Nickname = req.i_Nickname,
 					PortraitEx = req.i_PortraitEx,
 					PlayerMoney = req.i_PlayerMoney,
-					BuyIn = req.i_BuyIn,
-					Money = req.i_BuyIn
+					BuyIn = buyIn,
+					Money = buyIn
 				};
 				roomUser.AutoReBuy = req.i_AutoReBuy;
 				roomUser.AutoTopOff = req.i_AutoTopOff;
@@ -806,6 +820,16 @@ namespace RoomServer
 			}
 			else
 			{
+				// R12: 재바이인도 서버 값(스테이지 Min/Max, 서버 계정 머니 i_PlayerCurMoney)으로 검증하고, 벗어나면 거부한다.
+				// (기존: Math.Max(Money, i_Chips)만 해서 최대 바이인·보유 머니 검증이 없었다.)
+				Protocol.ErrorCode buyInError = validateBuyIn(rr.i_Chips, roomUser.PlayerMoney);
+				if (buyInError != Protocol.ErrorCode.None)
+				{
+					Logger.Instance.WriteInfo($"Room[{RoomUid}] BuyIn rejected ({buyInError}): pid={rr.i_PlayerUid} req={rr.i_Chips} playerMoney={roomUser.PlayerMoney} min={Config.MinBuyIn} max={Config.MaxBuyIn}");
+					rr.o_Error = (int)buyInError;
+					rr.o_ResultChips = roomUser.Money;
+					return;
+				}
 				roomUser.Money = Math.Max(roomUser.Money, rr.i_Chips);
 				rr.o_ResultChips = roomUser.Money;
 			}
@@ -816,6 +840,25 @@ namespace RoomServer
 				if (errorCode != Protocol.ErrorCode.None)
 					rr.o_Error = (int)errorCode;
 			}
+		}
+
+		/// <summary>스테이지 최대 바이인(0 이하이거나 최소보다 작으면 제한 없음).</summary>
+		long maxBuyIn
+		{
+			get { return (Config.MaxBuyIn > 0 && Config.MaxBuyIn >= Config.MinBuyIn) ? Config.MaxBuyIn : long.MaxValue; }
+		}
+
+		/// <summary>
+		/// R12 바이인 검증(서버 값 기준). MinBuyIn <= requested <= MaxBuyIn 이고 requested <= 보유 머니여야 한다.
+		/// 보유 머니 부족이면 NotEnoughMoney, 범위 밖이면 InvalidValue.
+		/// </summary>
+		Protocol.ErrorCode validateBuyIn(long requested, long playerMoney)
+		{
+			if (requested <= 0 || requested < Config.MinBuyIn || requested > maxBuyIn)
+				return Protocol.ErrorCode.InvalidValue;
+			if (requested > playerMoney)
+				return Protocol.ErrorCode.NotEnoughMoney;
+			return Protocol.ErrorCode.None;
 		}
 
 		bool autoBuyIn(RoomUser roomUser)
@@ -835,10 +878,10 @@ namespace RoomServer
 
 			if (roomUser.AutoTopOff && roomUser.Money < roomUser.BuyIn)
 			{
-				// BuyIn으로 채운다.
+				// BuyIn으로 채운다. (R12: 최대 바이인을 넘지 않게)
 				if (roomUser.PlayerMoney >= roomUser.BuyIn)
 				{
-					roomUser.Money = roomUser.BuyIn;
+					roomUser.Money = Math.Min(roomUser.BuyIn, maxBuyIn);
 					return true;
 				}
 				// 부족하면 Min이상으로 채운다.
@@ -851,7 +894,7 @@ namespace RoomServer
 			// 돈 없어지면 BuyIn세팅만큼 채운다.
 			if(roomUser.AutoReBuy && roomUser.Money < Config.SBlind * 2)
 			{
-				long userBuyIn = Math.Max(roomUser.BuyIn, Config.MinBuyIn);
+				long userBuyIn = Math.Min(Math.Max(roomUser.BuyIn, Config.MinBuyIn), maxBuyIn);
 				if(roomUser.PlayerMoney >= userBuyIn)
 				{
 					roomUser.Money = userBuyIn;
@@ -902,9 +945,12 @@ namespace RoomServer
 				return;
 			}
 
-			// 유저 방치로 클라에서 자동 폴드를 한 경우 카운팅 (무한 참가 방지)
-			if (rr.i_IsAuto && rr.i_HandActionType == HandActionTypes.Fold)
+			// R10: 연속 자동 액션 카운팅 (무한 참가 방지). 클라 자동 체크·폴드는 +1, 직접 액션은 리셋.
+			// 임시 가정: 권장안 — 자동 체크도 미응답으로 센다(연속 기준). sit-out 도입 전까지는 기준 초과 시 핸드 종료 후 퇴장.
+			if (rr.i_IsAuto && (rr.i_HandActionType == HandActionTypes.Fold || rr.i_HandActionType == HandActionTypes.Check))
 				roomUser.AutoFoldCount++;
+			else
+				roomUser.AutoFoldCount = 0;
 
 			bool hadSpent = roomUser.HasSpentSinceMatchStart; // 통계를 위한
 
@@ -935,8 +981,22 @@ namespace RoomServer
 				RoomRequest req;
 				if (!Requests.TryTake(out req))
 					break;
-				
-				req.OnExecute(this);
+
+				// 요청 단위 예외 격리: 한 요청의 예외가 방의 나머지 요청 처리를 막거나 콜백을 잃지 않게 한다.
+				// (RoomLayer는 방 단위로만 잡는다.) 예외 난 요청은 오류를 채워 콜백을 반드시 돌려준다.
+				try
+				{
+					req.OnExecute(this);
+				}
+				catch (Exception e)
+				{
+					Logger.Instance.WriteError($"Room[{RoomUid}] request {req.GetType().Name} failed: {e}");
+					req.SetError(e);
+					req.NeedRetry = false;
+					var enterReq = req as RoomRequest_Enter;
+					if (enterReq != null && enterReq.o_ErrorCode == Protocol.ErrorCode.None)
+						enterReq.o_ErrorCode = req.ErrorCode;
+				}
 				if (req.NeedRetry)
 				{
 					req.NeedRetry = false;
@@ -1088,6 +1148,8 @@ namespace RoomServer
 				rr.o_FixedMoney = action.Amount;
 				rr.o_TotalSpent = _engine.BetMgr.committedTotal[hero.WorkerIdx];
 			}
+			// 테이블 칩의 단일 출처는 Worker.Money다. 핸드 중에는 표시용으로 따라가기만 하고,
+			// 핸드 종료 정산은 onEnterState_WinnerShow에서 roomUser.Money = worker.Money로 한 번만 반영한다(R3).
 			RoomUser roomUser = _seats[hero.SeatIdx];
 			if (roomUser != null && roomUser.PlayerToken == hero.PlayerToken)
 				roomUser.Money = hero.Money;
@@ -1117,9 +1179,7 @@ namespace RoomServer
 				if (rr != null)
 				{
 					rr.o_RoomStatus = roomStatus;
-#if DEBUG
-					rr.o_HistoryInfo = JsonConvert.SerializeObject(_engine.History, Formatting.Indented);
-#endif
+					// E7: HistoryInfo(전원 홀카드 포함)는 클라이언트로 보내지 않는다. 디버깅은 서버 로그(WinnerShow 시 파일)로만.
 				}
 				sendSyncHandAction(hero, actionType, roundChanged, action.Amount, betMoneyThisRound, roomStatus, rr);
 			}
@@ -1162,9 +1222,7 @@ namespace RoomServer
 			if (_engine.History.Winners != null)
 				msg.RoomStatusIfHasWinner = buildRoomStatus();
 
-#if DEBUG
-			msg.HistoryInfo = JsonConvert.SerializeObject(_engine.History, Formatting.Indented);
-#endif
+			// E7: HistoryInfo(전원 홀카드 포함) 전송 제거.
 
 			NotifyMessageAll(playerIds.ToArray(), msg);
 		}
@@ -1176,7 +1234,8 @@ namespace RoomServer
 			{
 				if (user.IsAI)
 					continue;
-				if (user.Worker == hero) // 본인 것은 Response로 처리되니 스킵.
+				// 본인 것은 Response로 처리되니 스킵. 단 서버가 대신 한 액션(타임아웃, rr == null)은 본인도 받아야 한다(R9: 타임아웃 후에도 자리에 남음).
+				if (rr != null && user.Worker == hero)
 					continue;
 
 				// 연습모드시엔 타유저(Stand상태로 남아있는 유저)에게는 진행상태를 보내지 않는다.
@@ -1194,9 +1253,7 @@ namespace RoomServer
 			msg.ActionType = (int)actionType;
 			msg.BetMoney = betMoney;
 			msg.RoomStatus = roomStatus;
-#if DEBUG
-			msg.HistoryInfo = JsonConvert.SerializeObject(_engine.History, Formatting.Indented);
-#endif
+			// E7: HistoryInfo(전원 홀카드 포함) 전송 제거.
 			NotifyMessageAll(playerIds.ToArray(), msg);
 			
 		}
@@ -1257,11 +1314,12 @@ namespace RoomServer
 			// 경기 번호
 			_matchNo++;
 
-			// 딜러 위치
+			// 딜러 위치: 다음 좌석 중 이번 핸드에 참가하는(칩이 BB 이상) 좌석.
+			// (기존: 빈 좌석만 건너뛰어 참가하지 않는 좌석이 버튼이 될 수 있었고, 그러면 HandEngine의 버튼 인덱스가 이전 값으로 남았다.)
 			for (int i = 0; i < _seats.Length; i++)
 			{
 				_dealerIdx = (_dealerIdx + 1) % _seats.Length;
-				if (_seats[_dealerIdx] != null)
+				if (_seats[_dealerIdx] != null && _seats[_dealerIdx].Money >= Config.SBlind * 2)
 					break;
 			}
 
@@ -1330,6 +1388,17 @@ namespace RoomServer
 
 		void onRoomEvent(RoomEvent e)
 		{
+			switch (e.Type)
+			{
+				case RoomEventTypes.ActionCorrected:
+					// R13: 부적합 액션 보정 기록
+					Logger.Instance.WriteInfo($"Room[{RoomUid}] match={_matchNo} ActionCorrected {e.DebugMsg}");
+					break;
+				case RoomEventTypes.ChipMismatch:
+					// R2: 칩 보존 실패(로직 오류)
+					Logger.Instance.WriteError($"Room[{RoomUid}] match={_matchNo} ChipMismatch {e.DebugMsg}");
+					break;
+			}
 		}
 
 		Protocol.Entities.RoomStatus buildRoomStatus()
@@ -1421,8 +1490,9 @@ namespace RoomServer
 					// ShowDown
 					if (!history.Folded[worker.WorkerIdx])
 					{
+						// 쇼다운일 때만 공개(R6 일부). 폴드 승리 승자의 카드는 Const.HideFoldWinnerHoleCards가 true일 때 숨긴다.
 						bool showCards = history.ShowDown;
-						if (!showCards && history.MergedWinners.FindIndex(w => w.WorkerIdx == iWorker) != -1)
+						if (!showCards && !Const.HideFoldWinnerHoleCards && history.MergedWinners.FindIndex(w => w.WorkerIdx == iWorker) != -1)
 							showCards = true;
 
 						if (showCards)
@@ -1441,8 +1511,9 @@ namespace RoomServer
 				{
 					var judge = roomStatus.Judges[winner.WorkerIdx];
 					judge.IsWinner = true;
-					judge.WinMoney = winner.Amount;
-					judge.Score = winner.Score;
+					judge.WinMoney = winner.Amount; // 언콜드 반환은 포함하지 않는다(반환분은 Seat.Money에 반영됨)
+					if (judge.HoleCard0 != -1) // 카드를 공개하지 않은 승자는 족보 점수도 보내지 않는다
+						judge.Score = winner.Score;
 				}
 
 			}

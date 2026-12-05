@@ -20,6 +20,13 @@ namespace Application.Game.Entities
 	{
 		public void OnMessage(INotifier notifier, BuyProduct msg)
 		{
+			// 결제 검증 없이 상품 머니를 지급하는 개발용 경로. Live에서는 거부한다.
+			if (Engine.Framework.Api.ServiceType == ServiceTypes.Live)
+			{
+				Api.ReturnError(notifier, Protocol.ErrorCode.NoPermission);
+				return;
+			}
+
 			if(msg.TierNo > 0 && msg.TierNo != Player.LgTier)
 			{
 				msg.ErrorCode = Protocol.ErrorCode.LeagueTierNotMatch;

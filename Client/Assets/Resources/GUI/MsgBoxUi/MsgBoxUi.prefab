@@ -218,7 +218,7 @@ MonoBehaviour:
   mDepth: 100
   mMat: {fileID: 0}
   useUV2: 0
-  autoResizeBoxCollider: 1
+  autoResizeBoxCollider: 0
   hideIfOffScreen: 0
   keepAspectRatio: 0
   aspectRatio: 3.2
@@ -265,7 +265,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 160, y: 50}
+  m_Size: {x: 160, y: 80}
   m_EdgeRadius: 0
 --- !u!1 &100006
 GameObject:
@@ -601,7 +601,7 @@ MonoBehaviour:
   mDepth: 100
   mMat: {fileID: 0}
   useUV2: 0
-  autoResizeBoxCollider: 1
+  autoResizeBoxCollider: 0
   hideIfOffScreen: 0
   keepAspectRatio: 0
   aspectRatio: 3.2
@@ -648,7 +648,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 160, y: 50}
+  m_Size: {x: 160, y: 80}
   m_EdgeRadius: 0
 --- !u!1 &100012
 GameObject:
@@ -836,7 +836,7 @@ MonoBehaviour:
   keepCrispWhenShrunk: 1
   mTrueTypeFont: {fileID: 0}
   mFont: {fileID: 11400000, guid: 1f33b39d972c2f744a6cffa6898d9d05, type: 3}
-  mText: dasmklasdlasdmlasd
+  mText: 
   mFontSizeType: 0
   mLocalizeOp: 3
   mLocalizeKey: 
@@ -979,7 +979,7 @@ MonoBehaviour:
   mDepth: 100
   mMat: {fileID: 0}
   useUV2: 0
-  autoResizeBoxCollider: 1
+  autoResizeBoxCollider: 0
   hideIfOffScreen: 0
   keepAspectRatio: 0
   aspectRatio: 3.2
@@ -1026,7 +1026,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 160, y: 50}
+  m_Size: {x: 160, y: 80}
   m_EdgeRadius: 0
 --- !u!1 &100018
 GameObject:
@@ -1945,7 +1945,7 @@ MonoBehaviour:
   mDepth: 100
   mMat: {fileID: 0}
   useUV2: 0
-  autoResizeBoxCollider: 1
+  autoResizeBoxCollider: 0
   hideIfOffScreen: 0
   keepAspectRatio: 0
   aspectRatio: 1
@@ -1992,5 +1992,5 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 46, y: 46}
+  m_Size: {x: 80, y: 80}
   m_EdgeRadius: 0

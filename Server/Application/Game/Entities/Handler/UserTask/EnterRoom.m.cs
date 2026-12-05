@@ -26,6 +26,12 @@ namespace Application.Game.Entities
 				Api.ReturnError(notifier, Protocol.ErrorCode.InvalidId, null);
 				return;
 			}
+			// 잘못된 StageId면 (룸 변경 시 기존 방에서 먼저 나가기 전에) 거부한다.
+			if (StageCDB.Instance.FindDef(msg.StageId) == null)
+			{
+				Api.ReturnError(notifier, Protocol.ErrorCode.InvalidId, null);
+				return;
+			}
 
 			// 룸 변경하는 경우
 			if (msg.ByChange && this.RoomUid > 0)
@@ -71,9 +77,20 @@ namespace Application.Game.Entities
 
 			//if (msg.DevTest == 0)
 			{
-				StageDef stageDef = StageCDB.Instance.GetDef(msg.StageId);
+				StageDef stageDef = StageCDB.Instance.FindDef(msg.StageId);
+				if (stageDef == null)
+				{
+					Api.ReturnError(notifier, Protocol.ErrorCode.InvalidId, null);
+					return;
+				}
 
 				if (msg.BuyIn < stageDef.MinBuyIn)
+				{
+					Api.ReturnError(notifier, Protocol.ErrorCode.LogicError, "Wrong BuyIn Amount");
+					return;
+				}
+				// 클라(BuyInPopupUi, RoomMainUi 룸 변경)도 MaxBuyIn으로 제한하므로 서버에서도 강제한다.
+				if (stageDef.MaxBuyIn > 0 && stageDef.MaxBuyIn >= stageDef.MinBuyIn && msg.BuyIn > stageDef.MaxBuyIn)
 				{
 					Api.ReturnError(notifier, Protocol.ErrorCode.LogicError, "Wrong BuyIn Amount");
 					return;

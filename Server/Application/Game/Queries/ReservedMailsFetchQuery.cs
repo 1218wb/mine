@@ -1,6 +1,7 @@
 ﻿namespace Application.Game.Queries
 {
 	using Basis.Data.Models;
+	using Engine.Database;
 	using Engine.Framework.Utils;
 	using System;
 
@@ -37,7 +38,9 @@
 				// 전체 메일인가 특정 대상인가
 				string targetTable = (src.Recipient == 0) ? "GlobalMails" : "Mails";
 
-				command.CommandText = $@"INSERT INTO {targetTable} (SendTime, State, Sender, Recipient, Msg, RewardType, RewardCnt) VALUES ('{src.SendTime.ToSqlString()}', 0, {src.Sender}, {src.Recipient}, '{src.Msg}', {src.RewardType}, {src.RewardCnt})";
+				command.SetSql($@"INSERT INTO {targetTable} (SendTime, State, Sender, Recipient, Msg, RewardType, RewardCnt) VALUES (@sendTime, 0, {src.Sender}, {src.Recipient}, @msg, {src.RewardType}, {src.RewardCnt})")
+					.AddStr("@sendTime", src.SendTime.ToSqlString())
+					.AddStr("@msg", src.Msg);
 				ret = command.ExecuteNonQuery();
 				if (ret == 0)
 				{

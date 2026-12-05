@@ -62,7 +62,9 @@ namespace Application.Game.Entities
 				{
 					i_PlayerUid = Player.Id,
 					i_MoneyDelta = reward.Cnt,
-					i_GMailStatusJ = newGmailStatusJ
+					i_GMailStatusJ = newGmailStatusJ,
+					// 연타 시 응답 전 같은 전체메일을 두 번 받지 못하게, DB의 상태가 판단 시점과 같을 때만 갱신(낙관적 잠금)
+					i_RequireGMailStatusJ = Player.GMailStatusJ
 				};
 				moneyQuery.ExecuteAsync(this, () =>
 				{
@@ -78,7 +80,7 @@ namespace Application.Game.Entities
 				query.OverrideExecute = () =>
 				{
 					// 메일 확인 및 삭제
-					ConsumeMailQuery consumeQuery = new ConsumeMailQuery() { i_MailId = msg.Id, i_TimeFrom = mailTimeFrom };
+					ConsumeMailQuery consumeQuery = new ConsumeMailQuery() { i_MailId = msg.Id, i_PlayerId = Player.Id, i_TimeFrom = mailTimeFrom };
 					consumeQuery.Execute();
 
 					if (consumeQuery.o_ErrorCode != 0)

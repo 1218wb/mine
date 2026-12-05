@@ -52,7 +52,8 @@ namespace Game.View.GUI
 			SoundManager.Instance.PlayBgm(@"BGM_Lobby");
 
 			_adViewBtRoot.SetActiveEx(AdMobManager.Instance.IsAdLoaded());
-			_adRewardsIndicator._label.text = "$" + PlayerManager.Instance.AdRewards.ToMoneyStringKMBT();
+			// 리뉴얼 금색 보상 배지: 받을 칩이라는 의미로 "+" 표기(시안 확정분)
+			_adRewardsIndicator._label.text = "+" + PlayerManager.Instance.AdRewards.ToMoneyStringKMBT();
 
 			OnEventsModified();
 

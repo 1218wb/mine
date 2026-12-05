@@ -8,7 +8,8 @@
 ## 저장소와 브랜치
 
 - 원격 `mine`(github.com/1218wb/mine)이 기본 push 대상이다. `origin`(hellotora/Holdem)에는 push하지 않는다.
-- Unity 6 작업은 `unity6-upgrade` 브랜치에서 한다. `master`는 원본 스냅샷으로 둔다.
+- `master`가 작업 기준 브랜치다(2026-12-05 `unity6-upgrade`를 빨리감기로 합침). 작업 브랜치를 따로 만들지 않는다.
+- 폴리싱 등 변경 작업은 먼저 사본 폴더 `D:\00_Bummy_Work\Holdem_Project_polish`(git 없음)에서 한다. 사용자가 컨펌한 변경만 원본(`D:\00_Bummy_Work\Holdem_Project`, `master`)에 적용하고, push는 사용자가 한다.
 - 비밀번호·키·개인 설정은 커밋하지 않는다. 로컬 DB 설정은 `Server/Application/StandAlone/bin/Override/Config.json`(git 대상 아님)에 둔다.
 
 ## 작업 방식

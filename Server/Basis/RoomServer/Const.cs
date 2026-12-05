@@ -29,5 +29,12 @@ namespace RoomServer
 
 		public readonly static float PredealShowPerPlayerDT = 0.201f; // 0.01은 디버깅용
 		public readonly static float PredealShowBufferDT = 1.0f;
+
+		/// <summary>
+		/// 모두 폴드해서 이긴 사람(쇼다운 아님)의 홀카드를 숨길지(R6 일부, 표준: 비공개).
+		/// 임시 가정: 현재 클라이언트(RoomMainUi.onEnterWinnerShow)는 승자 HoleCard가 -1이어도 족보 계산(CalcHandRankType)을 해서
+		/// 예외가 날 수 있다. 클라이언트에 "HoleCard0 == -1이면 족보 계산·표시 생략" 가드가 들어간 뒤 true로 바꾼다.
+		/// </summary>
+		public const bool HideFoldWinnerHoleCards = false;
 	}
 }

@@ -112,7 +112,8 @@ namespace Game.View.GUI
 		int _myPlayerUid;
 		bool _amIPlaying; // 이번 경기에 내가 참여하고 있는가 (폴드여부 상관없음)
 		int _mySeatIdx = -1;
-		int _firstEmptySeat = -1;
+		int _firstEmptySeat = -1; // 배치 기준: 내가 앉았으면 -1, 서 있으면 첫 빈자리, 서 있는데 빈자리가 없으면 NoEmptySeatWhileStanding
+		const int NoEmptySeatWhileStanding = -2;
 		bool _hasSentShowHands = false;
 
 		BetButtonContext _bbc;
@@ -131,7 +132,9 @@ namespace Game.View.GUI
 
 			public MatchContext()
 			{
-				Debug.Log("<color=white>MatchContext Constructed: " + MyCardId0 + ", " + MyCardId1 + "</color>");
+				// 라이브 빌드에서는 핸드마다 찍히는 로그를 끈다.
+				if (!FrApplication.IsLiveMode)
+					Debug.Log("<color=white>MatchContext Constructed: " + MyCardId0 + ", " + MyCardId1 + "</color>");
 			}
 		}
 		MatchContext _match = new MatchContext();
@@ -375,6 +378,11 @@ namespace Game.View.GUI
 			_roomConfig = roomConfig;
 			_devOptions = roomDevOptions;
 
+			// 재접속(OnRelogin) 시 이전 핸드의 턴 상태가 남아 있으면 타이머 바·자동 체크/폴드가 동작하지 않으므로 초기화한다.
+			// (아래 switch에서 WaitHandAction이면 HeroSeat로 다시 채운다)
+			_handActionSent = false;
+			_handActionSeatNo = -1;
+
 			SetRoomStatus(roomStatus);
 			
 			_amIPlaying = _roomStatus.GetIfIAmPlaying();
@@ -440,9 +448,32 @@ namespace Game.View.GUI
 						_clientRoomState = ClientRoomState.HandAction;
 						_handActionSeatNo = _roomStatus.HeroSeat;
 					}
-					
+
 					break;
 
+				// 재접속 시 이전 ClientRoomState가 그대로 남지 않도록 나머지 상태도 맞춰 준다.
+				// (예: 이전 상태가 HandAction으로 남으면 승자 연출 중에 자동 체크/폴드가 나갈 수 있음)
+				case SvRoomStates.StartBuffer:
+					_clientRoomState = ClientRoomState.None;
+					break;
+				case SvRoomStates.WinnerShow:
+					// 연출은 다시 재생하지 않고, 다음 상태 전환 시 onExitWinnerShow()에서 방을 정리하게 한다.
+					_clientRoomState = ClientRoomState.WinnerShow;
+					break;
+			}
+
+			// 재접속으로 내 턴 도중에 들어온 경우: onEnterHandAction()을 거치지 않으므로 턴 표시·버튼·사운드를 복구한다.
+			if (_clientRoomState == ClientRoomState.HandAction
+				&& _handActionSeatNo >= 0 && _handActionSeatNo < _roomStatus.Seats.Count)
+			{
+				_alignedPlayerUis[_handActionSeatNo].StartPortraitTurningAnim();
+
+				HandAction dummyReserved;
+				updateActionButtons(out dummyReserved);
+
+				bool myTurn = (_roomStatus.Seats[_handActionSeatNo].PlayerUid == _myPlayerUid);
+				if (myTurn && _stateTime < GameConst.ActionTimeoutForCl)
+					SoundManager.Instance.PlaySoundClip(CachedSounds.Play_Me.Clip);
 			}
 
 			// 룸에서 재연결시엔 내가 플레이 중일 수도 있다.
@@ -458,7 +489,8 @@ namespace Game.View.GUI
 					_alignedPlayerUis[seatIdx]._cardUis[i].transform.localPosition = _frontCardPosTo[i];
 					_alignedPlayerUis[seatIdx]._cardUis[i].SetActiveEx(true);
 				}
-				Debug.Log("<color=orange>My Card Show</color>");
+				if (!FrApplication.IsLiveMode)
+					Debug.Log("<color=orange>My Card Show</color>");
 
 			}
 			Refresh();
@@ -483,7 +515,8 @@ namespace Game.View.GUI
 
 		void onPortraitLoad(long fbUserId, Texture2D tex, bool bigSize)
 		{
-			int idx = _roomStatus.Seats.FindIndex(seat => seat.PortraitEx == fbUserId);
+			// 빈자리(PlayerUid==0)는 PortraitEx가 남아 있어도 빈자리 이미지를 유지한다(초상화 해제 알림으로 기본 초상화가 덮이지 않도록).
+			int idx = _roomStatus.Seats.FindIndex(seat => seat.PortraitEx == fbUserId && seat.PlayerUid != 0);
 			if (idx != -1)
 				_alignedPlayerUis[idx].SetAsyncLoadedPortrait(tex);
 		}
@@ -870,7 +903,11 @@ namespace Game.View.GUI
 		{
 			if (_handActionSeatNo < 0 || _roomStatus.Seats.Count <= _handActionSeatNo)
 			{
-				ExceptionUtil.Throw("invalid index");
+				// 개발 단계에서는 예외로 알리고, 라이브에서는 경고만 남긴 뒤 타이머 표시만 정리하고 빠진다.
+				reportVerifyFailure("onExitHandAction invalid index:" + _handActionSeatNo);
+				clearActionTimers();
+				_handActionSeatNo = -1;
+				return;
 			}
 			var seat = _roomStatus.Seats[_handActionSeatNo];
 			_alignedPlayerUis[_handActionSeatNo].SetTimer(0);
@@ -886,15 +923,20 @@ namespace Game.View.GUI
 
 		IEnumerator onEnterWinnerShow(StateParam stateParam)
 		{
-			long lostChips = _roomStatus.GetMyCommitedThisRound();
-			long winChips = (long)_roomStatus.GetMyJudgeInfo()?.WinMoney;
+			// 관전·다음 핸드 대기 중이면 내 JudgeInfo가 없다(null). 이때 (long)캐스팅이 예외를 내 연출 전체가 멈추던 문제 수정.
+			// 칩 증감 Tracking은 이번 핸드에 참여한 경우에만 보낸다.
+			if (_amIPlaying)
+			{
+				long lostChips = _roomStatus.GetMyCommitedThisRound();
+				long winChips = (long)(_roomStatus.GetMyJudgeInfo()?.WinMoney ?? 0);
 
-			long pureWinChips = winChips - lostChips;
+				long pureWinChips = winChips - lostChips;
 
-			if (pureWinChips < 0)
-				Tracking.OnChipsSpent(-pureWinChips, _uiParam.StageId);
-			else if(pureWinChips > 0)
-				Tracking.OnChipsAcquired(pureWinChips, _uiParam.StageId);
+				if (pureWinChips < 0)
+					Tracking.OnChipsSpent(-pureWinChips, _uiParam.StageId);
+				else if(pureWinChips > 0)
+					Tracking.OnChipsAcquired(pureWinChips, _uiParam.StageId);
+			}
 
 			// Round스킵이 되어 보드카드를 펼쳐줘야 한다.
 			if (stateParam.shouldShowBoardCardFrom >= Round.Preflop)
@@ -927,10 +969,13 @@ namespace Game.View.GUI
 			}
 
 			// 팟 칩 거두는 연출 고려
-			yield return new WaitForSeconds(0.5f);
+			yield return new WaitForSeconds(GameConst.WinnerShowPotGatherDurTime);
 
 			if (!_roomStatus.Judges.IsNullOrEmpty())
 			{
+				// 승자당 연출 시간은 서버 WinnerShow 상태 시간 안에 끝나도록 계산한다(GameConst.CalcWinnerShowPerWinnerTime 참고).
+				float perWinnerShowTime = GameConst.CalcWinnerShowPerWinnerTime(_roomStatus.Judges.CountIf(j => j.IsWinner));
+
 				//if (_roomStatus.Round == (int)Round.Over)
 				{
 					foreach (var judge in _roomStatus.Judges)
@@ -944,8 +989,9 @@ namespace Game.View.GUI
 							CardId[] resultCards;
 							HandUtil.CalcHandRankType(judge.HoleCard0, judge.HoleCard1,
 								_roomStatus.CommCards.ToArray(), _roomStatus.Round, out resultCards, out resultEval);
+							// 클라 재계산 점수와 서버 점수 불일치: 개발 단계는 예외, 라이브는 경고만 남기고 서버 값(judge.Score, IsWinner)으로 진행.
 							if (resultEval != (ulong)judge.Score)
-								ExceptionUtil.Throw("EvalScore not match. eval:" + resultEval + ", judgeScore:" + judge.Score);
+								reportVerifyFailure("EvalScore not match. eval:" + resultEval + ", judgeScore:" + judge.Score);
 
 
 						}
@@ -978,7 +1024,7 @@ namespace Game.View.GUI
 						_alignedPlayerUis[seatNo].ShowWinnerFrame(true, handRank, false);
 
 						startChipFlyToWinner(seatNo, judge.WinMoney);
-						yield return new WaitForSeconds((float)GameConst.WinnerShowDurTime);
+						yield return new WaitForSeconds(perWinnerShowTime);
 
 						_winnerParticles.gameObject.SetActive(false);
 						_alignedPlayerUis[seatNo].ShowWinnerFrame(false, HandRankType.None, false);
@@ -1123,6 +1169,8 @@ namespace Game.View.GUI
 
 			if (!showPersonalUi)
 			{
+				// 서 있는데 빈자리도 없는 배치임을 기록(checkMyAlignedSeatChanged()가 매번 재배치하지 않도록)
+				_firstEmptySeat = NoEmptySeatWhileStanding;
 				for (int i = 0; i < 5; i++)
 				{
 					_alignedPlayerUis[i] = _playerUis[i];
@@ -1233,9 +1281,11 @@ namespace Game.View.GUI
 				{
 					rate = HandUtil.CalcWinRate(pocket, board, numOpponents);
 				}
-				catch (System.Exception)
+				catch (System.Exception e)
 				{
-					ExceptionUtil.Throw("CalcWinRate() Error." + " pocket:" + pocket + " board:" + board + " myCardIds:" + _match.MyCardId0 + ", " + _match.MyCardId1);
+					// 승률 표시는 보조 정보이므로 라이브에서는 경고만 남기고 기존 표시를 그대로 둔다.
+					reportVerifyFailure("CalcWinRate() Error." + " pocket:" + pocket + " board:" + board + " myCardIds:" + _match.MyCardId0 + ", " + _match.MyCardId1 + " ex:" + e.Message);
+					return;
 				}
 			}
 			else
@@ -1493,7 +1543,9 @@ namespace Game.View.GUI
 			//	_getChipsMenuBt.buttonEnabled = !_amIPlaying && !RoomBuyInProcess.IsProgressing;
 
 			_roomStatus.GetMyCards(out _match.MyCardId0, out _match.MyCardId1);
-			Debug.Log("<color=white>OnSync_RoomPredeal() GetMyCards: " + _match.MyCardId0 + ", " + _match.MyCardId1 + "</color>");
+			// 내 홀카드가 담긴 로그이므로 라이브 빌드에서는 남기지 않는다.
+			if (!FrApplication.IsLiveMode)
+				Debug.Log("<color=white>OnSync_RoomPredeal() GetMyCards: " + _match.MyCardId0 + ", " + _match.MyCardId1 + "</color>");
 
 			if (!_amIPlaying)
 				setMyPlayerNotice(I18N.Translate(LC.NOT_ENOUGH_CHIPS));
@@ -1545,23 +1597,27 @@ namespace Game.View.GUI
 
 		public void OnSync_Speech(Protocol.Sync.Speech msg)
 		{
-			StartCoroutine(showSpeechBubble(msg.PlayerUid, msg.MacroId, msg.Message));
+			showSpeechBubble(msg.PlayerUid, msg.MacroId, msg.Message);
 		}
 
 		public void OnResp_Speech(Protocol.Actions.Speech msg)
 		{
-			StartCoroutine(showSpeechBubble(_myPlayerUid, msg.MacroId, msg.Message));
+			showSpeechBubble(_myPlayerUid, msg.MacroId, msg.Message);
 		}
 
-		IEnumerator showSpeechBubble(int playerUid, int macroId, string message)
+		// 말풍선 UI(_speechBubbleUis 인덱스)별로 숨김 코루틴을 하나만 유지한다.
+		// (예전에는 같은 유저가 연달아 말하면 앞 코루틴이 2초 뒤 말풍선을 꺼서 새 말풍선이 일찍 사라졌다)
+		Coroutine[] _speechBubbleHideCoroutines;
+
+		void showSpeechBubble(int playerUid, int macroId, string message)
 		{
 			int idx = _roomStatus.Seats.FindIndex(seat => seat.PlayerUid == playerUid);
 			if (idx == -1)
-				yield break;
+				return;
 			if (macroId > 0)
 				message = ChatCDB.Instance.FindDef(macroId)?.Message;
 			if (message == null)
-				yield break;
+				return;
 			if (macroId == 0)
 			{
 				message = BannedWordsUtil.MakeFilteredText_All(BannedWordsType.Chat, message);
@@ -1571,14 +1627,29 @@ namespace Game.View.GUI
 			var ui = _alignedSpeechBubbleUis[idx];
 			ui.Setup(message);
 			ui.SetActiveEx(true);
-			yield return new WaitForSeconds(2);
-			ui.SetActiveEx(false);
+
+			int uiIdx = System.Array.IndexOf(_speechBubbleUis, ui);
+			if (uiIdx == -1)
+				return;
+			if (_speechBubbleHideCoroutines == null || _speechBubbleHideCoroutines.Length != _speechBubbleUis.Length)
+				_speechBubbleHideCoroutines = new Coroutine[_speechBubbleUis.Length];
+			if (_speechBubbleHideCoroutines[uiIdx] != null)
+				StopCoroutine(_speechBubbleHideCoroutines[uiIdx]);
+			_speechBubbleHideCoroutines[uiIdx] = StartCoroutine(hideSpeechBubbleLater(uiIdx, 2f));
+		}
+
+		IEnumerator hideSpeechBubbleLater(int uiIdx, float delay)
+		{
+			yield return new WaitForSeconds(delay);
+			_speechBubbleUis[uiIdx].SetActiveEx(false);
+			_speechBubbleHideCoroutines[uiIdx] = null;
 		}
 		//RoomStatus _nextRoomStatus;
 
 		/*IEnumerator*/void handleSyncHandAction(int actionType, int seatIdx, RoomStatus roomStatus)
 		{
-			Debug.Log("<color=white>handleSyncHandAction</color>");
+			if (!FrApplication.IsLiveMode)
+				Debug.Log("<color=white>handleSyncHandAction</color>");
 
 			// 예외상황 주의: 유저 퇴장에 의해 seatIdx가 이전 _roomStatus.Hero가 아닐 수 있음
 
@@ -1922,7 +1993,8 @@ namespace Game.View.GUI
 
 			for (int i = 0; i < _bbc.Infoes.Count; i++)
 			{
-				Debug.Log($"Build Bet Button[{i}] - {_bbc.Infoes[i].Label}");
+				if (!FrApplication.IsLiveMode)
+					Debug.Log($"Build Bet Button[{i}] - {_bbc.Infoes[i].Label}");
 				//_subBetButtons[i].buttonEnabled = true;
 				_subBetButtons[i].SetActiveEx(true);
 				_subBetButtons[i].SetText(_bbc.Infoes[i].Label);
@@ -2446,7 +2518,8 @@ namespace Game.View.GUI
 				var msg = net.msg;
 				if (msg.HistoryInfo != null)
 					_historyInfo = msg.HistoryInfo;
-				Debug.Log("<color=white>StartCoroutine(handleSyncHandAction())</color>");
+				if (!FrApplication.IsLiveMode)
+					Debug.Log("<color=white>StartCoroutine(handleSyncHandAction())</color>");
 				//StartCoroutine(handleSyncHandAction(msg.ActionType, msg.SeatIdx, msg.RoomStatus));
 				handleSyncHandAction(msg.ActionType, msg.SeatIdx, msg.RoomStatus);
 			});
@@ -2473,7 +2546,8 @@ namespace Game.View.GUI
 		{
 			FrUtil.SafeKill(_winnerTWeeners);
 
-			var nt = NumberTween.Start((float)_roomStatus.TotalPot, (float)(_roomStatus.TotalPot - winChips));
+			// float(유효숫자 약 7자리)로 넘기면 약 1,677만 초과 금액이 반올림되어 표시되므로 double로 넘긴다.
+			var nt = NumberTween.Start((double)_roomStatus.TotalPot, (double)(_roomStatus.TotalPot - winChips));
 			nt.onUpdate = (ev) =>
 			{
 				_totalPot.text = "$" + ((long)ev.number).ToMoneyStringKMBT(_baseChips);
@@ -2484,7 +2558,7 @@ namespace Game.View.GUI
 			};
 			_winnerTWeeners.Add(nt.tweener);
 
-			nt = NumberTween.Start((float)(_roomStatus.Seats[seatNo].Money - winChips), (float)_roomStatus.Seats[seatNo].Money);
+			nt = NumberTween.Start((double)(_roomStatus.Seats[seatNo].Money - winChips), (double)_roomStatus.Seats[seatNo].Money);
 			nt.onUpdate = (ev) =>
 			{
 				_alignedPlayerUis[seatNo]._remainMoney.text = "$" + ((long)ev.number).ToMoneyStringKMBT(_baseChips);
@@ -2514,13 +2588,19 @@ namespace Game.View.GUI
 						icon.GetComponentsInChildren<UITweener>().ForEach(t => { t.ResetToBeginning(); t.PlayForward(); });
 				}
 
+				// 팟별 상세는 사이드팟이 있을 때만 보인다(팟이 하나면 총 팟과 같은 값이라 중복). 0원 팟은 뺀다.
 				StringBuilder sb = new StringBuilder();
+				int potCount = 0;
 				foreach (var pot in _roomStatus.Pots)
 				{
+					if (pot <= 0)
+						continue;
+					potCount++;
 					sb.Append("$");
 					sb.Append(pot.ToMoneyStringKMBT(_baseChips));
 					sb.Append(" ");
 				}
+				_potDetail.SetActiveEx(potCount > 1);
 				_potDetail.text = sb.ToString();
 			}
 		}
@@ -2566,6 +2646,24 @@ namespace Game.View.GUI
 			_myPlayerNotice.SetActiveEx(!string.IsNullOrEmpty(msg));
 		}
 
+		// 클라 검증을 엄격하게(예외로) 처리하는 개발 단계인가.
+		// 서비스 단계가 심사(Submission) 이전이거나 개발자 옵션이 켜져 있으면 개발 단계로 본다(CDB.cs, NetUtil.cs의 단계 판별 방식과 같은 기준).
+		static bool isStrictClientVerify()
+		{
+			return FrontInfo.ServiceStage < ServiceStages.Submission || FrontInfo.DevOptionEnabled;
+		}
+
+		// 클라 검증 실패 보고. 개발 단계에서는 기존처럼 예외를 던져 바로 알 수 있게 하고,
+		// 라이브에서는 예외 팝업·연출 중단 없이 경고 로그만 남긴다(표시·판정은 서버 값을 따른다).
+		// TODO: 원격 오류 리포트 수단이 정해지면 라이브 경고도 함께 보낸다.
+		void reportVerifyFailure(string msg)
+		{
+			if (isStrictClientVerify())
+				ExceptionUtil.Throw("{0}", msg);
+			else
+				FrDebug.Warning("[RoomVerify] " + msg);
+		}
+
 		void completeStateTweeners()
 		{
 			int counter = 0;
@@ -2578,13 +2676,14 @@ namespace Game.View.GUI
 					{
 						//HOTween.Complete(tweener);
 						tweener.GoToAndPlay(tweener.position + 1);
-						Debug.Log($"<color=red>Force Complete Tweener : {tweener.target.ToString()}</color>");
+						if (!FrApplication.IsLiveMode)
+							Debug.Log($"<color=red>Force Complete Tweener : {tweener.target.ToString()}</color>");
 						counter++;
 					}
 				}
 			}
 			
-			if (counter > 0)
+			if (counter > 0 && !FrApplication.IsLiveMode)
 				Debug.Log($"<color=white>Total Force Completed Tweeners : {counter}</color>");
 		}
 
@@ -2808,13 +2907,29 @@ namespace Game.View.GUI
 
 		void checkMyAlignedSeatChanged()
 		{
-			completeStateTweeners();
-			if(_currStateCoroutine != null)
-				StopCoroutine(_currStateCoroutine);
+			// 배치 기준 자리(내가 앉았으면 -1, 아니면 첫 빈자리)가 실제로 바뀐 경우에만 연출을 정리하고 재배치한다.
+			// (예전에는 내 자리가 없을 때 RoomStatus 갱신마다 트윈 강제완료 + 상태 코루틴 중단이 일어나 관전 중 승자 연출이 끊겼다)
+			// initSeatAndPositions()에서 _firstEmptySeat를 같은 기준으로 저장한다.
+			int firstEmptySeat = (_mySeatIdx != -1) ? -1 : _roomStatus.Seats.FindIndex(seat => seat.PlayerUid == 0);
+			if (_mySeatIdx == -1 && firstEmptySeat == -1)
+				firstEmptySeat = NoEmptySeatWhileStanding;
+			if (_firstEmptySeat == firstEmptySeat)
+				return;
 
-			int firstEmptySeat = _roomStatus.Seats.FindIndex(seat => seat.PlayerUid == 0);
-			if (_firstEmptySeat != firstEmptySeat)
-				initSeatAndPositions();
+			completeStateTweeners();
+			if (_currStateCoroutine != null)
+			{
+				StopCoroutine(_currStateCoroutine);
+				_currStateCoroutine = null;
+			}
+
+			// 중단된 승자 연출이 남긴 파티클·승자 프레임 정리(재배치 후 다른 PlayerUi에 남지 않도록)
+			FrUtil.SafeKill(_winnerTWeeners);
+			_winnerParticles.gameObject.SetActive(false);
+			foreach (var ui in _allPlayerUis)
+				ui.ShowWinnerFrame(false, HandRankType.None, false);
+
+			initSeatAndPositions();
 		}
 
 		RoomBuyInProcess _roomBuyInProcess;

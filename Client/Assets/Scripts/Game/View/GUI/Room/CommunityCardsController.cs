@@ -78,7 +78,17 @@ public class CommunityCardsController : MonoBehaviour
 		
 		ui.SetActiveEx(true);
 
-		SoundManager.Instance.PlaySoundClip(CachedSounds.Play_ThrowCard.Clip);
+		// 카드가 내려와 닿는 시점(delayTime + 낙하 시간)에 재생한다.
+		// 플랍처럼 같은 프레임에 여러 장을 열면 SoundManager의 같은 프레임 중복 필터(clip + delay 기준)에 걸려 한 번만 울리므로,
+		// 카드 인덱스별 dupHint를 넘겨 장마다 따로 들리게 한다.
+		AudioClip throwCardClip = CachedSounds.Play_ThrowCard.Clip;
+		if (throwCardClip != null)
+		{
+			int dupHint = throwCardClip.GetInstanceID() + (index + 1) * 1000;
+			if (dupHint == 0)
+				dupHint = 1;
+			SoundManager.Instance.PlaySoundClip(throwCardClip, false, 1f, 1f, delayTime + _twDropDuration, dupHint);
+		}
 
 		// 1. 약간 위에서 내려옴. 점점 불투명
 		float durTime = _twDropDuration;

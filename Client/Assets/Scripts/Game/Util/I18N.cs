@@ -165,8 +165,24 @@ public static class I18N
 			div = T;
 		}
 
+		// 단위보다 작은 금액은 "0.5K"나 "0K"처럼 보이지 않도록 그대로 표시한다.
+		if (Math.Abs(money) < div)
+			return string.Format(CultureInfo.InvariantCulture, "{0:#,0}", money);
+
 		//return string.Format((lower == 0) ? "{0:#,##0}{2}" : "{0:#,##0}.{1}{2}", upper, lower2==0 ? lower1 : , symbol);
-		return string.Format("{0:#,0.###}{1}", (double)money/div, symbol);
+		return string.Format(CultureInfo.InvariantCulture, "{0:#,0.###}{1}", (double)money/div, symbol);
+	}
+
+	// 소수 둘째 자리까지 버림으로 표시한다. 예) 1,050 -> 1.05K, 1,500 -> 1.5K, 1,000 -> 1K
+	static string formatKMBT(long money, long div, char symbol)
+	{
+		long whole = money / div;
+		long frac = (money % div) * 100 / div;
+		if (frac == 0)
+			return string.Format(CultureInfo.InvariantCulture, "{0}{1}", whole, symbol);
+		if (frac % 10 == 0)
+			return string.Format(CultureInfo.InvariantCulture, "{0}.{1}{2}", whole, frac / 10, symbol);
+		return string.Format(CultureInfo.InvariantCulture, "{0}.{1:D2}{2}", whole, frac, symbol);
 	}
 
 	//public static string FormatKMBTWith1Digit(char symbol, long upper, long lower)
@@ -178,41 +194,18 @@ public static class I18N
 		
 
 		long daller = money;// / 100;
-		
+
+		// 기존 코드는 소수부를 두 자리로 맞추지 않아 1,050이 "1.5K"로 표시됐다.
 		if (daller < K)
 			return string.Format("{0}", daller);
 		else if (daller < M)
-		{
-			long lower = (daller % K) / 10;
-			if (lower == 0)
-				return string.Format("{0}K", daller / K);
-			else
-				return string.Format("{0}.{1}K", daller / K, (lower % 10 == 0) ? (lower / 10) : lower);
-		}
+			return formatKMBT(daller, K, 'K');
 		else if (daller < B)
-		{
-			long lower = ((daller / K) % K) / 10;
-			if (lower == 0)
-				return string.Format("{0}M", daller / M);
-			else
-				return string.Format("{0}.{1}M", daller / M, (lower % 10 == 0) ? (lower / 10) : lower);
-		}
+			return formatKMBT(daller, M, 'M');
 		else if (daller < T)
-		{
-			long lower = ((daller / M) % K) / 10;
-			if (lower == 0)
-				return string.Format("{0}B", daller / B);
-			else
-				return string.Format("{0}.{1}B", daller / B, (lower % 10 == 0) ? (lower / 10) : lower);
-		}
+			return formatKMBT(daller, B, 'B');
 		else
-		{
-			long lower = ((daller / B) % K) / 10;
-			if (lower == 0)
-				return string.Format("{0}T", daller / T);
-			else
-				return string.Format("{0}.{1}T", daller / T, (lower % 10 == 0) ? (lower / 10) : lower);
-		}
+			return formatKMBT(daller, T, 'T');
 	}
 
 	public static string NumberWithKMG(float f)

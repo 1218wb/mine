@@ -39,7 +39,10 @@ namespace Application.Game.Entities
 					return;
 				}
 			}
-			if (SnippetsContainer.Instance.VersionDefs.Find(v => v.ClientVer <= msg.ClientVer && v.MarketType == msg.MarketType) == null && msg.ClientVer != CLI_VER_BOT)
+			// 봇(ClientVer == -1)의 버전·ID 형식 검사 우회는 Live가 아닐 때만 허용한다.
+			bool isBotBypass = msg.ClientVer == CLI_VER_BOT && Engine.Framework.Api.ServiceType != ServiceTypes.Live;
+
+			if (SnippetsContainer.Instance.VersionDefs.Find(v => v.ClientVer <= msg.ClientVer && v.MarketType == msg.MarketType) == null && !isBotBypass)
 			{
 				msg.ErrorCode = Protocol.ErrorCode.InvalidVersion;
 				notifier.Response(msg);
@@ -53,7 +56,24 @@ namespace Application.Game.Entities
 				return;
 			}
 
-			if (!isValidLoginIdString(msg.Id) && msg.ClientVer != CLI_VER_BOT)
+			if ((string.IsNullOrEmpty(msg.Id) || !isValidLoginIdString(msg.Id)) && !isBotBypass)
+			{
+				msg.ErrorCode = Protocol.ErrorCode.BadIdFormat;
+				notifier.Response(msg);
+				return;
+			}
+
+			// 잘못된 Type으로 배열 범위 예외가 나지 않도록 검사.
+			if (msg.Type < 0 || msg.Type >= Const.AccountIdPrefixes.Length)
+			{
+				msg.ErrorCode = Protocol.ErrorCode.InvalidRequest;
+				notifier.Response(msg);
+				return;
+			}
+
+			// Facebook ID는 숫자여야 한다. (기존 long.Parse 예외 방지)
+			long fbUserId = 0;
+			if ((Const.AccountTypes)msg.Type == Const.AccountTypes.Facebook && !long.TryParse(msg.Id, out fbUserId))
 			{
 				msg.ErrorCode = Protocol.ErrorCode.BadIdFormat;
 				notifier.Response(msg);
@@ -86,7 +106,7 @@ namespace Application.Game.Entities
 
 				if (loginQ.i_AccountType == Const.AccountTypes.Facebook)
 				{
-					loginQ.i_FbUserId = long.Parse(msg.Id);
+					loginQ.i_FbUserId = fbUserId;
 					loginQ.i_SocialNickname = msg.Nickname;
 					loginQ.i_CreateAccountOp = (Const.CreateAccountOps)msg.CreateAccountOp;
 				}
@@ -168,7 +188,18 @@ namespace Application.Game.Entities
 				{
 					DateTime mailTimeFrom = ServerClock.Time - TimeSpan.FromDays(MiscCDB.Instance.MailExpirationDays);
 					GetPersonalMailsCountQuery mailCountQuery = new GetPersonalMailsCountQuery() { i_PlayerId = Player.Id, i_TimeFrom = mailTimeFrom };
-					Player.MailNoti = mailCountQuery.o_Count;
+					// 기존: Execute()를 호출하지 않아 o_Count(0)가 그대로 들어가 개별 메일 수가 항상 0이었다.
+					// 메일 수 재계산 실패가 로그인 전체를 막지 않도록 예외는 기록만 하고 기존 값을 유지한다.
+					try
+					{
+						mailCountQuery.Execute();
+						if (!mailCountQuery.HasError)
+							Player.MailNoti = mailCountQuery.o_Count;
+					}
+					catch (Exception e)
+					{
+						Console.WriteLine("GetPersonalMailsCountQuery failed: " + e.Message);
+					}
 				}
 			};
 
@@ -225,10 +256,21 @@ namespace Application.Game.Entities
 				// 룸 내에서의 재연결을 위한 로그인인 경우
 				if (msg.EnterRoom != null)
 				{
+					// 재접속 입력(RoomUid, StageId) 검증. 잘못되면 룸 레이어로 보내지 않고 로그인만 완료한다.
+					Protocol.ErrorCode reenterValidation = ValidateReEnterRoom(msg.EnterRoom, out StageDef reenterStageDef);
+					if (reenterValidation != Protocol.ErrorCode.None)
+					{
+						msg.EnterRoom.ErrorCode = reenterValidation;
+						fn_LeagueLoginAndResponse();
+						return;
+					}
+
 					BeginResponse();
-					ReEnterRoom(msg.EnterRoom, (rr) => {
-						msg.EnterRoom.ErrorCode = msg.ErrorCode;
-						bool reenterOk = msg.ErrorCode == Protocol.ErrorCode.None;
+					ReEnterRoom(msg.EnterRoom, reenterStageDef, (rr) => {
+						// 기존: msg.ErrorCode(로그인 결과)를 그대로 써서 룸 입장 실패를 성공으로 처리했다.
+						Protocol.ErrorCode reenterErr = rr.ErrorCode != Protocol.ErrorCode.None ? rr.ErrorCode : rr.o_ErrorCode;
+						msg.EnterRoom.ErrorCode = reenterErr;
+						bool reenterOk = reenterErr == Protocol.ErrorCode.None;
 						if (reenterOk)
 						{
 							this.RoomUid = rr.o_RoomUid;

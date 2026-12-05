@@ -16,7 +16,7 @@
 {
 	"id":996280380,
 	"idString":"TITLE_SUB",
-	"text":"챔피언 쉽"
+	"text":"챔피언십"
 },
 {
 	"id":-2002384485,
@@ -1317,6 +1317,11 @@
 	"id":-1191356293,
 	"idString":"AD_HAS_PROBLEM_LOADING_VIDEO",
 	"text":"오류가 발생했습니다."
+},
+{
+	"id":-171408670,
+	"idString":"OPEN_CARD",
+	"text":"카드 공개"
 }
 
 ]

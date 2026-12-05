@@ -14,8 +14,40 @@ namespace Application.Game.Entities
 	{
 		public void OnMessage(INotifier notifier, EndPurchase msg)
 		{
-			if (msg.ErrorTestCode == "Up to IAP")
+			bool isLive = Engine.Framework.Api.ServiceType == ServiceTypes.Live;
+
+			// 예외상황 테스트 코드(ErrorTestCode)는 Live에서 무시한다.
+			string errorTestCode = isLive ? string.Empty : (msg.ErrorTestCode ?? string.Empty);
+
+			if (errorTestCode == "Up to IAP")
 				return;
+
+			// 영수증은 저장 전에 형식부터 확인한다. (기존: 역직렬화 예외가 OnException까지 올라감)
+			GoogleInAppPurchaseData receipt = null;
+			try
+			{
+				if (!string.IsNullOrEmpty(msg.Receipt))
+					receipt = JsonConvert.DeserializeObject<GoogleInAppPurchaseData>(msg.Receipt);
+			}
+			catch (System.Exception)
+			{
+				receipt = null;
+			}
+			bool isSampleDataReq = msg.IsSampleData && Engine.Framework.Api.ServiceType == ServiceTypes.Dev;
+			if (receipt == null || string.IsNullOrEmpty(receipt.productId) || (!isSampleDataReq && string.IsNullOrEmpty(receipt.purchaseToken)))
+			{
+				msg.ErrorCode = Protocol.ErrorCode.PurchaseVerificationFailed;
+				notifier.Response(msg);
+				return;
+			}
+
+			// 구매 테스트용 앱(iuworld)의 영수증은 Live에서 받지 않는다.
+			if (isLive && (msg.AppId ?? string.Empty).Contains("iuworld"))
+			{
+				msg.ErrorCode = Protocol.ErrorCode.PurchaseVerificationFailed;
+				notifier.Response(msg);
+				return;
+			}
 
 			SaveReceiptQuery saveReceiptQuery = new SaveReceiptQuery();
 			saveReceiptQuery.i_PurchaseId = msg.PurchaseId;
@@ -41,15 +73,14 @@ namespace Application.Game.Entities
 					return;
 				}
 
-				bool isSampleData = msg.IsSampleData && Engine.Framework.Api.ServiceType == ServiceTypes.Dev;
+				// 샘플 데이터(에디터 테스트)는 Dev에서만.
+				bool isSampleData = isSampleDataReq;
 
-				if (msg.ErrorTestCode == "Up to SaveReceipt")
+				if (errorTestCode == "Up to SaveReceipt")
 					return;
 
-				// 구글 검증
-				GoogleInAppPurchaseData receipt = JsonConvert.DeserializeObject<GoogleInAppPurchaseData>(msg.Receipt);
-
-				PurchaseVerification.Request req = new PurchaseVerification.Request() { i_Receipt = receipt, i_AppId = msg.AppId, i_IsSampleData = isSampleData };
+				// 구글 검증 (구매 상태·payload의 purchaseId까지 확인)
+				PurchaseVerification.Request req = new PurchaseVerification.Request() { i_Receipt = receipt, i_AppId = msg.AppId, i_IsSampleData = isSampleData, i_ExpectedPurchaseId = msg.PurchaseId };
 				req.DoRequest(() =>
 				{
 					if(req.ErrorNo != 0)
@@ -59,16 +90,16 @@ namespace Application.Game.Entities
 						return;
 					}
 
-					if (msg.ErrorTestCode == "Up to Verification")
+					if (errorTestCode == "Up to Verification")
 						return;
 
-					giveRewardsAndEndPurchase(notifier, msg);
+					giveRewardsAndEndPurchase(notifier, msg, receipt, isSampleData, errorTestCode);
 				});
 
 			});
 		}
 
-		void giveRewardsAndEndPurchase(INotifier notifier, EndPurchase msg)
+		void giveRewardsAndEndPurchase(INotifier notifier, EndPurchase msg, GoogleInAppPurchaseData receipt, bool isSampleData, string errorTestCode)
 		{
 			EndPurchaseQuery query = new EndPurchaseQuery();
 
@@ -76,13 +107,16 @@ namespace Application.Game.Entities
 
 			query.i_PurchaseId = msg.PurchaseId;
 			query.i_ShopCDB = ShopCDB.Instance; //Query 쓰레드에서 CDB를 사용해야 하므로 인스턴스를 미리 꺼내둔다.
-			
+			// 영수증 productId ↔ purchases 행 ProductId 대조, 같은 purchaseToken 재사용 방지에 사용
+			query.i_ReceiptProductId = receipt.productId;
+			query.i_PurchaseToken = isSampleData ? null : receipt.purchaseToken;
+
 			query.ExecuteAsync(this, () =>
 			{
 				this.Player.Money += query.o_MoneyDelta;
 				this.Player.PurchasingId = 0;
 
-				if (msg.ErrorTestCode == "Up to GiveRewards")
+				if (errorTestCode == "Up to GiveRewards")
 					return;
 
 				msg.WealthStatus = BuildWealthStatus();
