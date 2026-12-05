@@ -671,8 +671,8 @@ public class AssetBundleBuilder : EditorWindow
 
 	private static AssetBundleManifest _BuildAssetBundles(List<AssetBundleInfoEx> rebuildList, DateTime currentTime, BuildTarget eBuildTarget, bool forceRebuild)
 	{
-		BuildAssetBundleOptions options = BuildAssetBundleOptions.DeterministicAssetBundle
-														| BuildAssetBundleOptions.UncompressedAssetBundle;
+		// DeterministicAssetBundle은 Unity 5 이후 항상 적용되어 옵션에서 제거
+		BuildAssetBundleOptions options = BuildAssetBundleOptions.UncompressedAssetBundle;
 
 		if (forceRebuild)
 			options |= BuildAssetBundleOptions.ForceRebuildAssetBundle;

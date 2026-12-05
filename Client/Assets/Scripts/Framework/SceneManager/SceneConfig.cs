@@ -70,7 +70,7 @@ public class SceneConfig : MonoBehaviour
 		
 //		if (SceneLoadingManager.GetLoadedSceneName() == SceneNames.Title)
 //		{
-//			UIPanel panel = GameObject.FindObjectOfType<UIPanel>();
+//			UIPanel panel = GameObject.FindFirstObjectByType<UIPanel>();
 //			if (panel != null)
 //			{
 //				FrDebug.Error("타이틀씬을 실행하기 위해서 'MainFrame'을 미리 삭제하고 시작하십시오!!");

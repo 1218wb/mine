@@ -30,7 +30,7 @@ public class CIShowScene : MonoBehaviour
 	{
 		UpdateResolution();
         /*--
-		var reporter = FindObjectOfType<Reporter>();
+		var reporter = FindFirstObjectByType<Reporter>();
 		if (reporter != null)
 			reporter.enabled = false;
         --*/

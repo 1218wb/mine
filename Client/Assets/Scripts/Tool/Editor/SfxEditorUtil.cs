@@ -46,8 +46,8 @@ public class SfxEditorUtil
 	//	GameObject root = GameObject.Find("_SFX_ROOT_");
 	//	if (root == null)
 	//	{
-	//		//Camera cam = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
-	//		SfxManager sfxMgr = GameObject.FindObjectOfType(typeof(SfxManager)) as SfxManager;
+	//		//Camera cam = GameObject.FindFirstObjectByType(typeof(Camera)) as Camera;
+	//		SfxManager sfxMgr = GameObject.FindFirstObjectByType(typeof(SfxManager)) as SfxManager;
 	//		if (sfxMgr == null)
 	//		{
 	//			SfxUtil.Log("GetSfxRootObject() - cannot find SfxManager");
@@ -65,9 +65,9 @@ public class SfxEditorUtil
 		
 	//	if (root == null)
 	//	{
-	//		//UIRoot root = GameObject.FindObjectOfType(typeof(UIRoot)) as UIRoot;
-	//		//Camera parentObj = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
-	//		SfxManager parentObj = GameObject.FindObjectOfType(typeof(SfxManager)) as SfxManager;
+	//		//UIRoot root = GameObject.FindFirstObjectByType(typeof(UIRoot)) as UIRoot;
+	//		//Camera parentObj = GameObject.FindFirstObjectByType(typeof(Camera)) as Camera;
+	//		SfxManager parentObj = GameObject.FindFirstObjectByType(typeof(SfxManager)) as SfxManager;
 	//		if (parentObj == null)
 	//		{
 	//			SfxUtil.Log("GetSfxEditRootObject() - Cannot Find SfxManager Object");
@@ -123,7 +123,7 @@ public class SfxEditorUtil
 
 	static public Sfx FindOwnerContainer(GameObject go)
 	{
-		// ÀÚ½ÅÀÌ ¼Ò¼ÓµÈ SfxCotnainer¸¦ ¸®ÅÏ
+		// ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½Ò¼Óµï¿½ SfxCotnainerï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 		Transform t = go.transform;
 		while (t != null)
 		{
@@ -137,10 +137,10 @@ public class SfxEditorUtil
 
 	static public void ApplyPrefab(GameObject target)
 	{
-		// SfxÆíÁý ÈÄ ½ÇÇà¸ðµå ÀüÈ¯½Ã prefab instance¶ó¸é ¹æ±Ý º¯°æÇß´ø propertyµéÀÇ °ªÀ» ÀÒ¾î¹ö¸®°í p
-		// refab ÆÄÀÏÀÇ property·Î ´ëÃ¼µÇ±â ¶§¹®¿¡ prefab apply¸¦ ¸ÕÀú ÇØ ÁÙ ÇÊ¿ä°¡ ÀÖ´Ù
+		// Sfxï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ï¿½ï¿½ prefab instanceï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ propertyï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ò¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ p
+		// refab ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ propertyï¿½ï¿½ ï¿½ï¿½Ã¼ï¿½Ç±ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ prefab applyï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½Ê¿ä°¡ ï¿½Ö´ï¿½
 
-		return; // Prefab Apply¹öÆ°¿¡ ÇØ´çÇÏ´Â µ¿ÀÛÀ» ¾ÆÁ÷ Ã£Áö ¸øÇß´Ù
+		return; // Prefab Applyï¿½ï¿½Æ°ï¿½ï¿½ ï¿½Ø´ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Ã£ï¿½ï¿½ ï¿½ï¿½ï¿½ß´ï¿½
 
 		//if(PrefabUtility.GetPrefabType(target) != PrefabType.PrefabInstance)
 		//    return;

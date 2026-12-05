@@ -40,7 +40,8 @@ public class CustomAssetPostprocessor : AssetPostprocessor
 			importer.animationPositionError = 2;
 			importer.animationScaleError = 2;
 			importer.isReadable = false;
-			importer.importMaterials = false;
+			// importMaterials = false 와 동일 (Unity 2019.3+ API)
+			importer.materialImportMode = ModelImporterMaterialImportMode.None;
 			isAssetProcessed = true;
 		}
 	}

@@ -10,7 +10,7 @@ public class UI3DRootUtil
 			return UI3DRoot.Instance;
 
 		// Edit mode
-		return GameObject.FindObjectOfType<UI3DRoot>();
+		return GameObject.FindFirstObjectByType<UI3DRoot>();
 	}
 	public static bool CreateUI3DTree()
 	{

@@ -168,6 +168,13 @@ public class PurchaseManager : MonoBehaviour, IStoreListener
 		GameEvents.onUnityPurchasingInitialized();
 	}
 
+	// IAP 4.x에서 추가된 오버로드. 상세 메시지만 로그로 남기고 기존 처리와 동일하게 동작한다.
+	void IStoreListener.OnInitializeFailed(InitializationFailureReason error, string message)
+	{
+		Debug.Log($"IAP Failed to Initialize: {error} / {message}");
+		((IStoreListener)this).OnInitializeFailed(error);
+	}
+
 	void resolvePurchase(BoolCallbackType onComplete)
 	{
 		// 서버가 구매중으로 인식하고 있는 상태. 만약 영수증 데이터가 있다면 Protocol.EndPurchase 요청하여 서버측 구매프로세스를

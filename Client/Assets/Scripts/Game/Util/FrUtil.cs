@@ -222,7 +222,7 @@ public static class FrUtil
 		{
 			while (true)
 			{
-				GameObject rootObj = (GameObject)UnityEngine.Object.FindObjectOfType(typeof(GameObject));
+				GameObject rootObj = (GameObject)UnityEngine.Object.FindFirstObjectByType(typeof(GameObject));
 				if (rootObj == null)
 					break;
 				GameObject.DestroyImmediate(rootObj);
@@ -470,7 +470,7 @@ public static class FrUtil
 		return mainFrame.gameObject.GetComponent<AudioListener>();
 
 		/**
-		AudioListener listener = null;// GameObject.FindObjectOfType(typeof(AudioListener)) as AudioListener;
+		AudioListener listener = null;// GameObject.FindFirstObjectByType(typeof(AudioListener)) as AudioListener;
 
 		//if (listener != null)
 		//	return listener;
@@ -505,7 +505,7 @@ public static class FrUtil
 		{
 			cam = Camera.main;
 			if (cam == null)
-				cam = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
+				cam = GameObject.FindFirstObjectByType(typeof(Camera)) as Camera;
 			if (cam != null)
 				listener = cam.gameObject.AddComponent<AudioListener>();
 
@@ -513,7 +513,7 @@ public static class FrUtil
 				return listener;
 		}
 
-		return GameObject.FindObjectOfType(typeof(AudioListener)) as AudioListener;
+		return GameObject.FindFirstObjectByType(typeof(AudioListener)) as AudioListener;
 		**/
 	}
 
@@ -610,7 +610,7 @@ public static class FrUtil
 
 	public static T FindTypeInScene<T>(string name) where T : Component
 	{
-		Object[] objs = GameObject.FindObjectsOfType(typeof(T));
+		Object[] objs = GameObject.FindObjectsByType(typeof(T), FindObjectSortMode.InstanceID);
 		for (int i = 0; i < objs.Length; i++)
 			if (objs[i].name == name)
 				return objs[i] as T;

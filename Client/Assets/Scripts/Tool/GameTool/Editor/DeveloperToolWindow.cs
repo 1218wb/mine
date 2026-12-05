@@ -520,17 +520,17 @@ public class DeveloperToolWindow : EditorWindow
 
 		DeveloperConfig config = DeveloperConfig.Instance;
 		if (GUILayout.Button("랭킹을 더미로 채우기", GUILayout.Width(200)))
-			GameObject.FindObjectOfType<RankingBoardUi>().Test_FillDummyPlayers();
+			GameObject.FindFirstObjectByType<RankingBoardUi>().Test_FillDummyPlayers();
 
 		
 		if (GUILayout.Button("Show LevelUp", GUILayout.Width(200)))
 			GameEvents.OnLevelModified();
 		if (GUILayout.Button("랭킹업 테스트", GUILayout.Width(200)))
-			GameObject.FindObjectOfType<RankingBoardUi>().Test_RankingElevationTween();
+			GameObject.FindFirstObjectByType<RankingBoardUi>().Test_RankingElevationTween();
 
 		GUILayout.Space(10);
 		if (GUILayout.Button("Refresh scrollview", GUILayout.Width(200)))
-			GameObject.FindObjectOfType<RankingBoardUi>().RefreshScrollViewKeepingPos();
+			GameObject.FindFirstObjectByType<RankingBoardUi>().RefreshScrollViewKeepingPos();
 		GUILayout.Space(10);
 		if (GUILayout.Button("Hide ActionBt", GUILayout.Width(200)))
 			((RoomMainUi)GuiManager.Instance.FindUi(UiId.RoomMainUi)).setActionButtonState(RoomMainUi.ActionMenuState.None);

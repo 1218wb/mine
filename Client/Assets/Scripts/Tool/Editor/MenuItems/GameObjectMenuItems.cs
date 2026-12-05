@@ -60,7 +60,7 @@ public class GameObjectMenuItems {
 	{
 		bool skillTestSceneMode = false;
 
-		SceneConfig sceneConfig = GameObject.FindObjectOfType(typeof(SceneConfig)) as SceneConfig;
+		SceneConfig sceneConfig = GameObject.FindFirstObjectByType(typeof(SceneConfig)) as SceneConfig;
 		if (sceneConfig != null && sceneConfig._sceneId == SceneId.SkillTestScene)
 			skillTestSceneMode = true;
 
@@ -70,7 +70,7 @@ public class GameObjectMenuItems {
 			return;
 		}
 		//// Create WorldSpaceUiDrawer (스킬 테스트씬)
-		//SceneConfig sceneConfig = GameObject.FindObjectOfType(typeof(SceneConfig)) as SceneConfig;
+		//SceneConfig sceneConfig = GameObject.FindFirstObjectByType(typeof(SceneConfig)) as SceneConfig;
 		//if(sceneConfig != null && sceneConfig._sceneId == SceneId.SkillTestScene)
 		//{
 		//	GameObject wsUiDrawer = new GameObject("WorldSpaceUiDrawer.");

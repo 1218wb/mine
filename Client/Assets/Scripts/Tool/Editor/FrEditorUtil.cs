@@ -337,7 +337,7 @@ public class FrEditorUtil
 	{
 		// UIRoot 생성
 		GameObject goRoot;
-		UIRoot uiRoot = GameObject.FindObjectOfType(typeof(UIRoot)) as UIRoot;
+		UIRoot uiRoot = GameObject.FindFirstObjectByType(typeof(UIRoot)) as UIRoot;
 		if (uiRoot == null)
 		{
 			goRoot = new GameObject("UI Root", typeof(UIRoot), typeof(UIPanel));
@@ -352,14 +352,14 @@ public class FrEditorUtil
 		}
 
 		// 카메라 생성
-		Camera[] cams = GameObject.FindObjectsOfType(typeof(Camera)) as Camera[];
+		Camera[] cams = GameObject.FindObjectsByType(typeof(Camera), FindObjectSortMode.InstanceID) as Camera[];
 		foreach (var cam in cams)
 		{
 			if (cam.GetComponent<UICamera>() == null)
 				GameObject.DestroyImmediate(cam.gameObject);
 		}
 
-		UICamera uiCamera = GameObject.FindObjectOfType(typeof(UICamera)) as UICamera;
+		UICamera uiCamera = GameObject.FindFirstObjectByType(typeof(UICamera)) as UICamera;
 		if (uiCamera == null)
 		{
 			Camera cam = new GameObject("Camera", typeof(Camera)).GetComponent<Camera>();// NGUITools.AddChild<Camera>(root);

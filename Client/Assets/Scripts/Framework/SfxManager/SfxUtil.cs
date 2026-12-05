@@ -154,12 +154,12 @@ public class SfxUtil
 
 		if (m_audioListener == null)
 		{
-			m_audioListener = GameObject.FindObjectOfType(typeof(AudioListener)) as AudioListener;
+			m_audioListener = GameObject.FindFirstObjectByType(typeof(AudioListener)) as AudioListener;
 
 			if (m_audioListener == null)
 			{
 				Camera cam = Camera.main;
-				if (cam == null) cam = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
+				if (cam == null) cam = GameObject.FindFirstObjectByType(typeof(Camera)) as Camera;
 				if (cam != null) m_audioListener = cam.gameObject.AddComponent<AudioListener>();
 			}
 		}
@@ -388,7 +388,7 @@ public class SfxUtil
 //        //}
 //        #endregion
 //        // SfxManager 바인더오브젝트로 카메라를 이용함
-//        Camera cam = Object.FindObjectOfType(typeof(Camera)) as Camera;
+//        Camera cam = Object.FindFirstObjectByType(typeof(Camera)) as Camera;
 //        GameObject go = cam ? cam.gameObject : null;
 //        if (!go)
 //        {

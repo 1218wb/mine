@@ -110,7 +110,7 @@ public class MyAssetModificationProcessor : UnityEditor.AssetModificationProcess
 	// 씬 저장시(SceneConfig가 있으면 씬으로 본다) 구분 체크사항들
 	static bool _TestScene()
 	{
-		SceneConfig sceneConfig = GameObject.FindObjectOfType<SceneConfig>();
+		SceneConfig sceneConfig = GameObject.FindFirstObjectByType<SceneConfig>();
 
 		// SceneConfig가 없으면 비표준 씬이므로 어떠한 체크도 안함.
 		if (sceneConfig == null)
@@ -123,7 +123,7 @@ public class MyAssetModificationProcessor : UnityEditor.AssetModificationProcess
 		}
 		if (sceneConfig._sceneId != SceneId.SkillTestScene)
 		{
-			if (GameObject.FindObjectOfType<MainFrame>() != null)
+			if (GameObject.FindFirstObjectByType<MainFrame>() != null)
 			{
 				FrEditorUtil.MsgBox("MainFrame을 제거하고 저장해 주세요.");
 				return false;

@@ -6,10 +6,6 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using AOT;
 
-#if UNITY_EDITOR || UNITY_IOS 
-using LocalNotification = UnityEngine.iOS.LocalNotification;
-#endif
-
 public class FrIOSPlugin : MonoBehaviour
 {
     private const string PushId = "PushId";

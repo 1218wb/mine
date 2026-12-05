@@ -15,7 +15,7 @@ public class MainframeUtil
 			return MainFrame.Instance;
 
 		// Edit mode
-		return GameObject.FindObjectOfType<MainFrame>();
+		return GameObject.FindFirstObjectByType<MainFrame>();
 	}
 	static public bool CreateMainFrameTree(bool skillTestSceneMode = false)
 	{
@@ -400,7 +400,7 @@ public class MainframeUtil
 	//{
 	//	UIRoot uiRoot = UIRoot.list[0];
 
-	//	DummyUIRoot dummyUiRoot = GameObject.FindObjectOfType<DummyUIRoot>();
+	//	DummyUIRoot dummyUiRoot = GameObject.FindFirstObjectByType<DummyUIRoot>();
 	//	//GameObject dummyRootGo = GameObject.Find("DummyUIRoot");
 	//	if (dummyUiRoot == null)
 	//	{
@@ -431,7 +431,7 @@ public class MainframeUtil
 	static void _CreateWorldSpaceUiDrawer()
 	{
 		// Create WorldSpaceUiDrawer (스킬 테스트씬)
-		SceneConfig sceneConfig = GameObject.FindObjectOfType(typeof(SceneConfig)) as SceneConfig;
+		SceneConfig sceneConfig = GameObject.FindFirstObjectByType(typeof(SceneConfig)) as SceneConfig;
 		if (sceneConfig != null && sceneConfig._sceneId == SceneId.SkillTestScene)
 		{
 			GameObject wsUiDrawer = new GameObject("WorldSpaceUiDrawer.");

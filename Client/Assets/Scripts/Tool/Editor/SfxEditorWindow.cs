@@ -35,7 +35,7 @@ public class SfxEditorWindow : EditorWindow
 		if (e.type == EventType.MouseDown)
 		{
 			FrDebug.Log("MouseDown");
-			UICamera cam = GameObject.FindObjectOfType(typeof(UICamera)) as UICamera;
+			UICamera cam = GameObject.FindFirstObjectByType(typeof(UICamera)) as UICamera;
 			if (cam)
 			{
 				

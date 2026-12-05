@@ -51,9 +51,11 @@ public static class ObsoleteUtil
 		//FrResources.Instance.UnLoadLevelAsync(name);
 	}
 
+	// Unity 6에서는 셰이더 소스 문자열로 머티리얼을 만들 수 없다. 현재 호출하는 곳이 없어 오류 로그만 남긴다.
 	public static Material CreateMaterialByShaderText(string text)
 	{
-		return new Material(text);
+		Debug.LogError("CreateMaterialByShaderText is not supported. Use a Shader asset instead.");
+		return null;
 	}
 
 	//public static void UniWebViewPlugin_InputEvent(string name, int x, int y, float deltaY, 
@@ -97,7 +99,8 @@ public static class ObsoleteUtil
 	}
 	public static void TextureImporterSettings_set_textureFormat_to_AutomaticTruecolor(TextureImporterSettings settings)
 	{
-		settings.textureFormat = TextureImporterFormat.AutomaticTruecolor;
+		// AutomaticTruecolor 제거로 동일한 무압축 트루컬러 포맷 지정
+		settings.textureFormat = TextureImporterFormat.RGBA32;
 	}
 
 #endif

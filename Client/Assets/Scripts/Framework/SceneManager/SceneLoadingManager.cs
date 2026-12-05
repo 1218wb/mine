@@ -345,7 +345,7 @@ public class SceneLoadingManager : MonoBehaviour
 			//SceneManager.Instance._Init();
 		}
 
-		//SceneConfig sceneConfig = GameObject.FindObjectOfType<SceneConfig>();
+		//SceneConfig sceneConfig = GameObject.FindFirstObjectByType<SceneConfig>();
 		//if (sceneConfig != null)
 		//{
 		//	SceneManager sceneCtrl = sceneConfig.GetComponent<SceneManager>();

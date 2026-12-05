@@ -24,7 +24,7 @@ public class SceneDataInspector : Editor
 			{
 				GUILayout.FlexibleSpace();
 				if (GUILayout.Button("모두 찾기", GUILayout.Width(200)))
-					sceneData._particleSystems = GameObject.FindObjectsOfType<ParticleSystem>();
+					sceneData._particleSystems = GameObject.FindObjectsByType<ParticleSystem>(FindObjectSortMode.InstanceID);
 			}
 			GUILayout.EndHorizontal();
 

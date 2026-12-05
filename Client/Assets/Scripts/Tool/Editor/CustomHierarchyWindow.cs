@@ -96,7 +96,7 @@ public class MyHierarchyIcon
 		if (showPanelIcon == false)
 			return;
 
-		Animation[] animations = FindObjectsOfTypeAll<Animation>();// GameObject.FindObjectsOfType<Animation>();
+		Animation[] animations = FindObjectsOfTypeAll<Animation>();// GameObject.FindObjectsByType<Animation>(FindObjectSortMode.InstanceID);
 		foreach (Animation anim in animations)
 		{
 			if (anim == null)
@@ -117,23 +117,23 @@ public class MyHierarchyIcon
 				}
 			}
 		}
-		//PrefabTag[] prefabTags = FindObjectsOfTypeAll<PrefabTag>();//GameObject.FindObjectsOfType<PrefabTag>();
+		//PrefabTag[] prefabTags = FindObjectsOfTypeAll<PrefabTag>();//GameObject.FindObjectsByType<PrefabTag>(FindObjectSortMode.InstanceID);
 		//foreach (PrefabTag tag in prefabTags)
 		//{
 		//	_nestedPrefabObjects.Add(tag.gameObject.GetInstanceID());
 		//}
 
-		ResolutionAnchor[] anchors = FindObjectsOfTypeAll<ResolutionAnchor>();//GameObject.FindObjectsOfType<ResolutionAnchor>();
+		ResolutionAnchor[] anchors = FindObjectsOfTypeAll<ResolutionAnchor>();//GameObject.FindObjectsByType<ResolutionAnchor>(FindObjectSortMode.InstanceID);
 		foreach (ResolutionAnchor anchor in anchors)
 		{
 			_resolutionAnchorObjects.Add(anchor.gameObject.GetInstanceID(), anchor._alignFlags);
 		}
-		UIAnchor[] uiAnchors = FindObjectsOfTypeAll<UIAnchor>();//GameObject.FindObjectsOfType<ResolutionAnchor>();
+		UIAnchor[] uiAnchors = FindObjectsOfTypeAll<UIAnchor>();//GameObject.FindObjectsByType<ResolutionAnchor>(FindObjectSortMode.InstanceID);
 		foreach (UIAnchor anchor in uiAnchors)
 		{
 			_uiAnchorObjects.Add(anchor.gameObject.GetInstanceID(), anchor.side);
 		}
-		UIWidget[] widgets = FindObjectsOfTypeAll<UIWidget>();//GameObject.FindObjectsOfType<UIWidget>();
+		UIWidget[] widgets = FindObjectsOfTypeAll<UIWidget>();//GameObject.FindObjectsByType<UIWidget>(FindObjectSortMode.InstanceID);
 		foreach (UIWidget widget in widgets)
 		{
 			if (_WidgetUseAnchor(widget))

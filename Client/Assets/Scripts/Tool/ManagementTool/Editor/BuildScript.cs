@@ -641,7 +641,7 @@ public static class BuildScript
 
 #if USE_PRO
 		PlayerSettings.Android.showActivityIndicatorOnLoading = AndroidShowActivityIndicatorOnLoading.DontShow;
-		PlayerSettings.iOS.showActivityIndicatorOnLoading = iOSShowActivityIndicatorOnLoading.WhiteLarge;
+		PlayerSettings.iOS.showActivityIndicatorOnLoading = iOSShowActivityIndicatorOnLoading.Large;
 		PlayerSettings.iOS.requiresFullScreen = true;
 		//PlayerSettings.SplashScreen.show = false;
 #endif
@@ -671,7 +671,7 @@ public static class BuildScript
 		PlayerSettings.Android.preferredInstallLocation = AndroidPreferredInstallLocation.Auto;
 
 		if (EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android)
-			PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, il2cpp ? ScriptingImplementation.IL2CPP : ScriptingImplementation.Mono2x);
+			PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, il2cpp ? ScriptingImplementation.IL2CPP : ScriptingImplementation.Mono2x);
 
 		PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
 		PlayerSettings.iOS.targetOSVersionString = "10.0"; // minimum target OS version 고정 하기로 함 fixed.
@@ -681,7 +681,7 @@ public static class BuildScript
 		///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		// Define심볼
 		string backupDefineSymbols = 
-			UnityEditor.PlayerSettings.GetScriptingDefineSymbolsForGroup(FrApplication.IsIPhone ? BuildTargetGroup.iOS: BuildTargetGroup.Android);
+			UnityEditor.PlayerSettings.GetScriptingDefineSymbols(FrApplication.IsIPhone ? UnityEditor.Build.NamedBuildTarget.iOS : UnityEditor.Build.NamedBuildTarget.Android);
 		{
 			string defaultDefineSymbols = "";
 
@@ -714,9 +714,9 @@ public static class BuildScript
 				defaultDefineSymbols += ";USE_DEBUG_KEYSTORE";
 
 			if (FrApplication.IsIPhone)
-				UnityEditor.PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.iOS, defaultDefineSymbols);
+				UnityEditor.PlayerSettings.SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.iOS, defaultDefineSymbols);
 			else
-				UnityEditor.PlayerSettings.SetScriptingDefineSymbolsForGroup(BuildTargetGroup.Android, defaultDefineSymbols);
+				UnityEditor.PlayerSettings.SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.Android, defaultDefineSymbols);
 		}
 
 		///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -767,7 +767,7 @@ public static class BuildScript
 		///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		// 안드로이드 빌드 시스템 설정 ( Gradle, ADT )
 		EditorUserBuildSettings.androidBuildSystem = AndroidBuildSystem.Gradle;
-		EditorUserBuildSettings.iOSBuildConfigType = iOSBuildType.Release;
+		EditorUserBuildSettings.iOSXcodeBuildConfig = XcodeBuildConfig.Release;
 		///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 		///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -805,7 +805,7 @@ public static class BuildScript
 		}
 
 		// DEV_MODE가 LIVE_MODE로 바뀌어 불편하므로 원상복귀.
-		UnityEditor.PlayerSettings.SetScriptingDefineSymbolsForGroup(FrApplication.IsIPhone ? BuildTargetGroup.iOS: BuildTargetGroup.Android, backupDefineSymbols);
+		UnityEditor.PlayerSettings.SetScriptingDefineSymbols(FrApplication.IsIPhone ? UnityEditor.Build.NamedBuildTarget.iOS : UnityEditor.Build.NamedBuildTarget.Android, backupDefineSymbols);
 	}
 
 	static string GetRevision()

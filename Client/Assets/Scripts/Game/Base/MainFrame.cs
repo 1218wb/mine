@@ -489,7 +489,7 @@ public partial class MainFrame : MonoBehaviour {
 
 		//_initialized = true;
 		/*
-		SceneConfig sceneConfig = FindObjectOfType<SceneConfig>();
+		SceneConfig sceneConfig = FindFirstObjectByType<SceneConfig>();
 		if (sceneConfig != null)
 		{
 			Camera cam = GetWorldCamera();
@@ -751,7 +751,7 @@ public partial class MainFrame : MonoBehaviour {
 		//테스트를 위한 씬 실행시, MainFrame과 SceneConfig가 동시에 실행되지 않게끔 체크
 		if (!_createdAtRunTime)
 		{
-			SceneConfig sceneConfig = FindObjectOfType<SceneConfig>();
+			SceneConfig sceneConfig = FindFirstObjectByType<SceneConfig>();
 
 			if (sceneConfig != null && sceneConfig.isActiveAndEnabled && sceneConfig._sceneId != SceneId.SkillTestScene)
 			{

@@ -68,7 +68,7 @@ public class SfxAutoRun
 	static SfxAutoRun()
 	{
 		// 화면에 있는 SFX는 1초후에 active
-		//testSfxes = GameObject.FindObjectsOfType<SfxContainer>();
+		//testSfxes = GameObject.FindObjectsByType<SfxContainer>(FindObjectSortMode.InstanceID);
 		//foreach(SfxContainer cont in testSfxes)
 		//{
 		//	NGUITools.SetActive(cont.gameObject, false);
@@ -196,7 +196,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 		if (_isAnimationMode != AnimationMode.InAnimationMode())
 		{
 			string funcName = AnimationMode.InAnimationMode() ? @"OnStartAnimationMode" : @"OnStopAnimationMode";
-			Sfx[] containers = GameObject.FindObjectsOfType(typeof(Sfx)) as Sfx[];
+			Sfx[] containers = GameObject.FindObjectsByType(typeof(Sfx), FindObjectSortMode.InstanceID) as Sfx[];
 			foreach (Sfx container in containers)
 				container.BroadcastMessage(funcName, SendMessageOptions.DontRequireReceiver);
 
@@ -248,7 +248,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 	//        if (s_instance)
 	//            return s_instance;
 
-	//        s_instance = GameObject.FindObjectOfType(typeof(SfxManager)) as SfxManager;
+	//        s_instance = GameObject.FindFirstObjectByType(typeof(SfxManager)) as SfxManager;
 	//        if (s_instance)
 	//            return s_instance;
 
@@ -649,7 +649,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 #if UNITY_EDITOR
 	void OnDrawGizmos()
 	{
-		//Camera cam = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
+		//Camera cam = GameObject.FindFirstObjectByType(typeof(Camera)) as Camera;
 		UIRoot uiRoot = (UIRoot.list.Count > 0) ? UIRoot.list[0] : null;
 
 		if (uiRoot != null && s_showGuideBox)
@@ -715,7 +715,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 		if (_instance)
 			_instance.UpdateInEditMode();
 
-		Sfx[] containers = GameObject.FindObjectsOfType(typeof(Sfx)) as Sfx[];
+		Sfx[] containers = GameObject.FindObjectsByType(typeof(Sfx), FindObjectSortMode.InstanceID) as Sfx[];
 		foreach (Sfx container in containers)
 			container.BroadcastMessage(@"UpdateInEditMode", SendMessageOptions.DontRequireReceiver);
 	}
@@ -739,7 +739,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 	public Camera FindCamera()
 	{
 		if (!m_camera)
-			m_camera = GameObject.FindObjectOfType(typeof(Camera)) as Camera;
+			m_camera = GameObject.FindFirstObjectByType(typeof(Camera)) as Camera;
 		return m_camera;
 	}
 

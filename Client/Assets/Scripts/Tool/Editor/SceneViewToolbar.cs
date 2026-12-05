@@ -76,7 +76,7 @@ public class SceneViewToolbar
 		//_isSkillTestScene = false;
 		//if(rightSideToolType == RightSideToolType.CenterBeaconCamera)
 		//{
-		//	SceneConfig config = GameObject.FindObjectOfType<SceneConfig>();
+		//	SceneConfig config = GameObject.FindFirstObjectByType<SceneConfig>();
 		//	if (config != null && config._sceneId == SceneId.SkillTestScene)
 		//		_isSkillTestScene = true;
 		//}

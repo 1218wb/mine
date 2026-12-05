@@ -13,7 +13,7 @@ public class Tracking
 	static public void SetUserId(int userId)
 	{
 		//// 유니티
-		Analytics.SetUserId(userId.ToString());
+		// Unity 6에서 Analytics.SetUserId가 제거됨. 사용자 ID 연동이 필요하면 Unity Analytics(UGS) SDK로 교체해야 한다.
 	}
 
 	static public void OnSignup(AccountTypes accountType)
