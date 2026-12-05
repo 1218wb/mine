@@ -98,7 +98,7 @@ public class DynamicMaterial : MonoBehaviour
 				_mtrlInst.renderQueue = _renderQueue;
 		}
 
-		UseDynamicMaterial[] use = GameObject.FindObjectsByType<UseDynamicMaterial>(FindObjectSortMode.InstanceID);
+		UseDynamicMaterial[] use = GameObject.FindObjectsByType<UseDynamicMaterial>(UnityEngine.FindObjectsSortMode.InstanceID);
 		for (int i = 0; i < use.Length; i++)
 		{
 			if (use[i]._dynMtrl == this)

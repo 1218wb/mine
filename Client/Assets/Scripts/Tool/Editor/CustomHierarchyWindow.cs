@@ -96,7 +96,7 @@ public class MyHierarchyIcon
 		if (showPanelIcon == false)
 			return;
 
-		Animation[] animations = FindObjectsOfTypeAll<Animation>();// GameObject.FindObjectsByType<Animation>(FindObjectSortMode.InstanceID);
+		Animation[] animations = FindObjectsOfTypeAll<Animation>();// GameObject.FindObjectsByType<Animation>(UnityEngine.FindObjectsSortMode.InstanceID);
 		foreach (Animation anim in animations)
 		{
 			if (anim == null)
@@ -117,23 +117,23 @@ public class MyHierarchyIcon
 				}
 			}
 		}
-		//PrefabTag[] prefabTags = FindObjectsOfTypeAll<PrefabTag>();//GameObject.FindObjectsByType<PrefabTag>(FindObjectSortMode.InstanceID);
+		//PrefabTag[] prefabTags = FindObjectsOfTypeAll<PrefabTag>();//GameObject.FindObjectsByType<PrefabTag>(UnityEngine.FindObjectsSortMode.InstanceID);
 		//foreach (PrefabTag tag in prefabTags)
 		//{
 		//	_nestedPrefabObjects.Add(tag.gameObject.GetInstanceID());
 		//}
 
-		ResolutionAnchor[] anchors = FindObjectsOfTypeAll<ResolutionAnchor>();//GameObject.FindObjectsByType<ResolutionAnchor>(FindObjectSortMode.InstanceID);
+		ResolutionAnchor[] anchors = FindObjectsOfTypeAll<ResolutionAnchor>();//GameObject.FindObjectsByType<ResolutionAnchor>(UnityEngine.FindObjectsSortMode.InstanceID);
 		foreach (ResolutionAnchor anchor in anchors)
 		{
 			_resolutionAnchorObjects.Add(anchor.gameObject.GetInstanceID(), anchor._alignFlags);
 		}
-		UIAnchor[] uiAnchors = FindObjectsOfTypeAll<UIAnchor>();//GameObject.FindObjectsByType<ResolutionAnchor>(FindObjectSortMode.InstanceID);
+		UIAnchor[] uiAnchors = FindObjectsOfTypeAll<UIAnchor>();//GameObject.FindObjectsByType<ResolutionAnchor>(UnityEngine.FindObjectsSortMode.InstanceID);
 		foreach (UIAnchor anchor in uiAnchors)
 		{
 			_uiAnchorObjects.Add(anchor.gameObject.GetInstanceID(), anchor.side);
 		}
-		UIWidget[] widgets = FindObjectsOfTypeAll<UIWidget>();//GameObject.FindObjectsByType<UIWidget>(FindObjectSortMode.InstanceID);
+		UIWidget[] widgets = FindObjectsOfTypeAll<UIWidget>();//GameObject.FindObjectsByType<UIWidget>(UnityEngine.FindObjectsSortMode.InstanceID);
 		foreach (UIWidget widget in widgets)
 		{
 			if (_WidgetUseAnchor(widget))

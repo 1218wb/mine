@@ -610,7 +610,7 @@ public static class FrUtil
 
 	public static T FindTypeInScene<T>(string name) where T : Component
 	{
-		Object[] objs = GameObject.FindObjectsByType(typeof(T), FindObjectSortMode.InstanceID);
+		Object[] objs = GameObject.FindObjectsByType(typeof(T), UnityEngine.FindObjectsSortMode.InstanceID);
 		for (int i = 0; i < objs.Length; i++)
 			if (objs[i].name == name)
 				return objs[i] as T;

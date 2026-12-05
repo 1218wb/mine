@@ -68,7 +68,7 @@ public class SfxAutoRun
 	static SfxAutoRun()
 	{
 		// 화면에 있는 SFX는 1초후에 active
-		//testSfxes = GameObject.FindObjectsByType<SfxContainer>(FindObjectSortMode.InstanceID);
+		//testSfxes = GameObject.FindObjectsByType<SfxContainer>(UnityEngine.FindObjectsSortMode.InstanceID);
 		//foreach(SfxContainer cont in testSfxes)
 		//{
 		//	NGUITools.SetActive(cont.gameObject, false);
@@ -196,7 +196,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 		if (_isAnimationMode != AnimationMode.InAnimationMode())
 		{
 			string funcName = AnimationMode.InAnimationMode() ? @"OnStartAnimationMode" : @"OnStopAnimationMode";
-			Sfx[] containers = GameObject.FindObjectsByType(typeof(Sfx), FindObjectSortMode.InstanceID) as Sfx[];
+			Sfx[] containers = GameObject.FindObjectsByType(typeof(Sfx), UnityEngine.FindObjectsSortMode.InstanceID) as Sfx[];
 			foreach (Sfx container in containers)
 				container.BroadcastMessage(funcName, SendMessageOptions.DontRequireReceiver);
 
@@ -715,7 +715,7 @@ public class SfxManager : MonoBehaviour// : Singleton<SfxManager>
 		if (_instance)
 			_instance.UpdateInEditMode();
 
-		Sfx[] containers = GameObject.FindObjectsByType(typeof(Sfx), FindObjectSortMode.InstanceID) as Sfx[];
+		Sfx[] containers = GameObject.FindObjectsByType(typeof(Sfx), UnityEngine.FindObjectsSortMode.InstanceID) as Sfx[];
 		foreach (Sfx container in containers)
 			container.BroadcastMessage(@"UpdateInEditMode", SendMessageOptions.DontRequireReceiver);
 	}

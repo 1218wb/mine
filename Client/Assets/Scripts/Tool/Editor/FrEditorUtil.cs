@@ -352,7 +352,7 @@ public class FrEditorUtil
 		}
 
 		// 카메라 생성
-		Camera[] cams = GameObject.FindObjectsByType(typeof(Camera), FindObjectSortMode.InstanceID) as Camera[];
+		Camera[] cams = GameObject.FindObjectsByType(typeof(Camera), UnityEngine.FindObjectsSortMode.InstanceID) as Camera[];
 		foreach (var cam in cams)
 		{
 			if (cam.GetComponent<UICamera>() == null)

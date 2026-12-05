@@ -39,7 +39,7 @@ public class ResolutionToolWindow : EditorWindow
 
 			if (!Application.isPlaying)
 			{
-				UIAnchor[] anchors = GameObject.FindObjectsByType<UIAnchor>(FindObjectSortMode.InstanceID);
+				UIAnchor[] anchors = GameObject.FindObjectsByType<UIAnchor>(UnityEngine.FindObjectsSortMode.InstanceID);
 				foreach (var anchor in anchors)
 					if (anchor != null)
 						anchor.DoUpdateOnEditor();
