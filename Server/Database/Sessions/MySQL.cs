@@ -103,7 +103,8 @@ namespace Engine.Database.Sessions
 			connectionString.Database = Db;
 			connectionString.Pooling = true;
 			connectionString.AllowZeroDateTime = true;
-			connectionString.CharacterSet = "utf8";
+			// MySQL 8.x는 "utf8"을 utf8mb3로 보고하는데 MySql.Data 8.0.17이 이를 지원하지 않는다. 테이블도 utf8mb4이므로 맞춘다.
+			connectionString.CharacterSet = "utf8mb4";
 			connectionString.CheckParameters = false;
 			connectionString.UseCompression = false;
 			connectionString.ConnectionTimeout = 5;

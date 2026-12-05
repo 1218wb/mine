@@ -181,10 +181,31 @@ namespace Engine.Database
 
 		}
 
+		// 임시 우회: MySQL 8.0.30+는 시스템 문자 집합을 "utf8mb3"로 보고하는데, MySql.Data 8.0.17은 이 이름을 몰라
+		// 접속 시 예외가 난다. 드라이버 내부 문자 집합 표에 utf8mb3를 utf8과 같은 항목으로 추가한다.
+		// MySql.Data를 8.0.30 이상으로 올리면 이 함수는 지워도 된다 (Google.Protobuf 3.6.1 의존성 정리 필요).
+		static void PatchUtf8mb3CharsetMapping()
+		{
+			var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+			var mapType = typeof(MySqlConnection).Assembly.GetType("MySql.Data.MySqlClient.CharSetMap");
+			var mappingField = mapType?.GetField("_mapping", flags);
+			if (mappingField == null)
+				return;
+
+			System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(mapType.TypeHandle);
+			if (mappingField.GetValue(null) == null)
+				mapType.GetMethod("InitializeMapping", flags)?.Invoke(null, null);
+
+			var mapping = mappingField.GetValue(null) as IDictionary;
+			if (mapping != null && mapping.Contains("utf8") && !mapping.Contains("utf8mb3"))
+				mapping["utf8mb3"] = mapping["utf8"];
+		}
+
 		static public void StartUp()
 		{
 			if (IsOpen == true) { return; }
 			Console.WriteLine("Engine.Database.Api.StartUp");
+			PatchUtf8mb3CharsetMapping();
 			Engine.Database.Driver.Instance = new Engine.Database.Driver();
 
 			JObject jsonSettings = Framework.Api.Config;

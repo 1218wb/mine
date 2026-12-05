@@ -15,6 +15,7 @@
 		public void OnLoad(ref DefLoader loader)
 		{
 			Id = loader.ReadInt();
+			loader.ReadString(); // 이름 키 (클라이언트 표시용, 서버는 사용하지 않음)
 			GroupCnt = loader.ReadInt();
 			Results = loader.ReadArray<int>();
 			MinMaxRewards = loader.ReadArray<long>();

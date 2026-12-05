@@ -22,6 +22,7 @@
 			BonusRewardsPercent = loader.ReadArray<int>();
 			Price = loader.ReadInt();
 			Recommend = loader.ReadInt();
+			loader.ReadString(); // 아이콘 이름 (클라이언트 표시용, 서버는 사용하지 않음)
 		}
 	}
 

@@ -76,7 +76,14 @@ namespace Application.StandAlone
 			while (exit == false)
 			{
 				Console.Write("> ");
-				var cmdLine = Console.ReadLine().Trim();
+				var input = Console.ReadLine();
+				// 콘솔 입력이 없는 환경(백그라운드 실행, 서비스 등)에서는 ReadLine이 null을 반환한다. 서버는 계속 실행한다.
+				if (input == null)
+				{
+					System.Threading.Thread.Sleep(1000);
+					continue;
+				}
+				var cmdLine = input.Trim();
 				if (string.IsNullOrEmpty(cmdLine))
 					continue;
 

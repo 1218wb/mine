@@ -17,7 +17,9 @@
 
 		public void OnLoad(ref DefLoader loader)
 		{
+			// 현재 Stage.cdb 필드 순서: id, StageName, smallBlind, rechargeChip, expRatio, recommandMoney, minLv
 			Id = loader.ReadInt();
+			loader.ReadString(); // StageName (클라이언트 표시용, 서버는 사용하지 않음)
 			SmallBlind = loader.ReadLong();
 			long[] rechargeChip = loader.ReadArray<long>();
 			MinBuyIn = rechargeChip[0];
@@ -26,9 +28,10 @@
 			ExpRatioWin = expRatio[0];
 			ExpRatioLose = expRatio[1];
 			ExpRatioFold = expRatio[2];
+			// 임시 가정: recommandMoney를 연습 모드 시작 칩으로 사용 (값이 최대 바이인과 같음). 기획 확인 필요.
 			ChipsInPractice = loader.ReadLong();
 			MinLv = loader.ReadInt();
-			PlayCountPoint = loader.ReadInt();
+			// PlayCountPoint는 현재 데이터에 없어 기본값 0을 유지한다.
 		}
 	}
 
