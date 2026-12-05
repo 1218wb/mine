@@ -165,6 +165,6 @@
     </PreBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
-    <PostBuildEvent>svn update $(ProjectDir)bin\CDBs</PostBuildEvent>
+    <PostBuildEvent>if exist "$(ProjectDir)bin\CDBs\.svn" svn update "$(ProjectDir)bin\CDBs"</PostBuildEvent>
   </PropertyGroup>
 </Project>
